@@ -38,12 +38,12 @@ MARGIN = dict(top=17, bottom=15, left=15, right=15, header=8, footer=6)  # mm
 COL_GAP_MM = 5
 TEXT_W_MM = 210 - MARGIN["left"] - MARGIN["right"]
 COL_W_MM = (TEXT_W_MM - COL_GAP_MM) / 2
-FIG1_W_MM = 158
-TABLE_WIDTHS = [13, 23, 13, 33, 18]  # percent of the column, table 1
+FIG1_W_MM = 150
+TABLE_WIDTHS = [[36, 32, 32], [16.5, 24, 17.5, 26, 16]]  # percent of the column, tables 1 and 2
 # exact line heights in twips (template: 160% of the font size); sizes are the template's
-LINE = dict(title=330, author=230, abs_head=270, abstract=240, head=270, body=236, caption=222, cell=186,
+LINE = dict(title=330, author=230, abs_head=270, abstract=232, head=264, body=228, caption=216, cell=184,
             tnote=176, ref=228)
-TABLE_PT, TNOTE_PT = 8, 7.5      # not prescribed by the template (its sample table is 9 pt)
+TABLE_PT, TNOTE_PT = 7.5, 7.5    # not prescribed by the template (its sample table is 9 pt)
 ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"]
 BODY_INDENT = 180                # twips, first-line indent of a body paragraph that follows another one
 HEAD_BEFORE, HEAD_AFTER = 70, 20  # twips, around section headings II.. (the template uses blank lines)
@@ -351,6 +351,7 @@ def build():
 
     pending_wide_caption = False
     first_head = True
+    n_tables = 0
     prev = None
     for blk in blocks:
         kind = blk["kind"]
@@ -384,7 +385,8 @@ def build():
             keep_next(p)
             add_before_final(p)
         elif kind == "table":
-            add_table(doc, blk["rows"], P_TCELL, rpr_tcell, add_before_final)
+            add_table(doc, blk["rows"], P_TCELL, rpr_tcell, add_before_final, TABLE_WIDTHS[n_tables])
+            n_tables += 1
         elif kind == "tnote":
             p = fill(clone(P_CAP), make_docx.clean_runs(blk["runs"]), rpr=rpr_cap, size=TNOTE_PT)
             set_jc(p, "left")  # justified 7.5 pt notes stretch badly with whole-word wrapping
@@ -411,14 +413,14 @@ def build():
     print(OUT)
 
 
-def add_table(doc, rows, p_cell, rpr_cell, add):
+def add_table(doc, rows, p_cell, rpr_cell, add, widths):
     ncols = len(rows[0])
     t = doc.add_table(rows=len(rows), cols=ncols)
     t.style = doc.styles["Table Grid"]
     tbl = t._tbl
     tbl.getparent().remove(tbl)
     add(tbl)
-    col_tw = [int(COL_W_MM * 56.7 * w / 100) for w in TABLE_WIDTHS]
+    col_tw = [int(COL_W_MM * 56.7 * w / 100) for w in widths]
     tblpr = tbl.tblPr
     tblw = tblpr.find(qn("w:tblW"))
     tblw.set(qn("w:w"), str(sum(col_tw)))
@@ -426,12 +428,15 @@ def add_table(doc, rows, p_cell, rpr_cell, add):
     for gc, w in zip(tbl.tblGrid.findall(qn("w:gridCol")), col_tw):
         gc.set(qn("w:w"), str(w))
     mar = OxmlElement("w:tblCellMar")
-    for edge, tw in (("top", 20), ("left", 57), ("bottom", 20), ("right", 57)):
+    for edge, tw in (("top", 20), ("left", 34), ("bottom", 20), ("right", 34)):
         e = OxmlElement(f"w:{edge}")
         e.set(qn("w:w"), str(tw))
         e.set(qn("w:type"), "dxa")
         mar.append(e)
     tblpr.find(qn("w:tblLook")).addprevious(mar)
+    layout = OxmlElement("w:tblLayout")  # keep the set widths; autofit lets Word squeeze the label columns
+    layout.set(qn("w:type"), "fixed")
+    mar.addprevious(layout)
     occupied = set()
     for r, hrow in enumerate(rows):
         c = 0
@@ -458,7 +463,7 @@ def add_table(doc, rows, p_cell, rpr_cell, add):
             c += 1
     for r, row in enumerate(t.rows):
         for c, cell in enumerate(row.cells):
-            cell.width = Mm(COL_W_MM * TABLE_WIDTHS[c] / 100)
+            cell.width = Mm(COL_W_MM * widths[c] / 100)
 
 
 if __name__ == "__main__":

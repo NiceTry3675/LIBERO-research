@@ -23,7 +23,7 @@ PAGE_W, MARGIN_LR, COL_GAP = 210, 14, 6
 TEXT_W = PAGE_W - 2 * MARGIN_LR
 COL_W = (TEXT_W - COL_GAP) / 2
 PT_PER_MM = 72 / 25.4
-DOCX_TABLE_WIDTHS = [14, 23, 13, 32, 18]  # percent of the column, table 1
+DOCX_TABLE_WIDTHS = [[36, 32, 32], [17, 24, 17.5, 25.5, 16]]  # percent of the column, tables 1 and 2
 PPR_AFTER_WORDWRAP = ("w:overflowPunct", "w:topLinePunct", "w:autoSpaceDE", "w:autoSpaceDN", "w:bidi",
                       "w:adjustRightInd", "w:snapToGrid", "w:spacing", "w:ind", "w:contextualSpacing",
                       "w:mirrorIndents", "w:suppressOverlap", "w:jc", "w:textDirection", "w:textAlignment",
@@ -140,7 +140,7 @@ class Parser(HTMLParser):
     def handle_data(self, data):
         if self.skip:
             return
-        text = re.sub(r"\s+", " ", data)
+        text = re.sub(r"[ \t\r\n\f\v]+", " ", data)  # keep U+00A0, e.g. "○\xa0정답"
         if text.strip() == "" and (self.cur is None and self.cell is None):
             return
         self._add(text)
@@ -255,7 +255,7 @@ def cell_margins(table, top=0.6, bottom=0.6, left=0.8, right=0.8):
 def build():
     html = SRC.read_text(encoding="utf-8")
     # Word sets Korean wider than Chrome; these keep "물체 모니터" and the footnote marks on one line
-    widths = DOCX_TABLE_WIDTHS
+    table_widths = iter(DOCX_TABLE_WIDTHS)
     parser = Parser()
     parser.feed(html)
     blocks = parser.blocks
@@ -280,7 +280,7 @@ def build():
     nrpr.append(lang)
     sec = doc.sections[0]
     sec.page_width, sec.page_height = Mm(210), Mm(297)
-    sec.top_margin, sec.bottom_margin = Mm(15), Mm(16)
+    sec.top_margin, sec.bottom_margin = Mm(12), Mm(11)
     sec.left_margin = sec.right_margin = Mm(MARGIN_LR)
     sec.header_distance = sec.footer_distance = Mm(8)
 
@@ -339,7 +339,7 @@ def build():
             add_runs(p, clean_runs(blk["runs"]), 11, bold_all=True)
         elif kind == "p":
             p = new_par()
-            fmt(p, 9, 12.9, first=0 if prev_kind in ("h2",) else 9)
+            fmt(p, 9, 12.2, first=0 if prev_kind in ("h2",) else 9)
             add_runs(p, clean_runs(blk["runs"]), 9)
         elif kind == "tcap":
             p = new_par()
@@ -352,7 +352,7 @@ def build():
             t.alignment = WD_TABLE_ALIGNMENT.CENTER
             t.autofit = False
             cell_margins(t)
-            col_mm = [COL_W * w / 100 for w in widths]
+            col_mm = [COL_W * w / 100 for w in next(table_widths)]
             for gc, w in zip(t._tbl.tblGrid.findall(qn("w:gridCol")), col_mm):
                 gc.set(qn("w:w"), str(int(w * 56.7)))
             occupied = {}
@@ -369,6 +369,8 @@ def build():
                             occupied[(r + k, c)] = True
                     p = cell.paragraphs[0]
                     fmt(p, 7.6, 10.3, WD_ALIGN_PARAGRAPH.LEFT, keep_next=True)
+                    # in narrow cells wordWrap off splits "물체 모니터" inside the word; on, it breaks at the space
+                    p._element.pPr.find(qn("w:wordWrap")).attrib.pop(qn("w:val"))
                     add_runs(p, clean_runs(hcell["runs"]), 7.6, bold_all=hcell["header"])
                     c += 1
             for r, row in enumerate(t.rows):
