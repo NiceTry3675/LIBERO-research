@@ -1,0 +1,8 @@
+{
+  "task": "handover_block",
+  "variant": "baseline",
+  "errors": [],
+  "checker_calls": 0,
+  "checker_errors": 0,
+  "run_success": 1
+}

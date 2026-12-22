@@ -1,0 +1,8 @@
+{
+  "task": "open_laptop",
+  "variant": "baseline",
+  "errors": [],
+  "checker_calls": 0,
+  "checker_errors": 0,
+  "run_success": 1
+}

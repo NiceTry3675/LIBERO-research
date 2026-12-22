@@ -1,0 +1,8 @@
+{
+  "task": "place_empty_cup",
+  "variant": "checked",
+  "errors": [],
+  "checker_calls": 6,
+  "checker_errors": 0,
+  "run_success": 2
+}

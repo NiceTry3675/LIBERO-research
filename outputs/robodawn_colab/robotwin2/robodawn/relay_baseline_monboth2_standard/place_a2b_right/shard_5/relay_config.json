@@ -1,0 +1,97 @@
+{
+  "robodawn_commit": "9247f366cd31f278e10f2fbe5fe8469b5f1b5b94",
+  "robotwin_commit": "96c1feab536306b50c26af200044fcdf126e8904",
+  "task": "place_a2b_right",
+  "episodes": [
+    {
+      "episode": 5,
+      "seed": 100007,
+      "demo_entry": 2,
+      "demo_path": "demos/robotwin2/expert/place_a2b_right+2",
+      "demo_seed": 100020,
+      "demo_side_key": "L",
+      "request_images": 17,
+      "site_turns": 13,
+      "site_outcome": "success"
+    },
+    {
+      "episode": 6,
+      "seed": 100008,
+      "demo_entry": 2,
+      "demo_path": "demos/robotwin2/expert/place_a2b_right+2",
+      "demo_seed": 100020,
+      "demo_side_key": "L",
+      "request_images": 17,
+      "site_turns": 12,
+      "site_outcome": "success"
+    },
+    {
+      "episode": 7,
+      "seed": 100011,
+      "demo_entry": 1,
+      "demo_path": "demos/robotwin2/expert/place_a2b_right",
+      "demo_seed": 100023,
+      "demo_side_key": "R",
+      "request_images": 18,
+      "site_turns": 7,
+      "site_outcome": "success"
+    },
+    {
+      "episode": 8,
+      "seed": 100012,
+      "demo_entry": 2,
+      "demo_path": "demos/robotwin2/expert/place_a2b_right+2",
+      "demo_seed": 100020,
+      "demo_side_key": "L",
+      "request_images": 17,
+      "site_turns": 15,
+      "site_outcome": "success"
+    },
+    {
+      "episode": 9,
+      "seed": 100014,
+      "demo_entry": 2,
+      "demo_path": "demos/robotwin2/expert/place_a2b_right+2",
+      "demo_seed": 100020,
+      "demo_side_key": "L",
+      "request_images": 17,
+      "site_turns": 6,
+      "site_outcome": "success"
+    }
+  ],
+  "evaluation": true,
+  "output": "/content/branchlab/outputs/robodawn/relay_baseline_monboth2_standard/place_a2b_right/shard_5",
+  "model": "google/gemini-3.8-flash",
+  "endpoint": "vertex-ai/generateContent/global",
+  "tier": "standard",
+  "timeout_s": 300,
+  "stall_timeout_s": 900,
+  "reasoning": "model default (no reasoning fields sent)",
+  "max_turns": 45,
+  "max_commands_per_turn": 4,
+  "max_tokens": 8000,
+  "task_config": "demo_randomized",
+  "instruction_type": "unseen",
+  "seed_base": 0,
+  "cameras": [
+    "agent_camera",
+    "top_camera",
+    "wrist"
+  ],
+  "temperature": "not sent (upstream 0; Gemini 3.8 Flash ignores temperature)",
+  "relay": {
+    "variant": "baseline",
+    "checker": null,
+    "checker_model": null,
+    "threshold": null,
+    "max_steps": 3,
+    "empty_grasp_limit": 0,
+    "turns_count_relayed_steps": true,
+    "monitor": {
+      "policy": "both",
+      "need": 2,
+      "model": "cloudflare/clef (Workers AI)"
+    }
+  },
+  "robotwin_root": "/content/RoboTwin"
+}
