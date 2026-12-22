@@ -21,6 +21,8 @@ __pycache__/
 !/outputs/analysis/**/*.py
 !/outputs/analysis/**/*.txt
 !/outputs/analysis/**/*.js
+# chat transcripts and the notes sent with them stay local
+/outputs/analysis/_oracle_*.md
 /outputs/analysis/**/img/
 /outputs/analysis/**/topple_img/
 /outputs/analysis/**/sheets/
@@ -34,4 +36,5 @@ __pycache__/
 !/outputs/robodawn_colab/**/transport.jsonl
 !/outputs/robodawn_colab/**/agent_config.json
 !/outputs/robodawn_colab/**/reproduction_config.json
+!/outputs/robodawn_colab/**/relay_config.json
 !/outputs/robodawn_colab/**/condition_check.json

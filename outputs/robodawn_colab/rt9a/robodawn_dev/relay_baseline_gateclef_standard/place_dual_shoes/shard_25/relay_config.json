@@ -1,0 +1,50 @@
+{
+  "robodawn_commit": "9247f366cd31f278e10f2fbe5fe8469b5f1b5b94",
+  "robotwin_commit": "96c1feab536306b50c26af200044fcdf126e8904",
+  "task": "place_dual_shoes",
+  "episodes": [
+    {
+      "episode": 25,
+      "seed": 100036
+    }
+  ],
+  "evaluation": false,
+  "output": "/content/branchlab/outputs/robodawn_dev/relay_baseline_gateclef_standard/place_dual_shoes/shard_25",
+  "model": "google/gemini-3.8-flash",
+  "endpoint": "vertex-ai/generateContent/global",
+  "tier": "standard",
+  "timeout_s": 300,
+  "stall_timeout_s": 900,
+  "reasoning": "model default (no reasoning fields sent)",
+  "max_turns": 45,
+  "max_commands_per_turn": 4,
+  "max_tokens": 8000,
+  "task_config": "demo_randomized",
+  "instruction_type": "unseen",
+  "seed_base": 0,
+  "cameras": [
+    "agent_camera",
+    "top_camera",
+    "wrist"
+  ],
+  "temperature": "not sent (upstream 0; Gemini 3.8 Flash ignores temperature)",
+  "relay": {
+    "variant": "baseline",
+    "checker": null,
+    "checker_model": null,
+    "threshold": null,
+    "max_steps": 3,
+    "empty_grasp_limit": 0,
+    "turns_count_relayed_steps": true,
+    "gate": {
+      "mode": "clef",
+      "threshold": 0.8,
+      "tasks": [
+        "place_dual_shoes",
+        "place_shoe"
+      ],
+      "model": "cloudflare/clef (Workers AI)"
+    }
+  },
+  "robotwin_root": "/content/RoboTwin"
+}

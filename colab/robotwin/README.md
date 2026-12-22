@@ -34,7 +34,7 @@ L4 세션을 만들고 스크립트와 HF 토큰을 올린 뒤 `bootstrap.sh`를
 
 ### HF 토큰
 
-`launch.sh`는 프로젝트 `.env`의 `HUGGINGFACE_API_KEY`만 꺼내 VM의 `/content/.hf_token`에 파일로 올린다. 실행하는 코드에는 토큰을 넣지 않는다. Colab CLI가 실행한 코드를 세션 기록에 남기기 때문이다. `.env`의 다른 키는 VM으로 가지 않는다. 토큰이 없으면 익명으로 받는다. 토큰은 요청 횟수 제한을 넉넉하게 할 뿐 대역폭은 그대로다. 내려받기에는 읽기 전용 토큰이면 충분하다.
+`launch.sh`는 프로젝트 `.env`의 `HUGGINGFACE_API_KEY`만 꺼내 VM의 `/content/.hf_token`에 파일로 올린다. 실행하는 코드에는 토큰을 넣지 않는다. Colab CLI가 실행한 코드를 세션 기록에 남기기 때문이다. `launch.sh`는 `.env`의 다른 키를 보내지 않는다. 다만 `subset.sh setup`은 서비스 계정 키와 함께 `.env`의 `OPENROUTER_API_KEY`, `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_AUTH_TOKEN`도 있으면 VM에 올린다. `subset.sh stop`이 지운다. 토큰이 없으면 익명으로 받는다. 토큰은 요청 횟수 제한을 넉넉하게 할 뿐 대역폭은 그대로다. 내려받기에는 읽기 전용 토큰이면 충분하다.
 
 ## 확인 결과 (L4)
 
@@ -141,7 +141,9 @@ reasoning이 응답 예산 8000토큰의 대부분을 쓰는 턴이 있으므로
 
 ### CLI로 부분 재현 돌리기
 
-이 컴퓨터에서 Colab CLI로 VM을 다룬다. `launch.sh --textures`로 설치가 끝난 세션에서 순서대로 실행한다.
+이 컴퓨터에서 Colab CLI로 VM을 다룬다. CLI는 uv 도구 `google-colab-cli`(확인한 판 0.7.4, 명령 이름 `colab`)이고, 구글 계정으로 로그인돼 있어야 한다. `launch.sh --textures`로 설치가 끝난 세션에서 순서대로 실행한다.
+
+> **새 실행은 꼭 새 세션 이름으로 한다.** 이름의 기본값 `robotwin`은 10과제 기준 실행(57/100)의 결과 폴더이기도 하다. 이름을 주지 않고 `fetch`하면 그 위에 풀리고, git에 없는 `trace.json`과 영상은 되돌릴 수 없다. `launch.sh --textures --session <새 이름>`으로 설치하고, 아래 명령마다 `subset.sh --session <새 이름> ...`을 붙인다. 다른 명령의 주의점은 [데이터_목록.md 5절](../../docs/데이터_목록.md#5-덮어쓰기-주의)에 있다.
 
 ```bash
 bash colab/robotwin/subset.sh setup --key <서비스 계정 키>   # 묶음·키 업로드, RoboDawn 준비 (ROBODAWN_READY까지 대기)
@@ -209,7 +211,7 @@ bash colab/robotwin/subset.sh --session robotwin2 run --part 2/2
 | `status.tsv`에 `failed` 샤드 | 샤드 로그 끝을 본다(VM: `/content/branchlab/outputs/robodawn/subset_<tier>_<세션>/`, 받은 뒤: `outputs/robodawn_colab/<세션>/robodawn/subset_<tier>_<세션>/`). 일시적 오류(네트워크, 429, watchdog)면 `subset.log`에 `SUBSET_DONE`이 나온 뒤 같은 `run`을 다시 실행한다. 같은 샤드가 두 번 실패하면 기록만 한다. |
 | 조건 점검이 seed·시연·모델·트래픽 종류에서 어긋남 | 실행 조건이 깨진 것이다. 다른 샤드는 그대로 두고 보고 맨 위에 적는다. |
 | 429/5xx 재시도가 계속됨 | 하네스가 최대 15분까지 재시도한다. 한 시간 넘게 진척이 없으면 VM 하나를 `fetch` 후 끈다. |
-| VM이 사라짐 | 남은 시간이 충분하면 같은 이름으로 다시 설치하고 같은 `run --part`를 실행한다. 겹친 에피소드는 비교에서 한 번만 센다. |
+| VM이 사라짐 | 받아 둔 `outputs/robodawn_colab/<세션>/`을 먼저 다른 이름으로 복사한다(다음 `fetch`가 같은 경로에 덮어쓴다). 남은 시간이 충분하면 `launch.sh --textures` → `setup` → 같은 `run --part` 순서로 다시 한다. `smoke`를 돌린 세션이 사라졌으면 `run` 전에 `smoke`도 다시 통과해야 한다. 겹친 에피소드는 비교에서 한 번만 센다. |
 
 공개 코드와 API 설정 근거:
 [RoboDawn](https://github.com/Hugo-AGI/RoboDawn/tree/9247f366cd31f278e10f2fbe5fe8469b5f1b5b94),
