@@ -2,7 +2,8 @@
 """Claw-machine alignment retest (2026-10-11): can Clef, from RGB alone, pick the step that brings a gripper over the
 spot it is about to grasp?
 
-The first tests of this idea (scripts/clef_servo_offline.py, clef_servo_topview.py, 2026-10-07/08) went through
+The first tests of this idea (clef_servo_offline.py, clef_servo_topview.py, 2026-10-07/08; now only in the
+tag archive/정리전-2026-12-22) went through
 OpenRouter, which never passed Clef the images, so they say nothing about Clef's vision. This retest uses Clef on
 Workers AI and only what the RoboDawn baseline gives the robot at run time: camera images, camera calibration and the
 fingertip positions (proprioception). No depth; the depth parser appears only as a privileged reference.

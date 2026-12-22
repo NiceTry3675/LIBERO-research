@@ -190,6 +190,27 @@ bash colab/robotwin/subset.sh --session robotwin2 run --part 2/2
 과제별 성공 수, 에피소드 일치율, 턴 수, 종료 이유, 전체 성공률 차이와 95% 구간, 토큰(캐시 비율 포함), 응답 예산에 잘린 응답 수, 호출 시간, 대략의 비용이다.
 100개 에피소드에서 구간은 약 ±14%p다. 과제당 10개로는 과제별 판정을 하지 않는다.
 
+### 밤새 무인으로 돌릴 때
+
+2026-10-08 부분 재현을 무인으로 돌리며 쓴 규칙이다. 당시 지시서 전문은 태그 `archive/정리전-2026-12-22`의 `colab/robotwin/핸드오프_부분재현.md`에 있다.
+
+지킬 것:
+
+1. **실험 조건을 바꾸지 않는다.** `third_party/robodawn`, `robodawn_site/`, 실행기의 요청 조건(모델, 추론 기본값, 토큰·턴 한도, 카메라, tier)은 그대로 둔다. 설치 스크립트의 환경 문제를 고치는 것은 되지만 무엇을 고쳤는지 보고에 적는다.
+2. **키를 보호한다.** 키와 `.env`의 값을 출력, 로그, 커밋, 실행 코드에 넣지 않는다. `colab exec`로 보내는 코드는 세션 기록에 남는다.
+3. **VM을 반드시 끈다.** 정상 종료든 중단이든 세션마다 `subset.sh stop`을 실행하고 `colab sessions`가 비었는지 확인한다.
+4. **예산 한도를 미리 정한다.** 한도를 넘으면 `fetch`한 뒤 `stop`한다. (10-08에는 80 컴퓨트 단위 또는 $50이었다.)
+5. 시험 실행(`smoke`)의 조건 점검이 모두 `ok`가 아니면 본 실행으로 가지 않는다.
+
+30~45분마다 `status`를 보고, 2~3시간마다 `fetch`한다. VM이 사라져도 마지막 `fetch`까지는 남는다. 이미지와 영상은 끝나고 `fetch --full`로 받는다.
+
+| 상황 | 할 일 |
+| --- | --- |
+| `status.tsv`에 `failed` 샤드 | 샤드 로그 끝을 본다(VM: `/content/branchlab/outputs/robodawn/subset_<tier>_<세션>/`, 받은 뒤: `outputs/robodawn_colab/<세션>/robodawn/subset_<tier>_<세션>/`). 일시적 오류(네트워크, 429, watchdog)면 `subset.log`에 `SUBSET_DONE`이 나온 뒤 같은 `run`을 다시 실행한다. 같은 샤드가 두 번 실패하면 기록만 한다. |
+| 조건 점검이 seed·시연·모델·트래픽 종류에서 어긋남 | 실행 조건이 깨진 것이다. 다른 샤드는 그대로 두고 보고 맨 위에 적는다. |
+| 429/5xx 재시도가 계속됨 | 하네스가 최대 15분까지 재시도한다. 한 시간 넘게 진척이 없으면 VM 하나를 `fetch` 후 끈다. |
+| VM이 사라짐 | 남은 시간이 충분하면 같은 이름으로 다시 설치하고 같은 `run --part`를 실행한다. 겹친 에피소드는 비교에서 한 번만 센다. |
+
 공개 코드와 API 설정 근거:
 [RoboDawn](https://github.com/Hugo-AGI/RoboDawn/tree/9247f366cd31f278e10f2fbe5fe8469b5f1b5b94),
 [Vertex AI Flex PayGo](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/flex-paygo).
