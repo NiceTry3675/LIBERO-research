@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
-"""Pour paper/draft_kdss.html into the KDSS 2026 fall conference template.
+"""Pour 긴_초안.html into the KDSS 2026 fall conference template.
 
-Writes paper/draft_kdss.docx. Each element of the manuscript is cloned from the template's own sample of that element
+Writes 긴_초안.docx. Each element of the manuscript is cloned from the template's own sample of that element
 (title, author, abstract, section heading, body, figure, caption, table, references), so fonts and the font sizes the
 template prescribes (title 14, abstract heading 10, abstract and body 9, section headings 11, captions 9) are kept.
 Margins, line spacing, paragraph spacing and figure sizes are tightened (LAYOUT below) to fit the 2-page limit for
-oral/poster papers; the references may run past page 2. draft_kdss.html is draft.html shortened for this venue.
+oral/poster papers; the references may run past page 2. The published paper (논문_최종.docx) was edited further in Word.
 
 Usage: python make_kdss_docx.py   (needs python-docx; imports the HTML parser from make_docx.py)
 """
@@ -23,7 +23,7 @@ import make_docx
 
 HERE = Path(__file__).resolve().parent
 TEMPLATE = HERE / "한국데이터사이언스_2026추계학술대회_논문양식[논문].docx"
-SRC, OUT = HERE / "draft_kdss.html", HERE / "draft_kdss.docx"
+SRC, OUT = HERE / "긴_초안.html", HERE / "긴_초안.docx"
 
 TITLE_KO = "결정 모델은 VLM 로봇 제어의 빠른 계층이 될 수 있는가: RoboTwin 2.0 실패 분석과 피지컬 AI에서의 한계"
 TITLE_EN = ("Can Decision Models Serve as the Fast Layer of VLM-Based Robot Control? "

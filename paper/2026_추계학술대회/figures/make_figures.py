@@ -2,8 +2,8 @@
 
 Column width 85 mm = 1004 px, full width 175 mm = 2067 px.
 Run with a Python that has PIL and numpy:
-    python paper/figures/make_figures.py
-All inputs are files already in the repo (run frames, replay renders, deck media).
+    python paper/2026_추계학술대회/figures/make_figures.py
+All inputs are files already in the repo or on the machine that ran the experiments (run frames, replay renders).
 No model calls.
 """
 import math
@@ -12,10 +12,9 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 OUT = Path(__file__).resolve().parent
 RUNS = ROOT / "outputs/robodawn_colab"
-MEDIA = ROOT / "outputs/deck_media"
 FONT = "/System/Library/Fonts/AppleSDGothicNeo.ttc"
 FACE = {"regular": 0, "medium": 2, "semibold": 4, "bold": 6}
 DPI = (300, 300)
@@ -560,9 +559,7 @@ def fig3_compact():
 
 if __name__ == "__main__":
     fig1(named=True)
-    fig1(named=False)
     fig1_overview()
     fig2()
-    fig3(wide=False)
     fig3(wide=True)
     fig3_compact()

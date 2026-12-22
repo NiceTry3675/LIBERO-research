@@ -1,5 +1,7 @@
 # -*- coding: utf-8 -*-
-"""Convert paper/draft.html to paper/draft.docx (A4, title block in one column, body in two columns).
+"""Convert 긴_초안.html to a plain A4 docx (title block in one column, body in two columns).
+
+make_kdss_docx.py imports the HTML parser from here; the conference-template version is the one that was used.
 
 Usage: python make_docx.py   (needs python-docx and Pillow)
 """
@@ -16,7 +18,7 @@ from docx.oxml.ns import qn
 from docx.shared import Mm, Pt, RGBColor
 
 HERE = Path(__file__).resolve().parent
-SRC, OUT = HERE / "draft.html", HERE / "draft.docx"
+SRC, OUT = HERE / "긴_초안.html", HERE / "긴_초안_일반양식.docx"
 
 KO_FONT, LATIN_FONT = "HY신명조", "Times New Roman"
 PAGE_W, MARGIN_LR, COL_GAP = 210, 14, 6
