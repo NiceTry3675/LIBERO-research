@@ -17,7 +17,7 @@
 | Clef | `.env`의 `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_AUTH_TOKEN`. 유료 호출 |
 | Gemini | Vertex 서비스 계정 키. `GOOGLE_APPLICATION_CREDENTIALS`로 경로를 준다. 유료 호출 |
 | VM | Colab GPU와 RoboTwin 설치([colab/robotwin/README.md](../colab/robotwin/README.md)) |
-| 다른 컴퓨터 | 지금 이 저장소에 없는 자료([가져올 것](../docs/데이터_목록.md#4-다른-컴퓨터에서-가져올-것)) |
+| 10과제 재생 | 로컬에만 있는 `outputs/replay_local`([받은 자료](../docs/데이터_목록.md#4-다른-컴퓨터에서-가져온-것)) |
 
 필요한 것은 코드를 읽어 정했다. `--help` 외의 명령은 이 색인을 만들 때 돌리지 않았다.
 
@@ -63,15 +63,15 @@
 
 ## 4. 깊이 장면 파서와 객체 모니터
 
-원래 입력인 10과제 재생과 결과 파일이 다른 컴퓨터에 있다. 이 컴퓨터에서 `build`나 `run`을 하면 `rt8d`의 8과제로 계산되어 보고서와 다른 값이 나온다.
+`report`는 보고서의 값을 그대로 낸다. J1과 모니터는 git에 있는 파일만으로 돌고, J2와 `clef_iface`는 이 컴퓨터에만 있는 `images/`도 필요하다(그림의 해시로 답을 찾는다). `build`나 `run`은 10과제 재생에 `rt8d`의 8과제까지 섞어 계산하므로 보고서와 다른 값이 나오고 저장된 결과를 덮어쓴다.
 
 | 파일 | 하는 일 | 필요한 것 | 주 명령 |
 | --- | --- | --- | --- |
-| `rtscene_j1.py` | J1: 물체가 넘어졌는지를 깊이 모양만으로 판정한다(깊이 규칙 0.99) | `report`는 다른 컴퓨터의 `j1_rows.jsonl` | `report` |
-| `rtscene_j2.py` | J2: 지시문이 가리키는 물체 고르기. `--models clef`는 OpenRouter를 거쳐 이미지가 전달되지 않는다. `clefw`(Workers AI)만 쓴다. 결과를 적은 보고서가 없다 | 다른 컴퓨터, Clef, Gemini | `ask --models clefw` |
+| `rtscene_j1.py` | J1: 물체가 넘어졌는지를 깊이 모양만으로 판정한다(깊이 규칙 0.99) | `report`는 없음 | `report` |
+| `rtscene_j2.py` | J2: 지시문이 가리키는 물체 고르기. `--models clef`는 OpenRouter를 거쳐 이미지가 전달되지 않는다. `clefw`(Workers AI)만 쓴다. 결과를 적은 보고서가 없다 | `report`는 `j2/images/`(이 컴퓨터에만), `build`는 10과제 재생, `ask`는 Clef, Gemini | `report`, `ask --models clefw` |
 | `rtscene_j3.py` | J3: 지금 닫으면 무엇이 잡히는지를 깊이 기하로 판정한다. `report`가 따로 없고 돌리면 계산과 저장을 함께 한다 | 재생 | `--out <새 파일>` |
-| `rtscene_clef_iface.py` | 재식별, 넘어짐, 집기 직전 판단에서 Clef에 줄 화면과 문구를 비교한다. 논문의 넘어짐 AUC 0.97이 여기서 나왔다 | `report`는 다른 컴퓨터의 `clef_iface/` | `report` |
-| `rtscene_monitor_replay.py` | 객체 모니터를 재생된 에피소드 위에서 돌린다 | `report`는 다른 컴퓨터의 `monitor_replay/` | `report`, `report --no-clef` |
+| `rtscene_clef_iface.py` | 재식별, 넘어짐, 집기 직전 판단에서 Clef에 줄 화면과 문구를 비교한다. 논문의 넘어짐 AUC 0.97이 여기서 나왔다 | `report`는 `clef_iface/images/`(이 컴퓨터에만) | `report` |
+| `rtscene_monitor_replay.py` | 객체 모니터를 재생된 에피소드 위에서 돌린다 | `report`는 없음 | `report`, `report --no-clef` |
 
 보고서는 모두 [Clef_객체_모니터_결과.md](../reports/Clef_객체_모니터_결과.md)다.
 
