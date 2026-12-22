@@ -147,7 +147,10 @@ def load_scenes(eps: list[str], rebuild: bool) -> dict:
 
 def check_against_g1(S: dict) -> str:
     """The recomputed blobs must equal the g1 pickle's where both exist (turns up to the divergence)."""
-    G = pickle.load(open(G1/"replay_scenes_all.pkl", "rb"))
+    path = G1/"replay_scenes_all.pkl"                     # 17 MB, not in git
+    if not path.exists():
+        return "not checked (replay_scenes_all.pkl is absent)"
+    G = pickle.load(open(path, "rb"))
     n = same = 0
     for e, turns in S.items():
         task, epi = e.split("/")[1], int(e.split("_")[-1])

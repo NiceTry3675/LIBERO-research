@@ -77,6 +77,20 @@ class ClefImageGuard(unittest.TestCase):
         client = clef_mod.Clef(env_path=self.env, cache_path=cache, backend="openrouter")
         self.assertEqual(client.ask("state", QUESTION, images=[IMAGE], key="k")["answers"]["q"]["noul"], 0.2)
 
+    def test_cached_rows_record_the_call_conditions(self):
+        cache = Path(tempfile.mkdtemp())/"c.jsonl"
+        client = clef_mod.Clef(env_path=self.env, cache_path=cache)
+        with patch("urllib.request.urlopen", FakeWorkers()):
+            first = client.ask("state", QUESTION, images=[IMAGE], key="k")
+            client.ask("other state", QUESTION, images=[IMAGE], key="k2")
+        a, b = [json.loads(line)["meta"] for line in cache.read_text().splitlines()]
+        self.assertEqual((a["backend"], a["model"], a["attempts"]), ("workers", "clef", 1))
+        self.assertTrue(a["time"].endswith("+00:00"))
+        self.assertNotEqual(a["question_sha"], b["question_sha"])
+        self.assertEqual(a["image_sha"], b["image_sha"])
+        again = clef_mod.Clef(env_path=self.env, cache_path=cache)      # no network: answered from the file
+        self.assertEqual(again.ask("state", QUESTION, images=[IMAGE], key="k"), first)
+
 
 if __name__ == "__main__":
     unittest.main()

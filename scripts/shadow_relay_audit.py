@@ -53,6 +53,7 @@ import hashlib
 import io
 import json
 import math
+import os
 import random
 import sys
 import threading
@@ -64,7 +65,8 @@ REPO = PROJECT/"third_party/robodawn"
 REPLAY = PROJECT/"outputs/robodawn_colab/rt8d/replay"
 COLAB = PROJECT/"outputs/robodawn_colab"
 OUT = PROJECT/"outputs/analysis/shadow_relay"
-KEY = PROJECT/"gemini0614-499409-42e14e861064.json"          # the Vertex service account key (path only)
+KEY = Path(os.environ.get("GOOGLE_APPLICATION_CREDENTIALS")          # the Vertex service account key (path only)
+           or next(PROJECT.glob("gemini*.json"), PROJECT/"vertex_key.json"))
 VIEWS = ("agent_camera", "top_camera", "left_camera", "right_camera")   # the order of the harness's views
 TASKS = ("pick_diverse_bottles", "place_object_scale", "rotate_qrcode", "scan_object", "place_bread_basket",
          "place_dual_shoes", "place_shoe", "put_bottles_dustbin")

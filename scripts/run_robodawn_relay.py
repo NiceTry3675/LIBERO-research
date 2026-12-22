@@ -277,17 +277,10 @@ def cloudflare_env(path: Path | None) -> Path:
 
 
 def branchlab(*modules: str) -> list:
-    """branchlab modules, imported without the LIBERO rendering defaults branchlab sets on import."""
+    """branchlab modules, imported from src/ (the VM runs the bundle without installing the package)."""
     import importlib
-    keep = {k: os.environ.get(k) for k in ("MUJOCO_GL", "PYOPENGL_PLATFORM", "LIBERO_CONFIG_PATH")}
     sys.path.insert(0, str(PROJECT/"src"))
-    imported = [importlib.import_module(f"branchlab.{m}") for m in modules]
-    for k, v in keep.items():
-        if v is None:
-            os.environ.pop(k, None)
-        else:
-            os.environ[k] = v
-    return imported
+    return [importlib.import_module(f"branchlab.{m}") for m in modules]
 
 
 def workers_clef(env_path: Path, user: str, max_retries: int = 6):
@@ -395,14 +388,8 @@ def main():
     gate = (release_gate(args.gate, args.gate_threshold, cloudflare_env(args.cloudflare_env) if args.gate == "clef" else None)
             if args.gate != "off" else None)
     if config.get("oauth"):
-        keep = {k: os.environ.get(k) for k in ("MUJOCO_GL", "PYOPENGL_PLATFORM", "LIBERO_CONFIG_PATH")}
         sys.path.insert(0, str(PROJECT/"src"))
         from branchlab.oauth import oauth_client, Credentials
-        for key, value in keep.items():
-            if value is None:
-                os.environ.pop(key, None)
-            else:
-                os.environ[key] = value
         Credentials(args.backend, args.oauth_credentials).get()
         run_robotwin_eval.ChatClient = oauth_client(run_robotwin_eval.ChatClient, args.backend,
                                                     args.oauth_credentials, args.reasoning_effort, args.max_tokens)

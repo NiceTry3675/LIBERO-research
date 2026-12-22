@@ -63,6 +63,7 @@ import collections
 import hashlib
 import json
 import math
+import os
 import random
 import re
 import sys
@@ -75,7 +76,8 @@ PROJECT = Path(__file__).resolve().parents[1]
 REPLAY = PROJECT/"outputs/robodawn_colab/rt8d/replay"
 COLAB = PROJECT/"outputs/robodawn_colab"
 OUT = PROJECT/"outputs/analysis/claw_retest"
-KEY = PROJECT/"gemini0614-499409-42e14e861064.json"          # the Vertex service account key (path only)
+KEY = Path(os.environ.get("GOOGLE_APPLICATION_CREDENTIALS")          # the Vertex service account key (path only)
+           or next(PROJECT.glob("gemini*.json"), PROJECT/"vertex_key.json"))
 for p in (PROJECT/"src", PROJECT/"scripts", PROJECT/"third_party/robodawn"):
     if str(p) not in sys.path:
         sys.path.insert(0, str(p))

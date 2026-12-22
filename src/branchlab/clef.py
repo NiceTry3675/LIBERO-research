@@ -22,10 +22,14 @@ and a solid blue image and raises if either answer is wrong, so a backend that
 drops images fails loudly instead of returning answers from text alone.
 
 Responses can be cached in a JSONL file keyed by a caller-chosen id, so
-interrupted runs resume without paying twice.
+interrupted runs resume without paying twice. Each cached row also records the
+conditions of the call ("meta": UTC time, backend, model, hashes of the question
+and the images, attempts), which the latency and cost of a paper need.
 """
 
 import base64
+import datetime
+import hashlib
 import io
 import json
 import threading
@@ -53,6 +57,10 @@ def image_uri(path) -> str:
     path = Path(path)
     mime = {".jpg": "jpeg", ".jpeg": "jpeg", ".png": "png", ".webp": "webp"}[path.suffix.lower()]
     return f"data:image/{mime};base64," + base64.b64encode(path.read_bytes()).decode()
+
+
+def _sha(text: str) -> str:
+    return hashlib.sha256(text.encode()).hexdigest()[:16]
 
 
 class Clef:
@@ -118,10 +126,14 @@ class Clef:
                 raise
         result = {"answers": out["answers"], "usage": out.get("usage", {}), "latency": time.time() - start}
         if key is not None and self.cache_path:
+            meta = {"time": datetime.datetime.fromtimestamp(start, datetime.timezone.utc).isoformat(timespec="seconds"),
+                    "backend": self.backend, "model": body["model"], "attempts": attempt + 1,
+                    "question_sha": _sha(json.dumps([state, questions], sort_keys=True, ensure_ascii=False)),
+                    "image_sha": [_sha(uri) for uri in images]}
             with self._lock:
                 self._cache[key] = result
                 with open(self.cache_path, "a") as f:
-                    f.write(json.dumps({"key": key, "result": result}) + "\n")
+                    f.write(json.dumps({"key": key, "result": result, "meta": meta}) + "\n")
         return result
 
     def check_images(self, model="clef"):

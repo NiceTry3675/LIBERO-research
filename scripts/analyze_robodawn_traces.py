@@ -29,6 +29,7 @@ from collections import Counter, defaultdict
 import numpy as np
 
 ROOT_DEFAULT = "outputs/robodawn_colab"
+SESSIONS_DEFAULT = ("robotwin", "robotwin2")   # the 10-task reproduction; rt8a-c hold the 8-task baseline
 FINE_CM = 3.0            # a move below this magnitude counts as a fine correction
 DT = 1.0 / 250.0         # RoboTwin physics step (harness/robotwin/env.py:691)
 PRESS_TASKS = {"click_bell"}   # tasks where 'close' is used to make a pressing tool, not to grasp
@@ -36,11 +37,12 @@ SKIP_OBJECTS = {"wall", "table"}
 
 
 # ----------------------------------------------------------------------------- loading
-def load_episodes(root: str) -> list[dict]:
+def load_episodes(root: str, sessions=SESSIONS_DEFAULT) -> list[dict]:
     """One dict per episode: meta from results.json, trace turns, per-turn transport usage."""
     episodes = []
-    pattern = os.path.join(root, "*", "robodawn", "gemini_flash_flex", "*", "shard_*")
-    for shard in sorted(glob.glob(pattern)):
+    shards = [s for name in sessions
+              for s in glob.glob(os.path.join(root, name, "robodawn", "gemini_flash_flex", "*", "shard_*"))]
+    for shard in sorted(shards):
         task = shard.rstrip("/").split("/")[-2]
         res = json.load(open(os.path.join(shard, "results.json")))
         # transport.jsonl holds one line per model call in run order; tags restart at turn1 per episode
@@ -926,9 +928,10 @@ def section_e(eps, feats):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--root", default=ROOT_DEFAULT)
+    ap.add_argument("--sessions", nargs="+", default=list(SESSIONS_DEFAULT), help="run folders under --root")
     ap.add_argument("--dump", help="write per-turn features (jsonl) for later offline tests")
     args = ap.parse_args()
-    eps = load_episodes(args.root)
+    eps = load_episodes(args.root, args.sessions)
     feats = [turn_features(e) for e in eps]
     n_turns = sum(len(e["turns"]) for e in eps)
     print(f"# RoboDawn trace analysis: {len(eps)} episodes, {n_turns} turns, "

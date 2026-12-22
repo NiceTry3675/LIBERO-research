@@ -1,30 +1,25 @@
 #!/usr/bin/env bash
-# One-time environment setup: clone LIBERO at a pinned commit, write its
-# project-local config, and install everything into .venv with uv.
+# One-time local setup: fetch the RoboDawn harness and demos at the pinned commit
+# (tests and offline scripts import them) and install the environment with uv.
+# The simulator itself runs on Colab: see colab/robotwin/README.md.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-LIBERO_REPO="https://github.com/Lifelong-Robot-Learning/LIBERO.git"
-LIBERO_COMMIT="8f1084e3132a39270c3a13ebe37270a43ece2a01"
-LIBERO_DIR="$ROOT/third_party/LIBERO"
+REPO="$ROOT/third_party/robodawn"
+COMMIT="9247f366cd31f278e10f2fbe5fe8469b5f1b5b94"      # as in colab/robotwin/prepare_robodawn.sh
 
-if [ ! -d "$LIBERO_DIR/.git" ]; then
+if [ ! -d "$REPO/.git" ]; then
     mkdir -p "$ROOT/third_party"
-    git clone "$LIBERO_REPO" "$LIBERO_DIR"
+    git clone --filter=blob:none --sparse https://github.com/Hugo-AGI/RoboDawn.git "$REPO"
+    git -C "$REPO" fetch origin "$COMMIT" --depth 1
+    git -C "$REPO" sparse-checkout set --no-cone '/harness/' '/demos/robotwin2/' '/README.md' '/.gitmodules' '/LICENSE'
+    git -C "$REPO" checkout --quiet --detach "$COMMIT"
 fi
-git -C "$LIBERO_DIR" checkout --quiet "$LIBERO_COMMIT"
-
-# LIBERO prompts on stdin when this file is missing, so write it up front.
-BENCH="$LIBERO_DIR/libero/libero"
-mkdir -p "$ROOT/.libero" "$ROOT/third_party/datasets"
-cat > "$ROOT/.libero/config.yaml" <<EOF
-benchmark_root: $BENCH
-bddl_files: $BENCH/bddl_files
-init_states: $BENCH/init_files
-assets: $BENCH/assets
-datasets: $ROOT/third_party/datasets
-EOF
+if [ "$(git -C "$REPO" rev-parse HEAD)" != "$COMMIT" ]; then
+    echo "third_party/robodawn is not at $COMMIT" >&2
+    exit 1
+fi
 
 cd "$ROOT"
 uv sync
-echo "Done. Verify with: uv run python scripts/smoke_test.py"
+echo "Done. Verify with: uv run python -m unittest discover -s tests"
