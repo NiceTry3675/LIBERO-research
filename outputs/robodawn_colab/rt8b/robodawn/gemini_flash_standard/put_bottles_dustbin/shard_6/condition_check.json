@@ -1,0 +1,35 @@
+{
+  "task": "put_bottles_dustbin",
+  "errors": [],
+  "reasoning_tokens": [
+    1925,
+    1386,
+    1053,
+    1022,
+    1610,
+    1590,
+    1176,
+    4568,
+    3046,
+    571,
+    764,
+    1290,
+    1242,
+    575,
+    695,
+    1000,
+    429,
+    1794,
+    1279,
+    882,
+    1027,
+    333
+  ],
+  "traffic_types": [
+    "ON_DEMAND"
+  ],
+  "site_success": 0,
+  "run_success": 1,
+  "reproduction_validated": false,
+  "note": "A smoke run checks conditions. Success-rate reproduction needs the chosen tasks' full ten episodes."
+}

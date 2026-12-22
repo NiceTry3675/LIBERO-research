@@ -1,0 +1,42 @@
+{
+  "task": "adjust_bottle",
+  "errors": [],
+  "reasoning_tokens": [
+    1824,
+    1702,
+    2071,
+    693,
+    630,
+    2574,
+    1656,
+    7678,
+    7676,
+    4558,
+    3931,
+    364,
+    3977,
+    4920,
+    1435,
+    1745,
+    7679,
+    3308,
+    3107,
+    2083,
+    1692,
+    951,
+    1265,
+    571,
+    2828,
+    1906,
+    1686,
+    1569,
+    544
+  ],
+  "traffic_types": [
+    "ON_DEMAND_FLEX"
+  ],
+  "site_success": 4,
+  "run_success": 5,
+  "reproduction_validated": false,
+  "note": "A smoke run checks conditions. Success-rate reproduction needs the chosen tasks' full ten episodes."
+}

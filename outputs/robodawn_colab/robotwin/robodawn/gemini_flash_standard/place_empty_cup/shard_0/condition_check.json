@@ -1,0 +1,22 @@
+{
+  "task": "place_empty_cup",
+  "errors": [],
+  "reasoning_tokens": [
+    2126,
+    2253,
+    7571,
+    7676,
+    3558,
+    3851,
+    1531,
+    2722,
+    5528
+  ],
+  "traffic_types": [
+    "ON_DEMAND"
+  ],
+  "site_success": 1,
+  "run_success": 1,
+  "reproduction_validated": false,
+  "note": "A smoke run checks conditions. Success-rate reproduction needs the chosen tasks' full ten episodes."
+}

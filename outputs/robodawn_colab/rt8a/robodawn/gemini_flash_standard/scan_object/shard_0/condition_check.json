@@ -1,0 +1,20 @@
+{
+  "task": "scan_object",
+  "errors": [],
+  "reasoning_tokens": [
+    2267,
+    7676,
+    2884,
+    1620,
+    1684,
+    4616,
+    5325
+  ],
+  "traffic_types": [
+    "ON_DEMAND"
+  ],
+  "site_success": 1,
+  "run_success": 0,
+  "reproduction_validated": false,
+  "note": "A smoke run checks conditions. Success-rate reproduction needs the chosen tasks' full ten episodes."
+}

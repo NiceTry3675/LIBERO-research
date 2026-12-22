@@ -1,0 +1,48 @@
+
+== qr / both / clef: 302 items
+  all                    n= 302  Clef 0.606
+  held                   n=  24  Clef 0.250
+  on table               n= 278  Clef 0.637
+  near gripper           n= 204  Clef 0.456
+  confusion (label, answer): {('back', 'back'): 164, ('back', 'edge'): 65, ('back', 'front'): 6, ('edge', 'back'): 34, ('edge', 'edge'): 19, ('edge', 'front'): 2, ('front', 'back'): 6, ('front', 'edge'): 6}
+
+== qr / top / clef: 302 items
+  all                    n= 302  Clef 0.735
+  held                   n=  24  Clef 0.417
+  on table               n= 278  Clef 0.763
+  near gripper           n= 204  Clef 0.632
+  confusion (label, answer): {('back', 'back'): 212, ('back', 'edge'): 23, ('edge', 'back'): 45, ('edge', 'edge'): 10, ('front', 'back'): 12}
+
+== reid / top / clef: 389 items
+  all                    n= 389  Clef 0.812  chance 0.431  nearest-to-start 0.900
+  held                   n=  12  Clef 0.667  chance 0.431  nearest-to-start 0.667
+  on table               n= 377  Clef 0.817  chance 0.431  nearest-to-start 0.907
+  near gripper           n= 148  Clef 0.885  chance 0.396  nearest-to-start 0.851
+  moved > 3 cm           n= 251  Clef 0.737  chance 0.424  nearest-to-start 0.845
+  confusion (label, answer): {('T1', 'T1'): 133, ('T1', 'T2'): 7, ('T1', 'T3'): 3, ('T1', 'none'): 19, ('T2', 'T1'): 9, ('T2', 'T2'): 138, ('T2', 'T3'): 1, ('T2', 'none'): 19, ('T3', 'T1'): 2, ('T3', 'T2'): 6, ('T3', 'T3'): 45, ('T3', 'none'): 7}
+
+== toe / both / clef: 938 items
+  all                    n= 938  Clef 0.662  axis-only (vs depth's 0.5) 0.788
+  held                   n=  77  Clef 0.299  axis-only (vs depth's 0.5) 0.623
+  on table               n= 861  Clef 0.695  axis-only (vs depth's 0.5) 0.803
+  near gripper           n= 332  Clef 0.494  axis-only (vs depth's 0.5) 0.630
+  clear (margin >= 10)   n= 612  Clef 0.761  axis-only (vs depth's 0.5) 0.797
+  turns where Gemini states a toe direction: n=4  Gemini 0.750  Clef 0.750
+  confusion (label, answer): {('down', 'down'): 169, ('down', 'left'): 6, ('down', 'right'): 14, ('down', 'up'): 28, ('left', 'down'): 44, ('left', 'left'): 269, ('left', 'right'): 61, ('left', 'up'): 15, ('right', 'down'): 8, ('right', 'left'): 32, ('right', 'right'): 124, ('right', 'up'): 2, ('up', 'down'): 49, ('up', 'left'): 46, ('up', 'right'): 12, ('up', 'up'): 59}
+
+== toe / ends / clef: 938 items
+  all                    n= 938  Clef 0.722
+  held                   n=  77  Clef 0.532
+  on table               n= 861  Clef 0.739
+  near gripper           n= 332  Clef 0.566
+  clear (margin >= 10)   n= 612  Clef 0.729
+  confusion (label, answer): {('A', 'A'): 389, ('A', 'B'): 92, ('B', 'A'): 169, ('B', 'B'): 288}
+
+== toe / top / clef: 938 items
+  all                    n= 938  Clef 0.640  axis-only (vs depth's 0.5) 0.769
+  held                   n=  77  Clef 0.403  axis-only (vs depth's 0.5) 0.701
+  on table               n= 861  Clef 0.661  axis-only (vs depth's 0.5) 0.775
+  near gripper           n= 332  Clef 0.524  axis-only (vs depth's 0.5) 0.657
+  clear (margin >= 10)   n= 612  Clef 0.729  axis-only (vs depth's 0.5) 0.775
+  turns where Gemini states a toe direction: n=4  Gemini 0.750  Clef 1.000
+  confusion (label, answer): {('down', 'down'): 161, ('down', 'left'): 4, ('down', 'right'): 13, ('down', 'up'): 39, ('left', 'down'): 37, ('left', 'left'): 262, ('left', 'right'): 63, ('left', 'up'): 27, ('right', 'down'): 4, ('right', 'left'): 47, ('right', 'right'): 110, ('right', 'up'): 5, ('up', 'down'): 41, ('up', 'left'): 44, ('up', 'right'): 14, ('up', 'up'): 67}

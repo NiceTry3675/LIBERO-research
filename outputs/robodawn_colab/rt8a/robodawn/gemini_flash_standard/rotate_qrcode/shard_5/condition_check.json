@@ -1,0 +1,29 @@
+{
+  "task": "rotate_qrcode",
+  "errors": [],
+  "reasoning_tokens": [
+    7676,
+    3069,
+    1976,
+    4670,
+    2275,
+    4773,
+    7679,
+    3594,
+    2546,
+    5834,
+    7678,
+    1868,
+    7677,
+    4148,
+    6122,
+    3724
+  ],
+  "traffic_types": [
+    "ON_DEMAND"
+  ],
+  "site_success": 0,
+  "run_success": 1,
+  "reproduction_validated": false,
+  "note": "A smoke run checks conditions. Success-rate reproduction needs the chosen tasks' full ten episodes."
+}

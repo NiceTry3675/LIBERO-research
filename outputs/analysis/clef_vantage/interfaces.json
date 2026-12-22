@@ -1,0 +1,257 @@
+{
+ "scoring": {
+  "forced4": "P(not left) = 1 - P(goal_pic[0])",
+  "abstain5": "P(not left) = 1 - P(goal_pic[0]) - P('hidden')   ('hidden' counts as no veto)"
+ },
+ "goal": "goal_pic[0] of each item (world -x in the asked picture, run-time)",
+ "interfaces": {
+  "agent|centre|forced4": {
+   "state": "A robot is moving shoes on a table. The picture shows the shoe in its centre from a camera above and behind the robot, looking away from the robot. The toe is the closed, rounded front end of the shoe; the heel is the back end, next to the opening for the foot.",
+   "questions": {
+    "toe": {
+     "type": "choice",
+     "criteria": {
+      "left": "the toe points toward the left edge of the picture",
+      "right": "the toe points toward the right edge of the picture",
+      "up": "the toe points toward the top edge of the picture",
+      "down": "the toe points toward the bottom edge of the picture"
+     },
+     "instructions": "Which way does the toe of the shoe in the centre point, in the picture?"
+    }
+   }
+  },
+  "agent|centre|abstain5": {
+   "state": "A robot is moving shoes on a table. The picture shows the shoe in its centre from a camera above and behind the robot, looking away from the robot. The toe is the closed, rounded front end of the shoe; the heel is the back end, next to the opening for the foot.",
+   "questions": {
+    "toe": {
+     "type": "choice",
+     "criteria": {
+      "left": "the toe points toward the left edge of the picture",
+      "right": "the toe points toward the right edge of the picture",
+      "up": "the toe points toward the top edge of the picture",
+      "down": "the toe points toward the bottom edge of the picture",
+      "hidden": "the toe end of the shoe is hidden (for example under the gripper) or cannot be seen"
+     },
+     "instructions": "Which way does the toe of the shoe in the centre point, in the picture?"
+    }
+   }
+  },
+  "agent|held|forced4": {
+   "state": "A robot is moving shoes on a table. The picture shows the shoe held in its centre from a camera above and behind the robot, looking away from the robot. The toe is the closed, rounded front end of the shoe; the heel is the back end, next to the opening for the foot.",
+   "questions": {
+    "toe": {
+     "type": "choice",
+     "criteria": {
+      "left": "the toe points toward the left edge of the picture",
+      "right": "the toe points toward the right edge of the picture",
+      "up": "the toe points toward the top edge of the picture",
+      "down": "the toe points toward the bottom edge of the picture"
+     },
+     "instructions": "Which way does the toe of the shoe held in the centre point, in the picture?"
+    }
+   }
+  },
+  "agent|held|abstain5": {
+   "state": "A robot is moving shoes on a table. The picture shows the shoe held in its centre from a camera above and behind the robot, looking away from the robot. The toe is the closed, rounded front end of the shoe; the heel is the back end, next to the opening for the foot.",
+   "questions": {
+    "toe": {
+     "type": "choice",
+     "criteria": {
+      "left": "the toe points toward the left edge of the picture",
+      "right": "the toe points toward the right edge of the picture",
+      "up": "the toe points toward the top edge of the picture",
+      "down": "the toe points toward the bottom edge of the picture",
+      "hidden": "the toe end of the shoe is hidden (for example under the gripper) or cannot be seen"
+     },
+     "instructions": "Which way does the toe of the shoe held in the centre point, in the picture?"
+    }
+   }
+  },
+  "top|centre|forced4": {
+   "state": "A robot is moving shoes on a table. The picture looks straight down at the shoe in its centre; the robot stands at the bottom edge of the picture. The toe is the closed, rounded front end of the shoe; the heel is the back end, next to the opening for the foot.",
+   "questions": {
+    "toe": {
+     "type": "choice",
+     "criteria": {
+      "left": "the toe points toward the left edge of the picture",
+      "right": "the toe points toward the right edge of the picture",
+      "up": "the toe points toward the top edge of the picture",
+      "down": "the toe points toward the bottom edge of the picture"
+     },
+     "instructions": "Which way does the toe of the shoe in the centre point, in the picture?"
+    }
+   }
+  },
+  "top|centre|abstain5": {
+   "state": "A robot is moving shoes on a table. The picture looks straight down at the shoe in its centre; the robot stands at the bottom edge of the picture. The toe is the closed, rounded front end of the shoe; the heel is the back end, next to the opening for the foot.",
+   "questions": {
+    "toe": {
+     "type": "choice",
+     "criteria": {
+      "left": "the toe points toward the left edge of the picture",
+      "right": "the toe points toward the right edge of the picture",
+      "up": "the toe points toward the top edge of the picture",
+      "down": "the toe points toward the bottom edge of the picture",
+      "hidden": "the toe end of the shoe is hidden (for example under the gripper) or cannot be seen"
+     },
+     "instructions": "Which way does the toe of the shoe in the centre point, in the picture?"
+    }
+   }
+  },
+  "top|held|forced4": {
+   "state": "A robot is moving shoes on a table. The picture looks straight down at the shoe held in its centre; the robot stands at the bottom edge of the picture. The toe is the closed, rounded front end of the shoe; the heel is the back end, next to the opening for the foot.",
+   "questions": {
+    "toe": {
+     "type": "choice",
+     "criteria": {
+      "left": "the toe points toward the left edge of the picture",
+      "right": "the toe points toward the right edge of the picture",
+      "up": "the toe points toward the top edge of the picture",
+      "down": "the toe points toward the bottom edge of the picture"
+     },
+     "instructions": "Which way does the toe of the shoe held in the centre point, in the picture?"
+    }
+   }
+  },
+  "top|held|abstain5": {
+   "state": "A robot is moving shoes on a table. The picture looks straight down at the shoe held in its centre; the robot stands at the bottom edge of the picture. The toe is the closed, rounded front end of the shoe; the heel is the back end, next to the opening for the foot.",
+   "questions": {
+    "toe": {
+     "type": "choice",
+     "criteria": {
+      "left": "the toe points toward the left edge of the picture",
+      "right": "the toe points toward the right edge of the picture",
+      "up": "the toe points toward the top edge of the picture",
+      "down": "the toe points toward the bottom edge of the picture",
+      "hidden": "the toe end of the shoe is hidden (for example under the gripper) or cannot be seen"
+     },
+     "instructions": "Which way does the toe of the shoe held in the centre point, in the picture?"
+    }
+   }
+  },
+  "top+agent|centre|forced4": {
+   "state": "A robot is moving shoes on a table. The first picture looks straight down at the shoe in its centre; the robot stands at the bottom edge of the picture. The second picture shows the same shoe from a camera above and behind the robot, looking away from the robot. The toe is the closed, rounded front end of the shoe; the heel is the back end, next to the opening for the foot.",
+   "questions": {
+    "toe": {
+     "type": "choice",
+     "criteria": {
+      "left": "the toe points toward the left edge of the picture",
+      "right": "the toe points toward the right edge of the picture",
+      "up": "the toe points toward the top edge of the picture",
+      "down": "the toe points toward the bottom edge of the picture"
+     },
+     "instructions": "Which way does the toe of the shoe in the centre point, in the first (top) picture?"
+    }
+   }
+  },
+  "top+agent|centre|abstain5": {
+   "state": "A robot is moving shoes on a table. The first picture looks straight down at the shoe in its centre; the robot stands at the bottom edge of the picture. The second picture shows the same shoe from a camera above and behind the robot, looking away from the robot. The toe is the closed, rounded front end of the shoe; the heel is the back end, next to the opening for the foot.",
+   "questions": {
+    "toe": {
+     "type": "choice",
+     "criteria": {
+      "left": "the toe points toward the left edge of the picture",
+      "right": "the toe points toward the right edge of the picture",
+      "up": "the toe points toward the top edge of the picture",
+      "down": "the toe points toward the bottom edge of the picture",
+      "hidden": "the toe end of the shoe is hidden (for example under the gripper) or cannot be seen"
+     },
+     "instructions": "Which way does the toe of the shoe in the centre point, in the first (top) picture?"
+    }
+   }
+  },
+  "top+agent|held|forced4": {
+   "state": "A robot is moving shoes on a table. The first picture looks straight down at the shoe held in its centre; the robot stands at the bottom edge of the picture. The second picture shows the same shoe from a camera above and behind the robot, looking away from the robot. The toe is the closed, rounded front end of the shoe; the heel is the back end, next to the opening for the foot.",
+   "questions": {
+    "toe": {
+     "type": "choice",
+     "criteria": {
+      "left": "the toe points toward the left edge of the picture",
+      "right": "the toe points toward the right edge of the picture",
+      "up": "the toe points toward the top edge of the picture",
+      "down": "the toe points toward the bottom edge of the picture"
+     },
+     "instructions": "Which way does the toe of the shoe held in the centre point, in the first (top) picture?"
+    }
+   }
+  },
+  "top+agent|held|abstain5": {
+   "state": "A robot is moving shoes on a table. The first picture looks straight down at the shoe held in its centre; the robot stands at the bottom edge of the picture. The second picture shows the same shoe from a camera above and behind the robot, looking away from the robot. The toe is the closed, rounded front end of the shoe; the heel is the back end, next to the opening for the foot.",
+   "questions": {
+    "toe": {
+     "type": "choice",
+     "criteria": {
+      "left": "the toe points toward the left edge of the picture",
+      "right": "the toe points toward the right edge of the picture",
+      "up": "the toe points toward the top edge of the picture",
+      "down": "the toe points toward the bottom edge of the picture",
+      "hidden": "the toe end of the shoe is hidden (for example under the gripper) or cannot be seen"
+     },
+     "instructions": "Which way does the toe of the shoe held in the centre point, in the first (top) picture?"
+    }
+   }
+  },
+  "top+agent+wrist|held|forced4": {
+   "state": "A robot is moving shoes on a table. The first picture looks straight down at the shoe held in its centre; the robot stands at the bottom edge of the picture. The second picture shows the same shoe from a camera above and behind the robot, looking away from the robot. The third picture is taken by a camera on the robot's wrist, looking past its gripper at the same shoe. The toe is the closed, rounded front end of the shoe; the heel is the back end, next to the opening for the foot.",
+   "questions": {
+    "toe": {
+     "type": "choice",
+     "criteria": {
+      "left": "the toe points toward the left edge of the picture",
+      "right": "the toe points toward the right edge of the picture",
+      "up": "the toe points toward the top edge of the picture",
+      "down": "the toe points toward the bottom edge of the picture"
+     },
+     "instructions": "Which way does the toe of the shoe held in the centre point, in the first (top) picture?"
+    }
+   }
+  },
+  "top+agent+wrist|held|abstain5": {
+   "state": "A robot is moving shoes on a table. The first picture looks straight down at the shoe held in its centre; the robot stands at the bottom edge of the picture. The second picture shows the same shoe from a camera above and behind the robot, looking away from the robot. The third picture is taken by a camera on the robot's wrist, looking past its gripper at the same shoe. The toe is the closed, rounded front end of the shoe; the heel is the back end, next to the opening for the foot.",
+   "questions": {
+    "toe": {
+     "type": "choice",
+     "criteria": {
+      "left": "the toe points toward the left edge of the picture",
+      "right": "the toe points toward the right edge of the picture",
+      "up": "the toe points toward the top edge of the picture",
+      "down": "the toe points toward the bottom edge of the picture",
+      "hidden": "the toe end of the shoe is hidden (for example under the gripper) or cannot be seen"
+     },
+     "instructions": "Which way does the toe of the shoe held in the centre point, in the first (top) picture?"
+    }
+   }
+  },
+  "wrist|held|forced4": {
+   "state": "A robot is moving shoes on a table. The picture is taken by a camera on the robot's wrist, looking past its gripper at the shoe its gripper holds. The toe is the closed, rounded front end of the shoe; the heel is the back end, next to the opening for the foot.",
+   "questions": {
+    "toe": {
+     "type": "choice",
+     "criteria": {
+      "left": "the toe points toward the left edge of the picture",
+      "right": "the toe points toward the right edge of the picture",
+      "up": "the toe points toward the top edge of the picture",
+      "down": "the toe points toward the bottom edge of the picture"
+     },
+     "instructions": "Which way does the toe of the shoe held by the gripper point, in the picture?"
+    }
+   }
+  },
+  "wrist|held|abstain5": {
+   "state": "A robot is moving shoes on a table. The picture is taken by a camera on the robot's wrist, looking past its gripper at the shoe its gripper holds. The toe is the closed, rounded front end of the shoe; the heel is the back end, next to the opening for the foot.",
+   "questions": {
+    "toe": {
+     "type": "choice",
+     "criteria": {
+      "left": "the toe points toward the left edge of the picture",
+      "right": "the toe points toward the right edge of the picture",
+      "up": "the toe points toward the top edge of the picture",
+      "down": "the toe points toward the bottom edge of the picture",
+      "hidden": "the toe end of the shoe is hidden (for example under the gripper) or cannot be seen"
+     },
+     "instructions": "Which way does the toe of the shoe held by the gripper point, in the picture?"
+    }
+   }
+  }
+ }
+}

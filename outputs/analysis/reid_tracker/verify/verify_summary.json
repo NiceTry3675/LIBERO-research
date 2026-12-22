@@ -1,0 +1,1710 @@
+{
+ "checks": {
+  "answers": {
+   "sep2": [
+    389,
+    389
+   ],
+   "one_tb": [
+    389,
+    389
+   ]
+  },
+  "top_dupes": 0,
+  "sep2_vs_top_argmax_same": 389,
+  "sep2_vs_top_probs_identical": 389,
+  "unbound_tile_objects": []
+ },
+ "acc": {
+  "primary/sep2": {
+   "trk_only": 0.8946,
+   "trk_fuse": 0.8946,
+   "trk_fuse_tile": 0.928,
+   "gt_only": 0.8997,
+   "gt_fuse": 0.9023,
+   "gt_fuse_tile": 0.9332,
+   "clef": 0.8123,
+   "clef_tile": 0.8766
+  },
+  "primary/one_tb": {
+   "trk_only": 0.8946,
+   "trk_fuse": 0.9126,
+   "trk_fuse_tile": 0.9563,
+   "gt_only": 0.8997,
+   "gt_fuse": 0.9306,
+   "gt_fuse_tile": 0.9692,
+   "clef": 0.8252,
+   "clef_tile": 0.8997
+  },
+  "static/sep2": {
+   "trk_only": 0.8946,
+   "trk_fuse": 0.8946,
+   "trk_fuse_tile": 0.928,
+   "gt_only": 0.8997,
+   "gt_fuse": 0.9023,
+   "gt_fuse_tile": 0.9332,
+   "clef": 0.8123,
+   "clef_tile": 0.8766
+  },
+  "static/one_tb": {
+   "trk_only": 0.8946,
+   "trk_fuse": 0.9126,
+   "trk_fuse_tile": 0.9563,
+   "gt_only": 0.8997,
+   "gt_fuse": 0.9306,
+   "gt_fuse_tile": 0.9692,
+   "clef": 0.8252,
+   "clef_tile": 0.8997
+  },
+  "naive/sep2": {
+   "trk_only": 0.7969,
+   "trk_fuse": 0.856,
+   "trk_fuse_tile": 0.8869,
+   "gt_only": 0.8997,
+   "gt_fuse": 0.9023,
+   "gt_fuse_tile": 0.9332,
+   "clef": 0.8123,
+   "clef_tile": 0.8766
+  },
+  "naive/one_tb": {
+   "trk_only": 0.7969,
+   "trk_fuse": 0.874,
+   "trk_fuse_tile": 0.9049,
+   "gt_only": 0.8997,
+   "gt_fuse": 0.9306,
+   "gt_fuse_tile": 0.9692,
+   "clef": 0.8252,
+   "clef_tile": 0.8997
+  },
+  "post/sep2": {
+   "trk_only": 0.8946,
+   "trk_fuse": 0.8946,
+   "trk_fuse_tile": 0.928,
+   "gt_only": 0.8997,
+   "gt_fuse": 0.9023,
+   "gt_fuse_tile": 0.9332,
+   "clef": 0.8123,
+   "clef_tile": 0.8766
+  },
+  "post/one_tb": {
+   "trk_only": 0.8946,
+   "trk_fuse": 0.9126,
+   "trk_fuse_tile": 0.9563,
+   "gt_only": 0.8997,
+   "gt_fuse": 0.9306,
+   "gt_fuse_tile": 0.9692,
+   "clef": 0.8252,
+   "clef_tile": 0.8997
+  },
+  "gap_robot/sep2": {
+   "trk_only": 0.8946,
+   "trk_fuse": 0.8946,
+   "trk_fuse_tile": 0.928,
+   "gt_only": 0.8997,
+   "gt_fuse": 0.9023,
+   "gt_fuse_tile": 0.9332,
+   "clef": 0.8123,
+   "clef_tile": 0.8766
+  },
+  "gap_robot/one_tb": {
+   "trk_only": 0.8946,
+   "trk_fuse": 0.9126,
+   "trk_fuse_tile": 0.9563,
+   "gt_only": 0.8997,
+   "gt_fuse": 0.9306,
+   "gt_fuse_tile": 0.9692,
+   "clef": 0.8252,
+   "clef_tile": 0.8997
+  },
+  "tc_exact/sep2": {
+   "trk_only": 0.8946,
+   "trk_fuse": 0.8946,
+   "trk_fuse_tile": 0.928,
+   "gt_only": 0.8997,
+   "gt_fuse": 0.9023,
+   "gt_fuse_tile": 0.9332,
+   "clef": 0.8123,
+   "clef_tile": 0.8766
+  },
+  "tc_exact/one_tb": {
+   "trk_only": 0.8946,
+   "trk_fuse": 0.9126,
+   "trk_fuse_tile": 0.9563,
+   "gt_only": 0.8997,
+   "gt_fuse": 0.9306,
+   "gt_fuse_tile": 0.9692,
+   "clef": 0.8252,
+   "clef_tile": 0.8997
+  }
+ },
+ "acc_unrounded_primary": {
+  "sep2": {
+   "trk_only": 0.8946,
+   "trk_fuse": 0.8946,
+   "trk_fuse_tile": 0.928,
+   "gt_only": 0.8997,
+   "gt_fuse": 0.9023,
+   "gt_fuse_tile": 0.9332,
+   "clef": 0.8123,
+   "clef_tile": 0.8766
+  },
+  "one_tb": {
+   "trk_only": 0.8946,
+   "trk_fuse": 0.9126,
+   "trk_fuse_tile": 0.9563,
+   "gt_only": 0.8997,
+   "gt_fuse": 0.9306,
+   "gt_fuse_tile": 0.9692,
+   "clef": 0.8252,
+   "clef_tile": 0.8997
+  }
+ },
+ "primary": {
+  "diff": [
+   0.033419023136246784,
+   -0.06684530841935082,
+   0.15385338345864652
+  ],
+  "reading": "no detectable difference",
+  "alt_seed": [
+   0.033419023136246784,
+   -0.06620209722095394,
+   0.15142194818850968
+  ],
+  "discordant": [
+   32,
+   19
+  ],
+  "mcnemar_p": 0.09191454981585423
+ },
+ "contrasts": {
+  "primary/sep2: trk_fuse_tile - trk_only": [
+   0.0334,
+   -0.0668,
+   0.1539,
+   "no detectable difference"
+  ],
+  "primary/sep2: trk_fuse - trk_only": [
+   0.0,
+   -0.1003,
+   0.1095,
+   "no detectable difference"
+  ],
+  "primary/sep2: trk_fuse_tile - gt_fuse_tile": [
+   -0.0051,
+   -0.0171,
+   0.0063,
+   "no detectable difference"
+  ],
+  "primary/sep2: trk_only - gt_only": [
+   -0.0051,
+   -0.0155,
+   0.0,
+   "no detectable difference"
+  ],
+  "primary/sep2: gt_fuse - gt_only": [
+   0.0026,
+   -0.0972,
+   0.1104,
+   "no detectable difference"
+  ],
+  "primary/sep2: gt_fuse_tile - gt_only": [
+   0.0334,
+   -0.0648,
+   0.1473,
+   "no detectable difference"
+  ],
+  "primary/one_tb: trk_fuse_tile - trk_only": [
+   0.0617,
+   -0.0266,
+   0.1679,
+   "no detectable difference"
+  ],
+  "primary/one_tb: trk_fuse - trk_only": [
+   0.018,
+   -0.0772,
+   0.1259,
+   "no detectable difference"
+  ],
+  "primary/one_tb: trk_fuse_tile - gt_fuse_tile": [
+   -0.0129,
+   -0.0292,
+   0.0,
+   "no detectable difference"
+  ],
+  "primary/one_tb: trk_only - gt_only": [
+   -0.0051,
+   -0.0155,
+   0.0,
+   "no detectable difference"
+  ],
+  "primary/one_tb: gt_fuse - gt_only": [
+   0.0308,
+   -0.0511,
+   0.1286,
+   "no detectable difference"
+  ],
+  "primary/one_tb: gt_fuse_tile - gt_only": [
+   0.0694,
+   -0.0131,
+   0.1676,
+   "no detectable difference"
+  ],
+  "static/sep2: trk_fuse_tile - trk_only": [
+   0.0334,
+   -0.0668,
+   0.1539,
+   "no detectable difference"
+  ],
+  "static/sep2: trk_fuse - trk_only": [
+   0.0,
+   -0.1003,
+   0.1095,
+   "no detectable difference"
+  ],
+  "static/sep2: trk_fuse_tile - gt_fuse_tile": [
+   -0.0051,
+   -0.0171,
+   0.0063,
+   "no detectable difference"
+  ],
+  "static/sep2: trk_only - gt_only": [
+   -0.0051,
+   -0.0155,
+   0.0,
+   "no detectable difference"
+  ],
+  "static/sep2: gt_fuse - gt_only": [
+   0.0026,
+   -0.0972,
+   0.1104,
+   "no detectable difference"
+  ],
+  "static/sep2: gt_fuse_tile - gt_only": [
+   0.0334,
+   -0.0648,
+   0.1473,
+   "no detectable difference"
+  ],
+  "static/one_tb: trk_fuse_tile - trk_only": [
+   0.0617,
+   -0.0266,
+   0.1679,
+   "no detectable difference"
+  ],
+  "static/one_tb: trk_fuse - trk_only": [
+   0.018,
+   -0.0772,
+   0.1259,
+   "no detectable difference"
+  ],
+  "static/one_tb: trk_fuse_tile - gt_fuse_tile": [
+   -0.0129,
+   -0.0292,
+   0.0,
+   "no detectable difference"
+  ],
+  "static/one_tb: trk_only - gt_only": [
+   -0.0051,
+   -0.0155,
+   0.0,
+   "no detectable difference"
+  ],
+  "static/one_tb: gt_fuse - gt_only": [
+   0.0308,
+   -0.0511,
+   0.1286,
+   "no detectable difference"
+  ],
+  "static/one_tb: gt_fuse_tile - gt_only": [
+   0.0694,
+   -0.0131,
+   0.1676,
+   "no detectable difference"
+  ],
+  "naive/sep2: trk_fuse_tile - trk_only": [
+   0.09,
+   -0.0262,
+   0.2234,
+   "no detectable difference"
+  ],
+  "naive/sep2: trk_fuse - trk_only": [
+   0.0591,
+   -0.0731,
+   0.1973,
+   "no detectable difference"
+  ],
+  "naive/sep2: trk_fuse_tile - gt_fuse_tile": [
+   -0.0463,
+   -0.1497,
+   0.0227,
+   "no detectable difference"
+  ],
+  "naive/sep2: trk_only - gt_only": [
+   -0.1028,
+   -0.2327,
+   -0.0212,
+   "Clef hurts"
+  ],
+  "naive/sep2: gt_fuse - gt_only": [
+   0.0026,
+   -0.0972,
+   0.1104,
+   "no detectable difference"
+  ],
+  "naive/sep2: gt_fuse_tile - gt_only": [
+   0.0334,
+   -0.0648,
+   0.1473,
+   "no detectable difference"
+  ],
+  "naive/one_tb: trk_fuse_tile - trk_only": [
+   0.108,
+   0.0,
+   0.2359,
+   "no detectable difference"
+  ],
+  "naive/one_tb: trk_fuse - trk_only": [
+   0.0771,
+   -0.0447,
+   0.2082,
+   "no detectable difference"
+  ],
+  "naive/one_tb: trk_fuse_tile - gt_fuse_tile": [
+   -0.0643,
+   -0.1629,
+   -0.0039,
+   "Clef hurts"
+  ],
+  "naive/one_tb: trk_only - gt_only": [
+   -0.1028,
+   -0.2327,
+   -0.0212,
+   "Clef hurts"
+  ],
+  "naive/one_tb: gt_fuse - gt_only": [
+   0.0308,
+   -0.0511,
+   0.1286,
+   "no detectable difference"
+  ],
+  "naive/one_tb: gt_fuse_tile - gt_only": [
+   0.0694,
+   -0.0131,
+   0.1676,
+   "no detectable difference"
+  ],
+  "post/sep2: trk_fuse_tile - trk_only": [
+   0.0334,
+   -0.0668,
+   0.1539,
+   "no detectable difference"
+  ],
+  "post/sep2: trk_fuse - trk_only": [
+   0.0,
+   -0.1003,
+   0.1095,
+   "no detectable difference"
+  ],
+  "post/sep2: trk_fuse_tile - gt_fuse_tile": [
+   -0.0051,
+   -0.0171,
+   0.0063,
+   "no detectable difference"
+  ],
+  "post/sep2: trk_only - gt_only": [
+   -0.0051,
+   -0.0155,
+   0.0,
+   "no detectable difference"
+  ],
+  "post/sep2: gt_fuse - gt_only": [
+   0.0026,
+   -0.0972,
+   0.1104,
+   "no detectable difference"
+  ],
+  "post/sep2: gt_fuse_tile - gt_only": [
+   0.0334,
+   -0.0648,
+   0.1473,
+   "no detectable difference"
+  ],
+  "post/one_tb: trk_fuse_tile - trk_only": [
+   0.0617,
+   -0.0266,
+   0.1679,
+   "no detectable difference"
+  ],
+  "post/one_tb: trk_fuse - trk_only": [
+   0.018,
+   -0.0772,
+   0.1259,
+   "no detectable difference"
+  ],
+  "post/one_tb: trk_fuse_tile - gt_fuse_tile": [
+   -0.0129,
+   -0.0292,
+   0.0,
+   "no detectable difference"
+  ],
+  "post/one_tb: trk_only - gt_only": [
+   -0.0051,
+   -0.0155,
+   0.0,
+   "no detectable difference"
+  ],
+  "post/one_tb: gt_fuse - gt_only": [
+   0.0308,
+   -0.0511,
+   0.1286,
+   "no detectable difference"
+  ],
+  "post/one_tb: gt_fuse_tile - gt_only": [
+   0.0694,
+   -0.0131,
+   0.1676,
+   "no detectable difference"
+  ],
+  "gap_robot/sep2: trk_fuse_tile - trk_only": [
+   0.0334,
+   -0.0668,
+   0.1539,
+   "no detectable difference"
+  ],
+  "gap_robot/sep2: trk_fuse - trk_only": [
+   0.0,
+   -0.1003,
+   0.1095,
+   "no detectable difference"
+  ],
+  "gap_robot/sep2: trk_fuse_tile - gt_fuse_tile": [
+   -0.0051,
+   -0.0171,
+   0.0063,
+   "no detectable difference"
+  ],
+  "gap_robot/sep2: trk_only - gt_only": [
+   -0.0051,
+   -0.0155,
+   0.0,
+   "no detectable difference"
+  ],
+  "gap_robot/sep2: gt_fuse - gt_only": [
+   0.0026,
+   -0.0972,
+   0.1104,
+   "no detectable difference"
+  ],
+  "gap_robot/sep2: gt_fuse_tile - gt_only": [
+   0.0334,
+   -0.0648,
+   0.1473,
+   "no detectable difference"
+  ],
+  "gap_robot/one_tb: trk_fuse_tile - trk_only": [
+   0.0617,
+   -0.0266,
+   0.1679,
+   "no detectable difference"
+  ],
+  "gap_robot/one_tb: trk_fuse - trk_only": [
+   0.018,
+   -0.0772,
+   0.1259,
+   "no detectable difference"
+  ],
+  "gap_robot/one_tb: trk_fuse_tile - gt_fuse_tile": [
+   -0.0129,
+   -0.0292,
+   0.0,
+   "no detectable difference"
+  ],
+  "gap_robot/one_tb: trk_only - gt_only": [
+   -0.0051,
+   -0.0155,
+   0.0,
+   "no detectable difference"
+  ],
+  "gap_robot/one_tb: gt_fuse - gt_only": [
+   0.0308,
+   -0.0511,
+   0.1286,
+   "no detectable difference"
+  ],
+  "gap_robot/one_tb: gt_fuse_tile - gt_only": [
+   0.0694,
+   -0.0131,
+   0.1676,
+   "no detectable difference"
+  ],
+  "tc_exact/sep2: trk_fuse_tile - trk_only": [
+   0.0334,
+   -0.0668,
+   0.1539,
+   "no detectable difference"
+  ],
+  "tc_exact/sep2: trk_fuse - trk_only": [
+   0.0,
+   -0.1003,
+   0.1095,
+   "no detectable difference"
+  ],
+  "tc_exact/sep2: trk_fuse_tile - gt_fuse_tile": [
+   -0.0051,
+   -0.0171,
+   0.0063,
+   "no detectable difference"
+  ],
+  "tc_exact/sep2: trk_only - gt_only": [
+   -0.0051,
+   -0.0155,
+   0.0,
+   "no detectable difference"
+  ],
+  "tc_exact/sep2: gt_fuse - gt_only": [
+   0.0026,
+   -0.0972,
+   0.1104,
+   "no detectable difference"
+  ],
+  "tc_exact/sep2: gt_fuse_tile - gt_only": [
+   0.0334,
+   -0.0648,
+   0.1473,
+   "no detectable difference"
+  ],
+  "tc_exact/one_tb: trk_fuse_tile - trk_only": [
+   0.0617,
+   -0.0266,
+   0.1679,
+   "no detectable difference"
+  ],
+  "tc_exact/one_tb: trk_fuse - trk_only": [
+   0.018,
+   -0.0772,
+   0.1259,
+   "no detectable difference"
+  ],
+  "tc_exact/one_tb: trk_fuse_tile - gt_fuse_tile": [
+   -0.0129,
+   -0.0292,
+   0.0,
+   "no detectable difference"
+  ],
+  "tc_exact/one_tb: trk_only - gt_only": [
+   -0.0051,
+   -0.0155,
+   0.0,
+   "no detectable difference"
+  ],
+  "tc_exact/one_tb: gt_fuse - gt_only": [
+   0.0308,
+   -0.0511,
+   0.1286,
+   "no detectable difference"
+  ],
+  "tc_exact/one_tb: gt_fuse_tile - gt_only": [
+   0.0694,
+   -0.0131,
+   0.1676,
+   "no detectable difference"
+  ]
+ },
+ "strata_primary": {
+  "sep2/moved": {
+   "n": 251,
+   "eps": 17,
+   "trk_only": 0.8367,
+   "trk_fuse_tile": 0.8924,
+   "diff": [
+    0.0558,
+    -0.1022,
+    0.2447
+   ]
+  },
+  "sep2/not moved": {
+   "n": 138,
+   "eps": 22,
+   "trk_only": 1.0,
+   "trk_fuse_tile": 0.9928,
+   "diff": [
+    -0.0072,
+    -0.0246,
+    0.0
+   ]
+  },
+  "sep2/twin": {
+   "n": 190,
+   "eps": 9,
+   "trk_only": 0.9263,
+   "trk_fuse_tile": 0.9105,
+   "diff": [
+    -0.0158,
+    -0.1694,
+    0.1842
+   ]
+  },
+  "sep2/no twin": {
+   "n": 199,
+   "eps": 18,
+   "trk_only": 0.8643,
+   "trk_fuse_tile": 0.9447,
+   "diff": [
+    0.0804,
+    -0.0202,
+    0.2179
+   ]
+  },
+  "sep2/all tiles on own blob": {
+   "n": 336,
+   "eps": 21,
+   "trk_only": 0.9077,
+   "trk_fuse_tile": 0.9405,
+   "diff": [
+    0.0327,
+    -0.0601,
+    0.1522
+   ]
+  },
+  "sep2/tracker frozen": {
+   "n": 296,
+   "eps": 20,
+   "trk_only": 0.8615,
+   "trk_fuse_tile": 0.9054,
+   "diff": [
+    0.0439,
+    -0.0884,
+    0.2075
+   ]
+  },
+  "one_tb/moved": {
+   "n": 251,
+   "eps": 17,
+   "trk_only": 0.8367,
+   "trk_fuse_tile": 0.9363,
+   "diff": [
+    0.0996,
+    -0.0384,
+    0.2628
+   ]
+  },
+  "one_tb/not moved": {
+   "n": 138,
+   "eps": 22,
+   "trk_only": 1.0,
+   "trk_fuse_tile": 0.9928,
+   "diff": [
+    -0.0072,
+    -0.0246,
+    0.0
+   ]
+  },
+  "one_tb/twin": {
+   "n": 190,
+   "eps": 9,
+   "trk_only": 0.9263,
+   "trk_fuse_tile": 0.9684,
+   "diff": [
+    0.0421,
+    -0.0726,
+    0.201
+   ]
+  },
+  "one_tb/no twin": {
+   "n": 199,
+   "eps": 18,
+   "trk_only": 0.8643,
+   "trk_fuse_tile": 0.9447,
+   "diff": [
+    0.0804,
+    -0.0266,
+    0.2256
+   ]
+  },
+  "one_tb/all tiles on own blob": {
+   "n": 336,
+   "eps": 21,
+   "trk_only": 0.9077,
+   "trk_fuse_tile": 0.9732,
+   "diff": [
+    0.0655,
+    -0.012,
+    0.1698
+   ]
+  },
+  "one_tb/tracker frozen": {
+   "n": 296,
+   "eps": 20,
+   "trk_only": 0.8615,
+   "trk_fuse_tile": 0.9426,
+   "diff": [
+    0.0811,
+    -0.0367,
+    0.2222
+   ]
+  }
+ },
+ "tracker": {
+  "wrong": 41,
+  "wrong_by_target": {
+   "pick_diverse_bottles/episode_002|bottle2": 14,
+   "place_object_scale/episode_000|object": 18,
+   "place_object_scale/episode_001|object": 8,
+   "place_object_scale/episode_002|object": 1
+  },
+  "wrong_status": {
+   "held": 41
+  },
+  "wrong_also_gt_only": 39,
+  "trk_vs_gt_only_disagree": 2,
+  "status_at_items": {
+   "moved": 93,
+   "held": 295,
+   "near": 1
+  },
+  "status_all_turns": {
+   "moved": 193,
+   "held": 733,
+   "near": 6,
+   "moved_wrong": 1
+  },
+  "fallback_tiles": 56,
+  "items_with_fallback": 53,
+  "target_tile_fallback": 36,
+  "blob_to_true_offset_cm": {
+   "p50": 0.77,
+   "p90": 11.69,
+   "p99": 20.18,
+   "max": 23.19
+  },
+  "tiles_blob_offset_gt10": [
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_000|c6|bottle1",
+    3,
+    11.6
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_000|c6|bottle2",
+    3,
+    11.6
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_000|c11|bottle1",
+    3,
+    12.4
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_000|c11|bottle2",
+    1,
+    12.4
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_002|c5|bottle1",
+    1,
+    15.8
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_002|c5|bottle2",
+    1,
+    15.8
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_002|c11|bottle1",
+    1,
+    17.3
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_002|c11|bottle2",
+    1,
+    17.3
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_002|c13|bottle1",
+    1,
+    10.4
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_002|c13|bottle2",
+    2,
+    10.4
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_002|c15|bottle1",
+    1,
+    21.9
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_002|c15|bottle1",
+    2,
+    10.9
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_002|c15|bottle2",
+    1,
+    10.9
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_002|c15|bottle2",
+    2,
+    21.9
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_002|c17|bottle1",
+    1,
+    15.9
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_002|c17|bottle1",
+    2,
+    11.0
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_002|c17|bottle2",
+    1,
+    11.0
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_002|c17|bottle2",
+    2,
+    15.9
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_002|c20|bottle1",
+    1,
+    11.3
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_002|c20|bottle1",
+    2,
+    15.9
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_002|c20|bottle2",
+    1,
+    11.3
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_002|c20|bottle2",
+    2,
+    15.9
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_002|c23|bottle1",
+    1,
+    11.2
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_002|c23|bottle1",
+    2,
+    16.0
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_002|c23|bottle2",
+    1,
+    16.0
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_002|c23|bottle2",
+    2,
+    11.2
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_002|c25|bottle1",
+    1,
+    11.3
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_002|c25|bottle1",
+    2,
+    11.4
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_002|c25|bottle2",
+    1,
+    11.3
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_002|c25|bottle2",
+    2,
+    11.4
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_002|c28|bottle1",
+    1,
+    11.7
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_002|c28|bottle1",
+    2,
+    11.8
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_002|c28|bottle2",
+    1,
+    11.7
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_002|c28|bottle2",
+    2,
+    11.8
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_002|c30|bottle1",
+    1,
+    11.7
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_002|c30|bottle1",
+    2,
+    11.8
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_002|c30|bottle2",
+    1,
+    11.7
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_002|c30|bottle2",
+    2,
+    11.8
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_002|c33|bottle1",
+    2,
+    11.8
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_002|c33|bottle2",
+    1,
+    11.8
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_002|c35|bottle1",
+    2,
+    11.8
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_002|c35|bottle2",
+    1,
+    11.8
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_002|c37|bottle1",
+    2,
+    11.8
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_002|c37|bottle2",
+    2,
+    11.8
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_002|c40|bottle1",
+    1,
+    11.8
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_002|c40|bottle1",
+    2,
+    11.3
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_002|c40|bottle2",
+    1,
+    11.8
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_002|c40|bottle2",
+    2,
+    11.3
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_002|c42|bottle1",
+    2,
+    11.8
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_002|c42|bottle2",
+    1,
+    11.8
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_002|c46|bottle1",
+    2,
+    11.8
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_002|c46|bottle2",
+    2,
+    11.8
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_002|c49|bottle1",
+    1,
+    11.8
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_002|c49|bottle1",
+    2,
+    23.2
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_002|c49|bottle2",
+    1,
+    11.8
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_002|c49|bottle2",
+    2,
+    23.2
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_002|c52|bottle1",
+    1,
+    11.8
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_002|c52|bottle1",
+    2,
+    22.3
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_002|c52|bottle2",
+    1,
+    22.3
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_002|c52|bottle2",
+    2,
+    11.8
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_002|c54|bottle1",
+    1,
+    11.8
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_002|c54|bottle1",
+    2,
+    16.4
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_002|c54|bottle2",
+    1,
+    16.4
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_002|c54|bottle2",
+    2,
+    11.8
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_003|c5|bottle1",
+    2,
+    10.8
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_003|c5|bottle2",
+    2,
+    10.8
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_003|c7|bottle1",
+    1,
+    13.6
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_003|c7|bottle1",
+    2,
+    12.4
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_003|c7|bottle2",
+    1,
+    12.4
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_003|c7|bottle2",
+    2,
+    13.6
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_003|c9|bottle1",
+    1,
+    17.9
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_003|c9|bottle1",
+    2,
+    10.3
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_003|c9|bottle2",
+    1,
+    17.9
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_003|c9|bottle2",
+    2,
+    10.3
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_003|c12|bottle1",
+    1,
+    15.1
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_003|c12|bottle1",
+    2,
+    15.3
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_003|c12|bottle2",
+    1,
+    15.3
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_003|c12|bottle2",
+    2,
+    15.1
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_003|c14|bottle1",
+    1,
+    14.9
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_003|c14|bottle2",
+    2,
+    14.9
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_003|c22|bottle1",
+    1,
+    14.7
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_003|c22|bottle2",
+    2,
+    14.7
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_003|c25|bottle1",
+    1,
+    14.8
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_003|c25|bottle2",
+    1,
+    14.8
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_003|c27|bottle1",
+    1,
+    11.4
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_003|c27|bottle2",
+    2,
+    11.4
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_003|c29|bottle1",
+    1,
+    10.4
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_003|c29|bottle2",
+    2,
+    10.4
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_003|c31|bottle1",
+    1,
+    11.2
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_003|c31|bottle2",
+    1,
+    11.2
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_003|c33|bottle1",
+    1,
+    11.1
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_003|c33|bottle2",
+    2,
+    11.1
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_003|c36|bottle1",
+    1,
+    10.1
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_003|c36|bottle1",
+    2,
+    12.9
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_003|c36|bottle2",
+    1,
+    12.9
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_003|c36|bottle2",
+    2,
+    10.1
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_003|c39|bottle1",
+    1,
+    11.3
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_003|c39|bottle1",
+    2,
+    10.1
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_003|c39|bottle2",
+    1,
+    10.1
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_003|c39|bottle2",
+    2,
+    11.3
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_003|c41|bottle1",
+    1,
+    10.7
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_003|c41|bottle2",
+    1,
+    10.7
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_003|c43|bottle1",
+    2,
+    11.8
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_003|c43|bottle2",
+    1,
+    11.8
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_003|c46|bottle1",
+    2,
+    11.4
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_003|c46|bottle2",
+    1,
+    11.4
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_003|c49|bottle1",
+    1,
+    11.7
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_003|c49|bottle2",
+    1,
+    11.7
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_003|c51|bottle1",
+    2,
+    11.8
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_003|c51|bottle2",
+    2,
+    11.8
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_003|c53|bottle1",
+    1,
+    11.8
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_003|c53|bottle2",
+    1,
+    11.8
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_005|c24|bottle2",
+    1,
+    12.7
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_005|c28|bottle2",
+    2,
+    10.8
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_006|c5|bottle2",
+    2,
+    11.0
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_006|c7|bottle2",
+    1,
+    10.1
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_006|c10|bottle2",
+    2,
+    11.9
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_006|c12|bottle2",
+    1,
+    11.8
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_006|c14|bottle2",
+    1,
+    11.6
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_006|c16|bottle2",
+    2,
+    11.3
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_008|c5|bottle1",
+    2,
+    11.4
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_008|c5|bottle2",
+    1,
+    11.4
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_008|c7|bottle1",
+    2,
+    17.3
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_008|c7|bottle2",
+    3,
+    17.3
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_008|c11|bottle1",
+    1,
+    11.1
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_008|c11|bottle2",
+    3,
+    11.1
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_008|c14|bottle1",
+    1,
+    21.6
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_008|c14|bottle2",
+    3,
+    21.6
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_008|c18|bottle1",
+    2,
+    19.4
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_008|c18|bottle2",
+    2,
+    19.4
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_008|c20|bottle1",
+    3,
+    18.7
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_008|c20|bottle2",
+    2,
+    18.7
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_008|c22|bottle1",
+    1,
+    19.0
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_008|c22|bottle2",
+    3,
+    19.0
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_008|c24|bottle1",
+    2,
+    20.2
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_008|c24|bottle2",
+    2,
+    20.2
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_008|c26|bottle1",
+    2,
+    20.2
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_008|c26|bottle2",
+    3,
+    20.2
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_008|c28|bottle1",
+    3,
+    18.8
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_008|c28|bottle2",
+    3,
+    18.8
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_008|c32|bottle1",
+    2,
+    11.6
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_008|c32|bottle2",
+    2,
+    11.6
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_008|c34|bottle1",
+    3,
+    11.6
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_008|c34|bottle2",
+    2,
+    11.6
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_008|c36|bottle1",
+    1,
+    11.2
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_008|c41|bottle1",
+    2,
+    11.6
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_008|c44|bottle1",
+    1,
+    11.6
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_008|c46|bottle1",
+    2,
+    14.2
+   ],
+   [
+    "reid|eval_baseline/pick_diverse_bottles/episode_008|c48|bottle1",
+    1,
+    11.1
+   ]
+  ]
+ },
+ "fix_targets": {
+  "pick_diverse_bottles/episode_002|bottle2": 14,
+  "place_object_scale/episode_000|object": 11,
+  "place_object_scale/episode_001|object": 7
+ },
+ "break_twin": [
+  17,
+  19
+ ],
+ "episodes_better_worse_same": {
+  "same": 15,
+  "worse": 4,
+  "better": 3
+ },
+ "per_item_mismatch_vs_rescore": {
+  "sep2/trk_only": 0,
+  "sep2/trk_fuse": 0,
+  "sep2/trk_fuse_tile": 0,
+  "sep2/gt_only": 0,
+  "sep2/gt_fuse": 0,
+  "sep2/gt_fuse_tile": 0,
+  "sep2/clef": 0,
+  "sep2/clef_tile": 0,
+  "sep2/tile_flags": 0,
+  "sep2/status": 0,
+  "one_tb/trk_only": 0,
+  "one_tb/trk_fuse": 0,
+  "one_tb/trk_fuse_tile": 0,
+  "one_tb/gt_only": 0,
+  "one_tb/gt_fuse": 0,
+  "one_tb/gt_fuse_tile": 0,
+  "one_tb/clef": 0,
+  "one_tb/clef_tile": 0,
+  "one_tb/tile_flags": 0,
+  "one_tb/status": 0
+ },
+ "blobs_same_as_rescore_cache": "659/659",
+ "blobs_same_as_g1": "229/229",
+ "extra": {
+  "static_vs_primary_pick_diff/sep2": {
+   "trk_only": 0,
+   "trk_fuse": 0,
+   "trk_fuse_tile": 0,
+   "gt_only": 0,
+   "gt_fuse": 0,
+   "gt_fuse_tile": 0,
+   "clef": 0,
+   "clef_tile": 0
+  },
+  "post_vs_primary_pick_diff/sep2": {
+   "trk_only": 0,
+   "trk_fuse": 0,
+   "trk_fuse_tile": 0,
+   "gt_only": 0,
+   "gt_fuse": 0,
+   "gt_fuse_tile": 0,
+   "clef": 0,
+   "clef_tile": 0
+  },
+  "gap_robot_vs_primary_pick_diff/sep2": {
+   "trk_only": 0,
+   "trk_fuse": 0,
+   "trk_fuse_tile": 0,
+   "gt_only": 0,
+   "gt_fuse": 0,
+   "gt_fuse_tile": 0,
+   "clef": 0,
+   "clef_tile": 0
+  },
+  "tc_exact_vs_primary_pick_diff/sep2": {
+   "trk_only": 0,
+   "trk_fuse": 0,
+   "trk_fuse_tile": 0,
+   "gt_only": 0,
+   "gt_fuse": 0,
+   "gt_fuse_tile": 0,
+   "clef": 0,
+   "clef_tile": 0
+  },
+  "static_vs_primary_pick_diff/one_tb": {
+   "trk_only": 0,
+   "trk_fuse": 0,
+   "trk_fuse_tile": 0,
+   "gt_only": 0,
+   "gt_fuse": 0,
+   "gt_fuse_tile": 0,
+   "clef": 0,
+   "clef_tile": 0
+  },
+  "post_vs_primary_pick_diff/one_tb": {
+   "trk_only": 0,
+   "trk_fuse": 0,
+   "trk_fuse_tile": 0,
+   "gt_only": 0,
+   "gt_fuse": 0,
+   "gt_fuse_tile": 0,
+   "clef": 0,
+   "clef_tile": 0
+  },
+  "gap_robot_vs_primary_pick_diff/one_tb": {
+   "trk_only": 0,
+   "trk_fuse": 0,
+   "trk_fuse_tile": 0,
+   "gt_only": 0,
+   "gt_fuse": 0,
+   "gt_fuse_tile": 0,
+   "clef": 0,
+   "clef_tile": 0
+  },
+  "tc_exact_vs_primary_pick_diff/one_tb": {
+   "trk_only": 0,
+   "trk_fuse": 0,
+   "trk_fuse_tile": 0,
+   "gt_only": 0,
+   "gt_fuse": 0,
+   "gt_fuse_tile": 0,
+   "clef": 0,
+   "clef_tile": 0
+  },
+  "primary_minus_static_centre_cm": {
+   "p50": 0.0,
+   "p90": 0.1,
+   "max": 3.58,
+   "n_gt1cm": 15
+  },
+  "frozen_reason_at_items": {
+   "pick_diverse_bottles: clear": 15,
+   "pick_diverse_bottles: +tipGT+tipTrack": 27,
+   "pick_diverse_bottles: lift+tipGT+tipTrack": 20,
+   "pick_diverse_bottles: lift": 69,
+   "pick_diverse_bottles: lift+tipGT": 56,
+   "pick_diverse_bottles: +tipGT": 6,
+   "pick_diverse_bottles: lift+tipTrack": 23,
+   "pick_diverse_bottles: +tipTrack": 1,
+   "place_bread_basket: clear": 78,
+   "place_bread_basket: +tipGT+tipTrack": 8,
+   "place_object_scale: +tipGT+tipTrack": 43,
+   "place_object_scale: lift+tipGT": 5,
+   "place_object_scale: +tipGT": 23,
+   "place_object_scale: lift+tipGT+tipTrack": 4,
+   "place_object_scale: lift+tipTrack": 1,
+   "place_object_scale: lift": 10
+  },
+  "lift_cm_at_items": {
+   "pick_diverse_bottles": [
+    0.0,
+    3.9,
+    20.8
+   ],
+   "place_bread_basket": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "place_object_scale": [
+    0.0,
+    0.0,
+    4.6
+   ]
+  },
+  "tiles_blob_far_from_origin_gt8cm": {
+   "n": 217,
+   "by_model": {
+    "001_bottle": 217
+   },
+   "purity_min": 0.45,
+   "dist_to_body_midpoint_p50_max": [
+    5.2,
+    16.9
+   ]
+  },
+  "duplicate_sid_binding": {},
+  "broken_pick_same_model": 9,
+  "broken_tasks": {
+   "pick_diverse_bottles": 17,
+   "place_object_scale": 2
+  },
+  "frozen_all_turns": 739,
+  "updates_all_turns": 194,
+  "turns_all": 933
+ }
+}

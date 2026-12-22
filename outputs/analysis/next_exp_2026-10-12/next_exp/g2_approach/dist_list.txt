@@ -1,0 +1,352 @@
+pick_diverse_bottles#0 fail dec=collision_risk dt=3 col=unlikely@2 ali=none@None valid<= 6
+   t2.1 left move x +6.0         bottle1        d=1.1 tilt=3 yaw=2  
+   t3.2 right move x -10.0       bottle1        d=2.1 tilt=45 yaw=-6  
+   t3.3 right move y +12.0       bottle1        d=13.9 tilt=67 yaw=-36  
+   t4.0 right move x -2.4        bottle1        d=3.0 tilt=8 yaw=-5  
+   t4.1 right move y +0.5        bottle1        d=6.4 tilt=19 yaw=-3  
+   t4.2 right move z -5.0        bottle1        d=6.1 tilt=45 yaw=-12  
+   t4.3 right gripper 0.00       bottle1        d=0.6 tilt=10 yaw=-4  fingers stopped at opening 0.47: something is betw
+   t5.0 right move z +6.0        bottle1        d=9.2 tilt=49 yaw=-12  
+   t5.0 right move z +6.0        bottle2        d=5.8 tilt=0 yaw=0  
+   t5.1 left point down45        bottle1        d=8.9 tilt=46 yaw=-11  
+   t5.2 left rotate yaw -45.0    bottle1        d=8.8 tilt=53 yaw=-7  
+   t5.3 left move x +4.5         bottle1        d=6.6 tilt=22 yaw=-3  
+   t6.0 left move x +4.5         bottle1        d=1.4 tilt=14 yaw=-2  
+   t6.1 left move y +3.5         bottle1        d=0.8 tilt=11 yaw=-1  motion planner could not reach the target: the arm
+pick_diverse_bottles#1 fail dec=collision_risk dt=2 col=unlikely@2 ali=unlikely@8 valid<= 6
+   t2.1 left move y +10.0        bottle1        d=1.4 tilt=5 yaw=0  
+   t2.2 right move y +18.0       bottle1        d=1.0 tilt=29 yaw=2  
+   t2.3 right move x +1.5        bottle1        d=1.1 tilt=24 yaw=3  
+   t3.0 left point down45        bottle1        d=26.3 tilt=105 yaw=21  
+   t3.1 left move y +6.0         bottle1        d=2.0 tilt=5 yaw=3  
+   t3.2 right move y +9.0        bottle1        d=7.6 tilt=21 yaw=8  
+   t3.3 right move z -6.0        bottle1        d=17.0 tilt=55 yaw=15  
+   t4.0 left rotate yaw +90.0    bottle1        d=1.3 tilt=18 yaw=4  motion planner could not reach the target: the arm
+   t4.1 left move x +6.0         bottle1        d=1.2 tilt=18 yaw=11  
+   t4.3 right move y +6.0        bottle1        d=11.3 tilt=56 yaw=19  
+   t4.3 right move y +6.0        bottle2        d=1.4 tilt=23 yaw=-2  
+   t5.0 left rotate yaw -45.0    bottle1        d=11.1 tilt=49 yaw=-9  
+   t5.0 left rotate yaw -45.0    bottle2        d=13.5 tilt=77 yaw=-23  
+   t5.1 left move y +5.0         bottle1        d=8.1 tilt=43 yaw=1  
+pick_diverse_bottles#2 fail dec=collision_risk dt=4 col=unlikely@4 ali=unlikely@16 valid<= 7
+   t2.1 left move y +8.0         bottle1        d=1.3 tilt=2 yaw=-0  
+   t3.2 right move y +5.0        bottle2        d=1.6 tilt=7 yaw=-2  
+   t4.0 left move y +12.0        bottle1        d=9.1 tilt=8 yaw=-8  
+   t4.0 left move y +12.0        bottle2        d=0.5 tilt=12 yaw=1  
+   t4.1 left move x +3.0         bottle1        d=0.8 tilt=15 yaw=-1  
+   t4.2 right move y +5.5        bottle1        d=2.0 tilt=38 yaw=-3  
+   t4.2 right move y +5.5        bottle2        d=1.5 tilt=28 yaw=-2  
+   t4.3 right move x +0.5        bottle1        d=1.0 tilt=16 yaw=-1  
+   t4.3 right move x +0.5        bottle2        d=1.1 tilt=18 yaw=-0  
+   t5.0 left move x +1.0         bottle1        d=6.5 tilt=21 yaw=-2  
+   t5.0 left move x +1.0         bottle2        d=8.9 tilt=36 yaw=0  
+   t5.1 left move y +4.0         bottle1        d=9.4 tilt=30 yaw=-23  
+   t5.1 left move y +4.0         bottle2        d=7.4 tilt=17 yaw=3  
+   t5.2 right move x -5.5        bottle1        d=1.5 tilt=26 yaw=-15  
+pick_diverse_bottles#3 fail dec=collision_risk dt=3 col=unlikely@2 ali=unlikely@14 valid<= 11
+   t2.2 right move x -8.0        bottle2        d=2.4 tilt=5 yaw=1  
+   t2.3 right move y +7.0        bottle2        d=2.8 tilt=12 yaw=5  
+   t3.0 left move y +6.0         bottle1        d=3.6 tilt=7 yaw=2  
+   t3.0 left move y +6.0         bottle2        d=1.2 tilt=23 yaw=3  
+   t3.1 right move x -3.5        bottle2        d=1.5 tilt=27 yaw=1  
+   t3.2 right move y +3.0        bottle1        d=0.6 tilt=11 yaw=-1  
+   t3.2 right move y +3.0        bottle2        d=6.5 tilt=35 yaw=6  
+   t3.3 right move z -5.0        bottle1        d=1.2 tilt=22 yaw=-2  
+   t3.3 right move z -5.0        bottle2        d=7.1 tilt=19 yaw=4  
+   t4.0 left move x +1.5         bottle1        d=2.6 tilt=17 yaw=-1  
+   t4.0 left move x +1.5         bottle2        d=2.5 tilt=2 yaw=1  
+   t4.1 left move y +2.0         bottle1        d=1.3 tilt=25 yaw=-8  
+   t4.2 left move z -2.5         bottle1        d=7.1 tilt=27 yaw=-12  
+   t4.3 right move x -3.0        bottle1        d=3.4 tilt=11 yaw=-11  
+pick_diverse_bottles#4 SUCC valid<= 999
+   t7.3 right move y +2.0        bottle2        d=1.1 tilt=1 yaw=3  
+   t9.0 left gripper 0.00        bottle1        d=3.5 tilt=14 yaw=3  fingers stopped at opening 0.81: something is betw
+   t9.1 right gripper 0.00       bottle2        d=1.1 tilt=2 yaw=20  fingers stopped at opening 0.74: something is betw
+   t10.0 left move z +12.0        bottle1        d=11.8 tilt=0 yaw=0 held_after 
+   t10.1 right move z +12.0       bottle2        d=11.8 tilt=0 yaw=-0  
+   t11.1 right move z +4.0        bottle2        d=3.7 tilt=0 yaw=0  
+   t11.3 right move y -5.0        bottle2        d=4.9 tilt=0 yaw=-0  
+   t12.1 right move y -3.0        bottle2        d=2.9 tilt=0 yaw=-0  
+   t12.3 right move z +4.0        bottle2        d=3.7 tilt=0 yaw=0  
+   t13.1 right move y -5.0        bottle2        d=4.9 tilt=0 yaw=-0  
+   t14.1 right move x +14.0       bottle2        d=13.9 tilt=0 yaw=0  
+   t16.2 right move x -6.0        bottle2        d=5.9 tilt=0 yaw=-0  
+   t16.3 right move y -4.0        bottle2        d=3.8 tilt=0 yaw=-0  
+   t17.1 right move y -6.0        bottle2        d=5.9 tilt=0 yaw=-0  
+pick_diverse_bottles#5 fail dec=collision_risk dt=3 col=unlikely@3 ali=unlikely@28 valid<= 4
+   t3.0 left move x -4.0         bottle1        d=1.9 tilt=7 yaw=5  
+   t3.1 left move y +8.0         bottle1        d=1.8 tilt=24 yaw=14  
+   t3.2 right move y +8.0        bottle1        d=2.5 tilt=43 yaw=1  
+   t3.3 right move z -4.0        bottle1        d=8.9 tilt=51 yaw=0  
+   t4.0 left move x -2.6         bottle1        d=9.1 tilt=25 yaw=-5  
+   t4.1 left move y +3.5         bottle1        d=7.7 tilt=21 yaw=-8  
+   t4.2 left move z -10.0        bottle1        d=12.2 tilt=58 yaw=-22  
+   t4.3 right move x +1.8        bottle1        d=0.9 tilt=10 yaw=-8  
+pick_diverse_bottles#6 fail dec=collision_risk dt=4 col=unlikely@2 ali=unlikely@8 valid<= 6
+   t2.3 right move x -8.0        bottle2        d=2.6 tilt=3 yaw=0  
+   t3.2 right move x -5.0        bottle2        d=4.1 tilt=3 yaw=0  
+   t4.2 right move x -6.5        bottle1        d=1.5 tilt=24 yaw=-1  
+   t4.2 right move x -6.5        bottle2        d=4.1 tilt=5 yaw=1  
+   t4.3 right move y +3.5        bottle1        d=5.2 tilt=32 yaw=-3  
+   t4.3 right move y +3.5        bottle2        d=0.9 tilt=16 yaw=-0  
+   t5.0 left move z -10.0        bottle1        d=3.6 tilt=5 yaw=-15  
+   t5.0 left move z -10.0        bottle2        d=1.8 tilt=31 yaw=-4  
+   t5.1 left move y +2.0         bottle1        d=8.6 tilt=29 yaw=-42  
+   t5.1 left move y +2.0         bottle2        d=6.4 tilt=47 yaw=-6  
+   t5.2 right point down45       bottle1        d=3.9 tilt=63 yaw=-27  
+   t5.2 right point down45       bottle2        d=6.4 tilt=44 yaw=16  
+   t5.3 right move x -7.0        bottle1        d=0.6 tilt=11 yaw=2  
+   t5.3 right move x -7.0        bottle2        d=0.8 tilt=14 yaw=1  
+pick_diverse_bottles#8 fail dec=collision_risk dt=2 col=unlikely@2 ali=unlikely@36 valid<= 23
+   t2.2 left move y +7.0         bottle1        d=2.2 tilt=7 yaw=1  
+   t2.3 right rotate yaw +20.0   bottle1        d=1.1 tilt=21 yaw=-0  
+   t3.0 left move z -7.0         bottle1        d=2.3 tilt=35 yaw=-0  
+   t3.1 left move x +1.5         bottle1        d=3.2 tilt=32 yaw=2  
+   t3.2 left move y +3.5         bottle1        d=12.3 tilt=33 yaw=12  
+   t3.3 right move y +12.0       bottle1        d=14.5 tilt=51 yaw=4  
+   t4.0 left move x -1.5         bottle1        d=1.3 tilt=22 yaw=-2  
+   t4.1 left move y +2.5         bottle1        d=0.9 tilt=17 yaw=-5  
+   t4.2 right move x -5.0        bottle1        d=1.6 tilt=24 yaw=-0  
+   t4.3 right move y +5.0        bottle1        d=2.6 tilt=4 yaw=1  
+   t5.1 left move y +4.0         bottle1        d=2.2 tilt=17 yaw=-0  
+   t5.2 right move x +1.5        bottle1        d=3.2 tilt=12 yaw=-1  
+   t5.3 right move y +3.0        bottle1        d=3.0 tilt=11 yaw=-1  
+   t6.0 left move x +4.5         bottle1        d=1.0 tilt=14 yaw=-1  
+pick_diverse_bottles#9 fail dec=collision_risk dt=4 col=unlikely@4 ali=unlikely@8 valid<= 6
+   t3.1 left move y +6.0         bottle1        d=4.1 tilt=7 yaw=10  
+   t3.2 right move x -10.0       bottle1        d=0.8 tilt=12 yaw=12  
+   t3.3 right move y +14.0       bottle1        d=2.1 tilt=29 yaw=8  
+   t3.3 right move y +14.0       bottle2        d=1.7 tilt=8 yaw=1  
+   t4.0 left move y +3.0         bottle1        d=1.9 tilt=19 yaw=4  
+   t4.0 left move y +3.0         bottle2        d=0.5 tilt=13 yaw=-1  
+   t4.1 left move z -2.0         bottle1        d=0.9 tilt=17 yaw=5  
+   t4.1 left move z -2.0         bottle2        d=0.6 tilt=12 yaw=-2  
+   t4.2 right move z -8.0        bottle1        d=9.7 tilt=39 yaw=21  
+   t4.2 right move z -8.0        bottle2        d=3.9 tilt=64 yaw=14  
+   t4.3 right move y +6.5        bottle1        d=5.7 tilt=13 yaw=14  
+   t4.3 right move y +6.5        bottle2        d=17.1 tilt=61 yaw=44  
+   t5.0 left move y +2.5         bottle1        d=5.5 tilt=31 yaw=11  
+   t5.0 left move y +2.5         bottle2        d=1.6 tilt=2 yaw=3  
+place_bread_basket#0 SUCC valid<= 999
+place_bread_basket#1 SUCC valid<= 2
+place_bread_basket#2 SUCC valid<= 999
+place_bread_basket#3 fail dec=collision_risk dt=7 col=possible@7 ali=unlikely@7 valid<= 8
+   t3.0 left move z -4.5         breadbasket    d=2.2 tilt=0 yaw=-2  
+   t6.1 left gripper 1.00        breadbasket    d=1.1 tilt=0 yaw=7  gripper opened
+place_bread_basket#4 fail dec=identity dt=1 col=none@None ali=unlikely@12 valid<= 10
+place_bread_basket#5 fail dec=alignment dt=27 col=unlikely@11 ali=likely@9 valid<= 10
+   t6.0 left move z -11.5        breadbasket    d=2.2 tilt=24 yaw=2 held_after 
+place_bread_basket#6 SUCC valid<= 999
+   t6.1 left move z -10.0        breadbasket    d=1.9 tilt=1 yaw=0  
+   t6.2 left gripper 1.00        breadbasket    d=1.2 tilt=1 yaw=3  gripper opened
+place_bread_basket#7 SUCC valid<= 3
+place_bread_basket#8 SUCC valid<= 999
+   t12.2 right move z -8.5        breadbasket    d=1.4 tilt=1 yaw=-3  
+place_bread_basket#9 fail dec=collision_risk dt=2 col=possible@2 ali=possible@2 valid<= 12
+place_dual_shoes#0 SUCC valid<= 8
+   t4.3 right gripper 0.00       right_shoe     d=1.1 tilt=1 yaw=-3  fingers stopped at opening 0.74: something is betw
+   t5.0 left move z +18.0        left_shoe      d=17.9 tilt=0 yaw=-0 held_after 
+   t5.1 right move z +18.0       right_shoe     d=17.8 tilt=0 yaw=-0 held_after 
+place_dual_shoes#1 SUCC valid<= 3
+   t3.0 left move z -10.0        left_shoe      d=5.0 tilt=28 yaw=-16  
+place_dual_shoes#2 SUCC valid<= 5
+   t4.0 left move z -11.0        left_shoe      d=5.3 tilt=1 yaw=-77  motion planner could not reach the target: the fin
+   t5.0 left gripper 0.00        left_shoe      d=3.7 tilt=2 yaw=53  fingers stopped at opening 0.19: something is betw
+   t5.1 left move z +12.0        left_shoe      d=10.9 tilt=14 yaw=23 held_after 
+place_dual_shoes#3 fail dec=collision_risk dt=3 col=possible@3 ali=possible@3 valid<= 21
+   t3.0 left move z -10.0        left_shoe      d=1.2 tilt=18 yaw=2  motion planner could not reach the target: the fin
+   t3.1 right move y +20.0       left_shoe      d=4.3 tilt=53 yaw=118  
+   t3.2 right move y +2.5        left_shoe      d=1.9 tilt=31 yaw=-5  
+   t4.2 right gripper 0.00       right_shoe     d=2.1 tilt=11 yaw=-11  fingers stopped at opening 0.74: something is betw
+   t5.0 right move z +18.0       right_shoe     d=17.2 tilt=8 yaw=-0 held_after 
+   t13.2 right move z +8.0        right_shoe     d=1.8 tilt=29 yaw=-2  
+   t14.0 right move z -11.5       right_shoe     d=0.8 tilt=16 yaw=-1  
+   t15.0 right move z +15.0       right_shoe     d=2.4 tilt=13 yaw=20  
+   t15.1 right rotate yaw +90.0   right_shoe     d=2.0 tilt=16 yaw=14  
+   t16.2 right gripper 1.00       right_shoe     d=3.2 tilt=2 yaw=-32  gripper opened
+place_dual_shoes#4 fail dec=alignment dt=22 col=unlikely@3 ali=possible@5 valid<= 11
+   t3.0 left move z -10.2        left_shoe      d=4.5 tilt=1 yaw=9  
+   t3.1 right move x -12.0       left_shoe      d=1.4 tilt=1 yaw=34  
+   t5.0 left gripper 0.00        left_shoe      d=0.1 tilt=19 yaw=1  fingers closed fully: nothing between them
+   t5.1 right move z -9.5        left_shoe      d=0.1 tilt=15 yaw=-0  
+   t5.1 right move z -9.5        right_shoe     d=1.1 tilt=3 yaw=2  
+   t5.2 right gripper 0.00       left_shoe      d=0.0 tilt=11 yaw=0  fingers stopped at opening 0.71: something is betw
+   t5.2 right gripper 0.00       right_shoe     d=1.2 tilt=4 yaw=2  fingers stopped at opening 0.71: something is betw
+   t6.0 right move z +15.0       right_shoe     d=14.8 tilt=2 yaw=0 held_after 
+   t6.1 left gripper 1.00        left_shoe      d=0.6 tilt=12 yaw=-1  gripper opened
+   t9.3 left move z -6.0         left_shoe      d=1.2 tilt=3 yaw=9  
+place_dual_shoes#5 fail dec=alignment dt=12 col=possible@6 ali=possible@9 valid<= 3
+place_dual_shoes#6 fail dec=alignment dt=10 col=unlikely@5 ali=possible@9 valid<= 3
+   t3.3 left move z -10.0        left_shoe      d=2.0 tilt=9 yaw=-5  motion planner could not reach the target: the fin
+place_dual_shoes#7 fail dec=collision_risk dt=4 col=possible@4 ali=possible@4 valid<= 9
+   t4.0 left gripper 0.00        left_shoe      d=2.3 tilt=2 yaw=-13  fingers stopped at opening 0.76: something is betw
+   t4.1 right move z -10.0       right_shoe     d=12.9 tilt=54 yaw=-36  
+   t4.2 right gripper 0.00       right_shoe     d=5.3 tilt=40 yaw=-51  fingers closed fully: nothing between them
+   t5.0 left move z +18.0        left_shoe      d=17.8 tilt=0 yaw=-0 held_after 
+   t5.0 left move z +18.0        right_shoe     d=5.4 tilt=127 yaw=157  
+   t5.1 right gripper 1.00       right_shoe     d=6.3 tilt=64 yaw=-45  gripper opened
+   t5.2 right move z +18.0       right_shoe     d=2.2 tilt=24 yaw=-33  
+   t6.0 right home               right_shoe     d=2.8 tilt=16 yaw=-35  
+   t6.1 left move x +20.0        right_shoe     d=1.3 tilt=17 yaw=3  
+   t6.2 left move x +4.0         right_shoe     d=2.3 tilt=27 yaw=1  
+   t6.3 left move y -13.0        right_shoe     d=2.7 tilt=27 yaw=3  
+   t7.0 left move z -11.0        right_shoe     d=1.9 tilt=22 yaw=-0  
+place_dual_shoes#8 SUCC valid<= 7
+   t3.0 left move z -10.0        left_shoe      d=1.2 tilt=1 yaw=1  
+   t3.2 left move z +15.0        left_shoe      d=14.8 tilt=1 yaw=0 held_after 
+   t5.3 left home                left_shoe      d=0.6 tilt=25 yaw=8  
+   t6.0 right move y +15.0       left_shoe      d=0.2 tilt=23 yaw=4  
+   t6.1 right move y +7.0        left_shoe      d=0.2 tilt=27 yaw=5  
+   t6.2 right move x -7.5        left_shoe      d=0.3 tilt=23 yaw=-3  
+   t6.3 right point down         left_shoe      d=0.4 tilt=10 yaw=0  
+place_dual_shoes#9 fail dec=collision_risk dt=3 col=possible@3 ali=possible@3 valid<= 3
+   t3.0 left move z -10.0        left_shoe      d=19.0 tilt=21 yaw=5  
+   t3.1 right move y +2.5        left_shoe      d=69.9 tilt=102 yaw=-118  
+   t3.2 right rotate yaw +80.0   left_shoe      d=75.2 tilt=156 yaw=160  
+   t3.3 right move z -16.0       left_shoe      d=46.5 tilt=51 yaw=-12  
+place_object_scale#0 fail dec=placement dt=10 col=unlikely@17 ali=possible@24 valid<= 16
+   t4.0 left move z -6.5         object         d=1.1 tilt=0 yaw=-1  
+   t4.1 left gripper 0.00        object         d=2.8 tilt=0 yaw=6  fingers closed fully: nothing between them
+   t6.3 left gripper 0.00        object         d=2.0 tilt=0 yaw=-13  fingers closed fully: nothing between them
+   t9.0 left move z +14.0        object         d=13.8 tilt=0 yaw=0 held_after 
+   t11.1 left gripper 0.00        object         d=6.5 tilt=35 yaw=100  fingers closed fully: nothing between them
+   t11.1 left gripper 0.00        scale          d=2.8 tilt=6 yaw=32  fingers closed fully: nothing between them
+   t14.2 left move z -7.3         scale          d=5.6 tilt=55 yaw=10  
+   t14.3 left gripper 0.00        scale          d=6.8 tilt=52 yaw=6  fingers closed fully: nothing between them
+place_object_scale#1 fail dec=placement dt=26 col=unlikely@28 ali=unlikely@11 valid<= 4
+place_object_scale#2 SUCC valid<= 999
+   t4.0 right move z +15.0       object         d=14.8 tilt=0 yaw=0 held_after 
+place_object_scale#3 SUCC valid<= 999
+   t11.0 right move z +13.0       object         d=12.8 tilt=0 yaw=0 held_after 
+place_object_scale#6 fail dec=placement dt=24 col=possible@24 ali=unlikely@3 valid<= 15
+   t9.2 left gripper 0.00        object         d=2.3 tilt=0 yaw=-4  fingers closed fully: nothing between them
+place_object_scale#9 fail dec=alignment dt=6 col=unlikely@6 ali=possible@3 valid<= 5
+   t3.1 left gripper 0.00        object         d=2.7 tilt=1 yaw=11  fingers closed fully: nothing between them
+place_shoe#0 SUCC valid<= 7
+   t3.2 left move z -10.0        shoe           d=1.2 tilt=8 yaw=1  motion planner could not reach the target: the fin
+   t4.1 left move y +1.5         shoe           d=1.1 tilt=1 yaw=-2  
+   t5.0 left gripper 0.00        shoe           d=2.3 tilt=3 yaw=-10  fingers stopped at opening 0.23: something is betw
+   t5.1 left move z +8.0         shoe           d=7.3 tilt=9 yaw=-12 held_after 
+place_shoe#1 SUCC valid<= 4
+   t3.0 right gripper 0.00       shoe           d=1.0 tilt=0 yaw=-2  fingers stopped at opening 0.75: something is betw
+   t4.0 right move z +12.0       shoe           d=11.8 tilt=0 yaw=-0 held_after 
+place_shoe#2 SUCC valid<= 24
+   t4.0 right move z +10.0       shoe           d=9.8 tilt=0 yaw=-0 held_after 
+   t9.2 right move x -6.0        shoe           d=5.3 tilt=0 yaw=-1  
+   t10.0 right move x -7.0        shoe           d=6.7 tilt=0 yaw=-2  
+   t14.0 left move x +7.0         shoe           d=5.4 tilt=0 yaw=-9  
+   t18.1 right gripper 0.00       shoe           d=1.2 tilt=0 yaw=-8  fingers stopped at opening 0.71: something is betw
+   t19.0 right move z +12.0       shoe           d=11.9 tilt=0 yaw=0 held_after 
+place_shoe#3 fail dec=collision_risk dt=4 col=possible@3 ali=unlikely@3 valid<= 1
+place_shoe#4 SUCC valid<= 999
+   t4.0 left gripper 0.00        shoe           d=1.5 tilt=2 yaw=-5  fingers stopped at opening 0.65: something is betw
+   t5.0 left move z +10.0        shoe           d=9.8 tilt=0 yaw=0 held_after 
+   t12.3 left gripper 0.00        shoe           d=1.8 tilt=6 yaw=13  fingers stopped at opening 0.62: something is betw
+   t13.0 left move z +8.0         shoe           d=7.8 tilt=0 yaw=-0 held_after 
+   t16.0 left gripper 1.00        shoe           d=0.9 tilt=13 yaw=-0  gripper opened
+   t17.2 left move z +5.0         shoe           d=4.9 tilt=1 yaw=-0 held_after 
+   t18.3 left gripper 1.00        shoe           d=0.6 tilt=12 yaw=2  gripper opened
+   t23.0 left move z +7.0         shoe           d=6.8 tilt=0 yaw=-0 held_after 
+   t28.0 left move z +10.0        shoe           d=9.8 tilt=0 yaw=-0 held_after 
+place_shoe#5 fail dec=collision_risk dt=2 col=possible@2 ali=possible@2 valid<= 13
+   t2.2 right move z -12.0       shoe           d=9.1 tilt=78 yaw=47  
+   t3.0 right rotate yaw -45.0   shoe           d=7.2 tilt=144 yaw=69  
+   t3.1 right move z -5.0        shoe           d=2.1 tilt=18 yaw=-11  
+   t4.0 right move z +11.5       shoe           d=2.4 tilt=27 yaw=-15  
+   t4.1 right move x -12.2       shoe           d=1.9 tilt=26 yaw=-8  
+   t4.2 right move y +1.3        shoe           d=0.9 tilt=12 yaw=-1  
+place_shoe#6 SUCC valid<= 999
+   t5.0 right move z +10.0       shoe           d=9.8 tilt=0 yaw=0 held_after 
+place_shoe#7 SUCC valid<= 999
+   t4.0 right move z +10.0       shoe           d=9.8 tilt=0 yaw=0 held_after 
+   t10.0 right move z +6.0        shoe           d=5.8 tilt=0 yaw=-0 held_after 
+place_shoe#8 fail dec=facing dt=9 col=unlikely@2 ali=unlikely@6 valid<= 13
+   t2.3 left move z -18.5        shoe           d=2.8 tilt=11 yaw=-14  motion planner could not reach the target: the fin
+   t3.0 left move z +5.0         shoe           d=1.1 tilt=7 yaw=1  
+   t3.1 left rotate yaw +75.0    shoe           d=4.4 tilt=3 yaw=20  
+   t3.3 left move z -8.0         shoe           d=1.9 tilt=3 yaw=14  motion planner could not reach the target: the fin
+   t5.3 left move z -9.0         shoe           d=3.5 tilt=0 yaw=4  
+   t7.0 left move z +11.0        shoe           d=10.7 tilt=1 yaw=0 held_after 
+   t10.1 left gripper 1.00        shoe           d=1.6 tilt=10 yaw=1  gripper opened
+   t13.2 left move z -16.5        shoe           d=1.4 tilt=1 yaw=0  
+place_shoe#9 SUCC valid<= 7
+   t3.1 left gripper 0.00        shoe           d=1.8 tilt=1 yaw=9  fingers closed fully: nothing between them
+   t5.0 left gripper 0.00        shoe           d=11.5 tilt=23 yaw=-81 held_after fingers closed fully: nothing between them
+   t6.1 left move z +5.0         shoe           d=12.4 tilt=52 yaw=-98  
+   t6.2 left move y -5.2         shoe           d=6.4 tilt=56 yaw=-98  
+   t6.3 left move z -5.0         shoe           d=10.6 tilt=40 yaw=-76  
+   t7.0 left move z +12.0        shoe           d=19.3 tilt=70 yaw=-129  
+   t7.1 left rotate yaw +90.0    shoe           d=23.3 tilt=19 yaw=166  
+   t7.2 left move y -5.1         shoe           d=2.6 tilt=35 yaw=-56  
+   t7.3 left move x +0.9         shoe           d=5.6 tilt=32 yaw=-36  
+put_bottles_dustbin#0 fail dec=collision_risk dt=11 col=unlikely@10 ali=unlikely@14 valid<= 10
+put_bottles_dustbin#1 fail dec=collision_risk dt=13 col=unlikely@13 ali=unlikely@17 valid<= 25
+put_bottles_dustbin#2 fail dec=collision_risk dt=5 col=possible@4 ali=unlikely@4 valid<= 33
+put_bottles_dustbin#3 fail dec=collision_risk dt=20 col=unlikely@20 ali=unlikely@20 valid<= 7
+put_bottles_dustbin#4 SUCC valid<= 999
+put_bottles_dustbin#5 fail dec=alignment dt=26 col=unlikely@29 ali=possible@12 valid<= 11
+put_bottles_dustbin#6 SUCC valid<= 999
+put_bottles_dustbin#7 SUCC valid<= 999
+put_bottles_dustbin#8 fail dec=collision_risk dt=26 col=possible@11 ali=unlikely@31 valid<= 11
+put_bottles_dustbin#9 SUCC valid<= 28
+rotate_qrcode#0 SUCC valid<= 1
+rotate_qrcode#1 fail dec=facing dt=30 col=unlikely@30 ali=possible@13 valid<= 3
+   t3.1 left gripper 0.00        qrcode         d=1.5 tilt=21 yaw=-7  fingers closed fully: nothing between them
+rotate_qrcode#2 SUCC valid<= 999
+   t3.0 right move z +8.0        qrcode         d=9.3 tilt=18 yaw=2  
+   t3.1 right rotate yaw -90.0   qrcode         d=7.5 tilt=0 yaw=-90  
+   t3.2 right rotate yaw -90.0   qrcode         d=7.4 tilt=0 yaw=-90  
+   t4.0 right move z -7.8        qrcode         d=7.0 tilt=9 yaw=-0  
+   t4.1 right gripper 1.00       qrcode         d=1.1 tilt=16 yaw=1  gripper opened
+rotate_qrcode#4 fail dec=facing dt=20 col=unlikely@12 ali=unlikely@12 valid<= 40
+   t4.1 left gripper 0.00        qrcode         d=1.2 tilt=22 yaw=10  fingers closed fully: nothing between them
+   t5.0 left gripper 1.00        qrcode         d=0.6 tilt=12 yaw=-4  gripper opened
+   t6.3 left gripper 0.00        qrcode         d=1.0 tilt=17 yaw=-16  fingers stopped at opening 0.09: something is betw
+   t7.0 left move z +12.0        qrcode         d=11.8 tilt=0 yaw=0 held_after 
+   t8.1 left gripper 1.00        qrcode         d=0.7 tilt=14 yaw=-1  gripper opened
+   t12.3 left gripper 0.00        qrcode         d=1.5 tilt=0 yaw=23  fingers closed fully: nothing between them
+   t16.2 left gripper 0.00        qrcode         d=3.2 tilt=24 yaw=37  fingers closed fully: nothing between them
+   t17.0 left gripper 1.00        qrcode         d=3.9 tilt=94 yaw=-21  gripper opened
+   t17.1 left move z +9.0         qrcode         d=1.8 tilt=11 yaw=-1  
+   t18.2 left gripper 0.00        qrcode         d=0.4 tilt=15 yaw=-7  fingers stopped at opening 0.11: something is betw
+   t19.0 left move z +10.0        qrcode         d=9.8 tilt=0 yaw=0 held_after 
+   t30.2 left move z -9.9         qrcode         d=10.1 tilt=53 yaw=109  
+   t30.3 left gripper 0.00        qrcode         d=17.1 tilt=39 yaw=-165  fingers closed fully: nothing between them
+   t31.0 left move z +10.0        qrcode         d=1.0 tilt=38 yaw=-19  
+rotate_qrcode#5 SUCC valid<= 7
+   t4.3 right gripper 0.00       qrcode         d=2.2 tilt=24 yaw=10  fingers closed fully: nothing between them
+   t5.0 right move z +7.0        qrcode         d=6.9 tilt=0 yaw=0 held_after 
+rotate_qrcode#7 fail dec=alignment dt=41 col=unlikely@12 ali=possible@4 valid<= 21
+   t8.3 left move z -8.0         qrcode         d=1.1 tilt=0 yaw=1  
+   t11.0 left move x +6.5         qrcode         d=2.9 tilt=14 yaw=4  
+   t13.0 left gripper 1.00        qrcode         d=1.1 tilt=18 yaw=-8  gripper opened
+   t13.2 left move y -2.2         qrcode         d=0.8 tilt=21 yaw=-6  
+   t13.3 left move z -2.0         qrcode         d=1.5 tilt=17 yaw=3  
+   t14.0 left move z +2.5         qrcode         d=3.1 tilt=44 yaw=1  
+scan_object#0 fail dec=collision_risk dt=6 col=possible@6 ali=possible@6 valid<= 999
+   t6.2 right move z -7.5        object         d=2.5 tilt=18 yaw=33  motion planner could not reach the target: the fin
+   t7.0 left gripper 0.00        scanner        d=1.3 tilt=3 yaw=-21  fingers stopped at opening 0.32: something is betw
+   t7.1 right move z +5.0        object         d=0.8 tilt=20 yaw=0  
+scan_object#5 SUCC valid<= 3
+   t1.2 left point down          scanner        d=19.8 tilt=26 yaw=-6  
+   t1.3 left rotate yaw -70.0    scanner        d=7.8 tilt=115 yaw=30  
+   t2.0 left move x -2.5         scanner        d=6.5 tilt=72 yaw=22  
+   t2.1 left move z -7.5         scanner        d=1.0 tilt=19 yaw=0  
+   t2.2 right point down         scanner        d=0.8 tilt=13 yaw=-3  
+   t2.3 right move x -15.0       scanner        d=1.0 tilt=11 yaw=1  
+scan_object#6 fail dec=collision_risk dt=4 col=possible@4 ali=unlikely@12 valid<= 3
+   t1.2 left point down          scanner        d=3.1 tilt=69 yaw=72  
+   t1.3 left rotate yaw -55.0    scanner        d=0.7 tilt=19 yaw=-4  
+scan_object#9 fail dec=collision_risk dt=6 col=possible@6 ali=possible@8 valid<= 9
+   t6.1 right move z -9.5        object         d=2.8 tilt=34 yaw=-48  motion planner could not reach the target: the fin
+   t6.2 left gripper 0.00        scanner        d=1.1 tilt=1 yaw=11  fingers stopped at opening 0.27: something is betw
+   t6.2 left gripper 0.00        object         d=9.4 tilt=163 yaw=154  fingers stopped at opening 0.27: something is betw
+   t6.3 right gripper 0.00       object         d=8.8 tilt=117 yaw=133  fingers closed fully: nothing between them
+   t7.0 right gripper 1.00       object         d=12.5 tilt=173 yaw=52  gripper opened
+   t7.1 right move z +6.0        object         d=6.1 tilt=57 yaw=3  
+   t7.2 right move y -4.8        object         d=7.5 tilt=65 yaw=5  
+   t8.0 right move z -7.5        object         d=3.9 tilt=34 yaw=1  
+   t8.1 right gripper 0.00       object         d=1.5 tilt=13 yaw=-0  fingers closed fully: nothing between them
+   t9.0 right move z +8.0        object         d=3.9 tilt=33 yaw=1  
+   t9.1 right gripper 1.00       object         d=2.7 tilt=23 yaw=0  gripper opened
+   t9.2 right move x +5.5        object         d=1.7 tilt=15 yaw=1  

@@ -1,0 +1,1166 @@
+[
+ {
+  "experiment": "1 (10-07 offline) + 2 (relay)",
+  "kind": "design_error",
+  "title": "'OpenRouter가 이미지를 버렸다'는 무효 선언이 10-07 데이터 자체와 모순되고, 중계 Clef가 정말 눈이 멀었는지도 확인되지 않았다",
+  "what": "10-07 OpenRouter 실행에는 텍스트가 바이트 단위로 같고 이미지 조각만 다른 쌍이 있는데, 결과가 14~30%p 다르다. 이미지가 버려졌다면 두 쌍의 결과는 같아야 한다. 따라서 둘 중 하나다. (i) 이미지가 일부라도 전달됐다. 그러면 무효 범위가 과하고, 같은 content-part 형식을 쓴 중계 ClefChecker도 이미지를 봤을 수 있어 '중계에서 Clef가 눈이 멀었다'는 해석이 뒤집힌다. (ii) 이미지 조각이 요청을 시각과 무관하게 바꿨다. 그러면 10-07의 이미지 효과는 모두 형식 잡음이고, 요청 형식만으로 Clef 답이 14~30%p 흔들린다는 뜻이다. 10-09의 빨강/파랑 검사는 기록이 남아 있지 않다. 중계 preflight는 빨강 이미지에 대한 P(yes)를 출력만 하고 검사하지 않았다.",
+  "evidence": "clef_offline.py:220-227과 :283: abstract와 abstract_noimg는 state가 같고 이미지만 다르다. 보고서 Clef_오프라인_실험_보고서.md:68-69 (80% 대 66%), :73 (팔 선택 84%→94%), :109-110 (hdist 37% 대 20%). servo는 :131-132에서 x축 맞음/반대/그대로 62/4/34 대 32/9/58, :149-150에서 y축 33/51/16 대 21/69/10이다. clef_servo_offline.py:143-147 run()은 state가 같고 이미지만 다르다. 보고서 :180-182에서 10-07 Workers(이미지를 봄)와 OpenRouter는 84%만 일치했다. 그 Workers 응답 1,789회(:198)는 clef_offline.py:390에 따라 outputs/clef_offline/responses.jsonl에 따로 캐시돼 있어 유효한 이미지 데이터인데 재채점되지 않았다. robodawn_relay.py:290-310 ClefChecker는 같은 content-part 형식이다. git faa283c run_robodawn_relay.py:208-214의 preflight는 P(yes)를 assert하지 않는다(지금의 workers_clef :293-306은 assert한다). 기본값 함정: src/branchlab/clef.py:54는 backend='openrouter'가 기본값이고 docstring :15-18은 아직 'content parts면 이미지가 전달된다'고 적는다. rtscene_j2.py:327 기본 모델에 눈먼 'clef'가 들어 있고, clef_servo_offline.py:197과 clef_servo_topview.py:285는 backend 지정이 없다.",
+  "impact": "high",
+  "fix": "(1) 다른 컴퓨터의 responses.jsonl(Workers)과 responses_openrouter.jsonl을 같은 키로 짝지어 재채점한다(비용 0). (2) 중계 실행 로그에서 'checker clef answers: P(yes)' 줄을 확인한다(비용 0). (3) 실제 장면 이미지 50문항을 OpenRouter content-part와 Workers로 각각 물어 일치율을 잰다(Clef 약 100회, 몇 센트). 결과에 따라 10-07 무효 범위와 _oracle_call_reduction_2026-10-11.md:30의 '중계는 Clef가 눈이 멀어 교란됐다'를 고친다. Clef() 기본 backend를 workers로 바꾸고, 모든 진입점에 빨강 이미지 assert를 둔다.",
+  "cost": "offline_clef_only",
+  "group": "early",
+  "verdict": {
+   "title": "'OpenRouter가 이미지를 버렸다'는 무효 선언이 10-07 데이터 자체와 모순되고, 중계 Clef가 정말 눈이 멀었는지도 확인되지 않았다",
+   "real": true,
+   "impact_after_check": "low",
+   "reason": "부분적으로만 맞다. clef_offline.py:283에서 abstract와 abstract_noimg는 이미지 조각만 다르고, OpenRouter Clef 호출 6,492회(851×6+693×2)가 이 둘을 모두 포함한다. 그런데도 80% 대 66%가 나왔다. 하지만 '모순'은 아니다. 같은 바이트에 Clef가 결정적이라는 점과 빨강/파랑에 같은 답을 냈다는 점을 함께 보면, 이미지 조각이 픽셀 내용 없이 자리표시자로 바뀐 경우(ii)로 설명된다. 그러면 무효 선언과 '중계 Clef는 눈이 멀었다'는 해석이 그대로 유지된다. 실제로 확인된 결함은 위생 문제다. 빨강/파랑 검사 기록이 로컬 어디에도 없다. faa283c의 preflight는 P(yes)를 출력만 한다. clef.py:54의 기본값이 openrouter이고 docstring :15-18은 낡았다. rtscene_j2.py:243, clef_servo_*.py에는 backend 지정이 없다. 중계 방향은 그림자 시험 때문에 이미 접혔다."
+  }
+ },
+ {
+  "experiment": "1 (10-07 offline)",
+  "kind": "design_error",
+  "title": "무효 결과에서 나온 'Clef는 거리·방향을 못 읽는다'가 연구 방향 문서·점검 목록·Oracle 입력에 남아 설계 공간을 막고 있다",
+  "what": "거리 읽기(test B)는 Gemini 3.8 Flash도 최빈값 기준을 넘지 못한 과제다. 따라서 Clef의 성질이 아니라 320×240 개관 영상의 한계였다. 그런데도 'Clef가 못하는 것'으로 남았고, 이미지를 넣어 다시 잰 적이 없다. 앞뒤 시차 설명(손가락이 높을수록 반대 방향)은 Clef가 이미지를 못 봤다면 상태 텍스트의 z좌표 효과일 뿐이다. 그런데도 '위 카메라나 바닥 표시가 필요하다'는 설계 근거로 퍼졌다. 유효한 10-11 재시험에서 Clef는 8~15cm에서 방향을 잘 골랐다. 실패는 3cm 안팎의 정렬과 멈춤 판단에 한정된다.",
+  "evidence": "연구_방향.md:38 ('거리 읽기, 이동 방향 고르기'), :45 (10-07 행에 무효 표시 없음), :94 (점검 목록이 '거리 읽기나 방향 고르기'를 배제), :102. _oracle_call_reduction_context.md:93, _oracle_direction_context_2026-10-11.md:25와 :35 ('cannot read distance or direction'), _oracle_breakthrough_2026-10-09.md:23. RoboDawn_하네스_분석.md:203, 246, 284, 324는 후보 순위(:328-329)의 근거로 쓰였다. 메모리 research-direction.md의 'Why' 줄도 남아 있다. Gemini도 test B를 못 했다: Clef_오프라인_실험_보고서.md:114 (62% 대 최빈 53%, 44% 대 43%). 10-11 유효 결과는 인형뽑기_재시험_결과.md:44, 58 (8~15cm Clef 80~90%, 반대 0%).",
+  "impact": "medium",
+  "fix": "문구를 '근거리(3cm 안팎) 정렬과 멈춤 판단 실패(10-11, 유효)'로 좁히고, '거리 읽기'는 미검증으로 표시한다. 점검 목록 :94를 고친다. 필요하면 로컬 데모 85개(third_party/robodawn/demos/robotwin2/expert)로 test B와 servo를 Workers에서 다시 잰다. 이때 개관 영상 대신 확대한 위 크롭과 손끝 표시를 쓴다(약 2천 회, 약 $0.5).",
+  "cost": "offline_clef_only",
+  "group": "early",
+  "verdict": {
+   "title": "무효 결과에서 나온 'Clef는 거리·방향을 못 읽는다'가 연구 방향 문서·점검 목록·Oracle 입력에 남아 설계 공간을 막고 있다",
+   "real": true,
+   "impact_after_check": "low",
+   "reason": "확인했다. 연구_방향.md:38, :45(무효 표시 없음), :94, :102와 _oracle_direction_context:25, :35('cannot read distance or direction')에 남아 있다. RoboDawn_하네스_분석.md:284, :324도 무효인 방향 시험을 인용한다. 그리고 Gemini 3.8 Flash도 test B를 하지 못했다(보고서 :114, 62% 대 53%). 다만 유효한 10-11 인형뽑기 재시험이 실제로 쓰이는 결론, 즉 3cm 안팎의 정렬과 멈춤 실패를 다시 세웠다(8~15cm는 80%/0%). 그래서 표현을 좁혀도 서보 폐기라는 결정은 바뀌지 않는다."
+  }
+ },
+ {
+  "experiment": "2 (relay)",
+  "kind": "design_error",
+  "title": "중계의 성공 하락을 '프롬프트가 Gemini 행동을 바꿨다'로 돌린 것은 식별되지 않은 인과 주장이다",
+  "what": "prompt-only 변형('prompt')은 구현돼 있지만 실행되지 않았다. '넘어짐이 거의 Gemini 자신의 회차에서 났다'는 프롬프트 효과와 중계 효과를 가르지 못한다. 중계된 단계는 상태(접근 위치)를 바꾸고, 중계 보고 문단은 다음 Gemini 입력을 바꾸며, 프롬프트의 'checker'라는 말은 벤치마크 성공 checker와 충돌한다. 그런데도 이 귀인은 교훈으로 굳어 Gemini 입력을 바꾸는 모든 설계를 의심하는 근거가 됐다.",
+  "evidence": "robodawn_relay.py:8 ('prompt: the effect of the reply format alone'), :55 VARIANTS. :117 with_relay_report와 :860 _report는 open/checked에서만 Gemini 프롬프트에 보고를 넣는다. 미실행은 _oracle_call_reduction_context.md:81에서 인정한다. 그런데 연구_방향.md:47, :105와 _oracle_breakthrough_2026-10-09.md:20은 귀인을 단정한다. 용어 충돌은 메모리 relay-experiment에 기록돼 있다.",
+  "impact": "medium",
+  "fix": "무료 분석부터 한다. 같은 시드의 1회차는 상태가 같으므로 baseline과 relay 프롬프트의 1회차 답(명령 수, 접근 높이, 첫 이동량)을 비교하고, 첫 중계 단계 전에 난 넘어짐만 센다. 중계 단계 직후의 Gemini 회차와 그 밖의 회차에서 넘어짐 비율을 비교한다(기존 trace, 비용 0). 확정하려면 'prompt' 변형을 같은 개발 20개에 실행한다(Gemini 약 $16 + Colab).",
+  "cost": "needs_colab",
+  "group": "early",
+  "verdict": {
+   "title": "중계의 성공 하락을 '프롬프트가 Gemini 행동을 바꿨다'로 돌린 것은 식별되지 않은 인과 주장이다",
+   "real": true,
+   "impact_after_check": "low",
+   "reason": "robodawn_relay.py:8과 :55에 'prompt' 변형이 정의돼 있지만 실행되지 않았다(_oracle_call_reduction_context.md:81). 그런데 연구_방향.md:47, :105와 _oracle_breakthrough:20은 원인을 단정한다. 중계 trace(robotwin{3,4}/robodawn_dev)가 로컬에 없어서 무료 분석은 여기서 할 수 없었다. 10-11 Oracle 문서는 이미 '교란됐다'고 적었고, 중계는 다른 근거(자기 일치율 36%)로 접혔다. 점검 목록 :95의 원칙 자체는 그대로 타당하다."
+  }
+ },
+ {
+  "experiment": "2 (relay)",
+  "kind": "design_error",
+  "title": "기준선 1회 실행, n=20에 변형 셋: checked-lite의 하락과 'checker가 open보다 낫다'는 잡음 범위이고, 호출 수 지표는 실패 길이에 끌린다",
+  "what": "같은 정책을 같은 시드로 두 번 돌리면 에피소드의 31%가 성공·실패가 뒤집힌다. 이 잡음 아래에서 lite의 13→10(−3)과 open 대비 lite의 +3은 구별되지 않는다. open(7)과 Clef(6)의 하락만 잡음 밖이다. 또 checked-clef의 호출/에피소드 26.9가 기준선 21.8보다 큰 것은 실패 에피소드가 45회차 상한까지 가서 생긴 값이다. 중계가 호출을 늘린다는 뜻이 아니다.",
+  "evidence": "에피소드 일치율 69%: outputs/robodawn_colab/compare_flex.txt (우리 기준선 대 사이트, 같은 시드), RoboDawn_부분재현_결과.md:6. 뒤집힘률 0.31로 n=20 짝 비교를 직접 계산하면, 효과 없는 변형이 3개 이상 덜 성공할 확률 0.156, 6개 이상 0.013, 7개 이상 0.004다. 세 변형 중 하나라도 −3 이상 나올 확률은 0.40이다. 호출의 73%가 실패 에피소드에서 나간다: _oracle_call_reduction_context.md:33.",
+  "impact": "medium",
+  "fix": "기준선을 한 번 더 돌려 잡음 바닥을 직접 잰다. 호출은 '성공당 호출'과 '둘 다 성공한 짝에서의 호출'로 보고한다. 문서의 'checked-lite 10'을 하락이나 부분 회복의 근거로 쓰지 않는다.",
+  "cost": "needs_colab",
+  "group": "early",
+  "verdict": {
+   "title": "기준선 1회 실행, n=20에 변형 셋: checked-lite의 하락과 'checker가 open보다 낫다'는 잡음 범위이고, 호출 수 지표는 실패 길이에 끌린다",
+   "real": true,
+   "impact_after_check": "low",
+   "reason": "다시 계산했다. 뒤집힘률 0.31의 대칭 모형에서 효과 없는 변형이 3개 이상 덜 성공할 확률은 0.156, 6개 이상은 0.013, 7개 이상은 0.004다. 셋 중 하나라도 −3 이상일 확률은 0.40이다. 13/7을 조건으로 두면 −3 이상이 0.109다. 다만 'lite가 open보다 낫다'고 명시한 문서는 없다. 반복 실행 부재는 메모리에도 이미 적혀 있다. open(7)과 Clef(6)의 하락은 잡음 밖이고 중계는 이미 접혔다."
+  }
+ },
+ {
+  "experiment": "2 (relay)",
+  "kind": "unfair_to_clef",
+  "title": "중계 확인 인터페이스가 Clef에 불리하게 짜였다: 시작/지금 비교 금지, 손목 카메라 예시, 전체 장면 4장, 보정 없는 AND 문턱",
+  "what": "이미지 문제를 빼도 Clef에게 물은 방식이 불리했다. 프롬프트가 전후 비교 질문을 금지했는데, 전후 비교는 나중에 Clef가 가장 잘한 형식이다. 예시는 손목 카메라와 '손가락 사이' 질문으로 유도했는데, 손목 시점은 Clef에게 가장 약하고 손가락 사이는 가려진다. 최대 4개의 자유 문장 질문을 noul로 묻고 전부 0.5 이상이어야 통과시켰는데, 문턱 보정이 없었다. 그림은 확대 크롭이 아니라 카메라 4대의 전체 프레임이었다.",
+  "evidence": "robodawn_relay.py:94-95 'The checker sees only the current images... do not compare with before'. 반면 시작/지금 쌍으로 물은 넘어짐 판정은 AUC 0.97이었다(Clef_객체_모니터_결과.md:46). :95 예시 'In the left wrist camera, is the cup between the two fingers?'. 손목 시점은 앞코 시험에서 0.08이었다(메모리 clef-camera-views). :302-306은 전체 프레임 JPEG를 보내고 413이면 절반으로 줄이는데, render.py:3-4는 'Clef reads ... small marks on full scenes badly'라고 적는다. :277은 모든 문항 p≥0.5를 AND로 묶고 MAX_QUESTIONS=4(:57)다. 통과율은 Clef 42%, lite 61%였다. :221은 다음 단계를 checker에게 보여 준다. make_checker :881-886에는 지금도 OpenRouter ClefChecker만 있다.",
+  "impact": "medium",
+  "fix": "기록된 checker_calls.jsonl의 질문과 저장된 turnNNN_*.png로 그림자 재채점한다. Workers를 쓰고, 대상 물체 위 크롭, 시작/지금 쌍, 질문별 문턱 보정(lite 답이나 재생 정답에 맞춤)을 적용하고, clef-flash도 같이 잰다. ClefChecker를 Workers로 옮기고 preflight에 assert를 둔다. 중계 방향은 Gemini 자기 일치율 36% 때문에도 접혔으므로, 이 결과로 방향이 되살아나지는 않는다.",
+  "cost": "offline_clef_only",
+  "group": "early",
+  "verdict": {
+   "title": "중계 확인 인터페이스가 Clef에 불리하게 짜였다: 시작/지금 비교 금지, 손목 카메라 예시, 전체 장면 4장, 보정 없는 AND 문턱",
+   "real": true,
+   "impact_after_check": "low",
+   "reason": "코드에서 확인했다. :94-95는 'do not compare with before'라고 하고 손목 카메라 예시를 든다. :302-306은 전체 프레임 JPEG를 보낸다. check()는 모든 p≥0.5를 AND로 묶는다. MAX_QUESTIONS=4이고, make_checker :881-886에는 OpenRouter ClefChecker만 있다. 하지만 그 실행에서 Clef는 어차피 이미지를 받지 못했으므로 인터페이스의 불공정은 결과에 영향이 없다. checker_calls.jsonl도 로컬에 없다. 이 지적이 스스로 말하듯 결과가 어떻게 나와도 중계 방향은 되살아나지 않는다."
+  }
+ },
+ {
+  "experiment": "4 (J1-J3 / interface tuning, pre-close)",
+  "kind": "design_error",
+  "title": "닫기 직전 'Clef 0.6 대 코드 0.81'은 시점이 다르다: Clef는 몇 회차 전 비어 있는 시야, 코드는 그 회차 시작 시야와 완벽한 깊이",
+  "what": "Clef의 그림은 팔이 12cm 밖에 있던 마지막 캡처(없으면 첫 캡처)다. 여기에 닫기 순간의 패드를 그렸다. '코드 기억 기하'는 그 회차 시작 캡처의 깊이를 쓴다. 그림 시점이 오래돼 물체가 이미 밀려난 문항이 많고, 그런 문항에서는 그림에서 정답을 알 수 없다. 같은 깊이 코드도 Clef와 같은 시야를 쓰면 크게 떨어진다. 따라서 0.81과 0.6의 차이 대부분은 시야의 신선도 차이이지 Clef와 코드의 차이가 아니다. 보고서에는 같은 120문항·같은 시야의 코드 수치가 없다.",
+  "evidence": "rtscene_clef_iface.py:298-305 clear_view, :324-332 (Clef 이미지는 그 캡처에 지금 TCP의 패드를 그림), :562-564 'code, clear view'는 계산되지만 보고되지 않았다. 코드 기본 시점은 rtscene_j3.py:59-68 memory_features (start=None이면 회차 시작). 보고서는 Clef_객체_모니터_결과.md:9, :47과 연구_방향.md:36. 직접 재계산(rt8d 재생의 닫기 391개, 잡음 109개, 같은 함수 사용): 비어 있는 시야는 중앙값으로 잡음 3회차, 빈 집기 5회차 전이고, 27~34%는 첫 캡처로 돌아가며, 92%가 2회차 이상 오래됐다. 그 사이 가장 가까운 물체가 1.5cm 넘게 움직인 비율은 26%/40%다(회차 시작 이후는 7%/9%). 같은 깊이 코드의 AUC는 회차 시작 시야 0.854, 비어 있는 시야 0.671이다(차 0.18, 에피소드 부트스트랩 95% [0.10, 0.25]). 잡힐 닫기 90%를 살릴 때 막는 빈 집기는 67% 대 9%다. 단, 원래 J3 문항은 첫 10과제였고 로컬에는 8과제 재생만 있다.",
+  "impact": "high",
+  "fix": "같은 120문항에 'code, clear view' AUC를 함께 보고한다(report()가 이미 계산, 비용 0). grip 문항을 회차 시작 시점으로 다시 만든다: 위와 앞 크롭에 계획된 닫기 자세(고유수용과 명령 증분)의 패드를 투영해 Clef에게 묻는다. '닫기 직전 판정은 코드' 결론은 같은 시야끼리 비교한 뒤 다시 쓴다.",
+  "cost": "offline_clef_only",
+  "group": "early",
+  "verdict": {
+   "title": "닫기 직전 'Clef 0.6 대 코드 0.81'은 시점이 다르다: Clef는 몇 회차 전 비어 있는 시야, 코드는 그 회차 시작 시야와 완벽한 깊이",
+   "real": true,
+   "impact_after_check": "medium",
+   "reason": "구조를 확인했다. build_grip은 Clef 그림에 clear_view(:298-305)를 쓰고, 0.81은 j3 memory_features의 회차 시작 시점이다. report()는 'code, clear view'를 출력하지만 보고서 :47에는 없다. rt8d 391개 닫기(잡음 109)로 직접 다시 계산했다. 같은 깊이 코드가 회차 시작 시야 0.854, 비어 있는 시야 0.671이고, 차이의 에피소드 부트스트랩 95% 구간은 [0.11, 0.25]다. 비어 있는 시야는 92%가 2회차 이상 오래됐다. 따라서 같은 시야라면 Clef(0.59~0.65)는 코드와 비슷하고, 능력 지도의 문장은 바뀐다. 다만 원래 10과제 문항은 로컬에 없다. 또 §8에서 보듯 닫기 전 거부권은 어차피 쓸모가 없어 실제 결정은 그대로다."
+  }
+ },
+ {
+  "experiment": "4 (J1-J3 / interface tuning, pre-close)",
+  "kind": "unfair_to_clef",
+  "title": "닫기 직전 판정에 기준선 정보 비교군이 없고, Clef 쪽은 절대 질문 하나만 시험했다",
+  "what": "비교 대상은 특권인 깊이 코드뿐이었다. 기준선이 실행 중에 가진 고유수용 정보만으로도 Clef와 비어 있는 시야 깊이 코드를 넘는다. 그런데 Clef에게는 이 정보를 주지 않았다. 인터페이스 4종이 모두 noul 질문 하나였다. score 형식, 여러 하위 질문(최대 64개), clef-flash, 후보 중 고르기(계획 자세의 패드와 ±2cm 옮긴 패드 중 어느 것이 물체를 잡나), 문턱 보정은 쓰지 않았다.",
+  "evidence": "직접 계산(rt8d 391개): '이 팔의 앞선 빈 집기 횟수'만으로 AUC 0.769 (에피소드 부트스트랩 [0.69, 0.83]), 회차 번호 0.721. 비교하면 Clef 0.59~0.65, 비어 있는 시야 깊이 코드 0.671이다. rtscene_clef_iface.py:51 ARMS grip = top/both/both+now/both+num. :439 질문 하나 'Will the two finger pads close on an object…'. :424-438 텍스트에 고유수용 정보가 없고, both+num만 깊이 수치를 받는다. 같은 판단을 '방향 + 그대로' 고르기로 물은 10-11 시험은 0.79~0.82, 1.5~8cm만 0.71~0.75였다(인형뽑기_재시험_결과.md:119).",
+  "impact": "medium",
+  "fix": "고유수용 규칙을 기준선 정보 비교군으로 두고, Clef 점수가 그 규칙에 더하는 AUC(순위 결합)를 보고한다. 텍스트에 개방량, 탁자 위 높이, 앞선 빈 집기 횟수를 넣고, 하위 질문으로 나누고, 후보 고르기 형식과 clef-flash를 시험한다. 그리퍼가 빈 집기를 비용 없이 알려 주므로(인형뽑기 §8 :129) 쓸모는 제한적이다. 그래도 'Clef 0.6' 수치 자체는 바뀔 수 있다.",
+  "cost": "offline_clef_only",
+  "group": "early",
+  "verdict": {
+   "title": "닫기 직전 판정에 기준선 정보 비교군이 없고, Clef 쪽은 절대 질문 하나만 시험했다",
+   "real": true,
+   "impact_after_check": "low",
+   "reason": "다시 계산했다(rt8d 391개). '앞선 빈 집기 횟수'만 써도 AUC 0.769 [0.69, 0.83], 회차 번호만 써도 0.721로 Clef 0.59~0.65를 넘는다. rtscene_clef_iface.py :439는 noul 질문 하나이고, 텍스트에 고유감각 정보가 없다(깊이 수치는 both+num만). 그리퍼가 빈 집기를 비용 없이 알려 주므로(§8) 고쳐도 실용적 결론은 바뀌지 않는다."
+  }
+ },
+ {
+  "experiment": "4 (J1-J3 / interface tuning, re-ID)",
+  "kind": "design_error",
+  "title": "재식별 89%는 같은 105문항에서 32개 설정 중 고른 최고값이고, 비교 코드 수치는 표본 설계가 정했다",
+  "what": "인터페이스 8종과 거리 사전확률 D 3종을 같은 문항에서 보고 최고값을 '가장 좋은 인터페이스'로 보고했다. 문항은 J1 코드 추적이 맞았는지로 층화해 뽑았다. 그래서 'J1 코드 66%'는 측정값이 아니라 표본 비율의 결과다. 거리 사전확률은 정답 직전 위치(오라클)를 기준으로 하므로 한 걸음 조건부 수치다. 최근접 덩어리 대비 +7%p(약 7문항)는 선택 낙관과 Clef의 인코딩 흔들림 범위 안에 있다. 모니터 오프라인 재생도 같은 재생 에피소드를 다시 썼다.",
+  "evidence": "rtscene_clef_iface.py:49 (reid arm 8개), :527-535 (D=5/10/20을 같은 문항에서), Clef_객체_모니터_결과.md:45 (89% 대 82% 대 66%). :174, :180-183: 맞음/틀림 층화로 틀림 45/105, 맞음은 30%만 채택. :211 dist는 정답 prev 기준. JPEG 재인코딩만으로 결정의 8~17%가 뒤집힌다: _oracle_call_reduction_context.md:100, Clef_한장_대_여러장.md:9.",
+  "impact": "medium",
+  "fix": "인터페이스를 고정하고 보지 않은 에피소드에서 다시 잰다(로컬 rt8d 8과제 재생 66개). 자연 빈도로 뽑고, 직전 위치는 오라클이 아니라 추적된 위치를 쓰고, 인코딩을 2~3가지로 반복한다. Clef의 '필수 역할' 주장(모니터에서 빼면 성공 3개를 잘못 멈춤)도 이 검증에 기대야 한다.",
+  "cost": "offline_clef_only",
+  "group": "early",
+  "verdict": {
+   "title": "재식별 89%는 같은 105문항에서 32개 설정 중 고른 최고값이고, 비교 코드 수치는 표본 설계가 정했다",
+   "real": true,
+   "impact_after_check": "medium",
+   "reason": "코드에서 확인했다. ARMS reid는 8종이고, D=5/10/20을 같은 문항에서 본다(raw 포함 32개 설정). want={'right','wrong'} 층화로 맞음 문항은 30%만 받는다(:180-183). 따라서 'J1 코드 66%'는 측정값이 아니라 표본 구성에서 나온 값이다. dist는 정답 직전 위치(prev=truth)를 기준으로 하므로 오라클 한 걸음 조건이다. +7%p는 약 7문항이다. 실험 10에서도 '시작 위치에서 가장 가까운 타일' 0.900이 Clef의 모든 형식보다 높았다."
+  }
+ },
+ {
+  "experiment": "4 (J1-J3 / interface tuning)",
+  "kind": "design_error",
+  "title": "J1~J3의 'Clef가 잘하는 것' 근거가 모두 깊이 덩어리에 기대고 있어, 10-11에 합의한 기준선 정보(RGB+고유수용+보정) 체제에서는 성립이 확인되지 않았다",
+  "what": "재식별 후보 타일은 깊이 덩어리 중심을 자른 크롭이다. 넘어짐 판정의 0.97은 깊이 수치 텍스트를 넣은 값이고, RGB만으로는 0.92다. 역할 표는 특권 깊이 결과와 Clef 결과를 같은 표에 섞는다. 연구 원칙(깊이는 특권 참고, Clef의 공정한 비교는 기준선 자신의 정보)에 맞추면, 'Clef는 깊이가 제안한 후보 중에서 고르기를 잘한다'까지만 보였다.",
+  "evidence": "rtscene_clef_iface.py:170-171과 :190 (깊이 덩어리 후보 크롭), :392-397, :417-421, :434-438 (깊이 수치 arm). Clef_객체_모니터_결과.md:50 (수치 텍스트가 0.92→0.97). 연구_방향.md:33-36 역할 표. 메모리 research-direction 10-11: 'Report depth code as a privileged reference'.",
+  "impact": "medium",
+  "fix": "RGB만으로 후보를 만든다. 예를 들어 Gemini 1회차 좌표를 보정으로 투영해 고정 격자 타일을 만들거나 색 분할을 쓴다. 이 후보로 재식별과 넘어짐을 다시 재고, 깊이 경로는 특권 참고로 따로 표기한다.",
+  "cost": "offline_clef_only",
+  "group": "early",
+  "verdict": {
+   "title": "J1~J3의 'Clef가 잘하는 것' 근거가 모두 깊이 덩어리에 기대고 있어, 10-11에 합의한 기준선 정보(RGB+고유수용+보정) 체제에서는 성립이 확인되지 않았다",
+   "real": true,
+   "impact_after_check": "medium",
+   "reason": "확인했다. 재식별 후보 타일은 깊이 덩어리 중심 크롭이다(render.crop(..., b.centroid)). 넘어짐 0.97은 깊이 수치 텍스트를 넣은 값이고, 넣지 않으면 0.92다(보고서 :50). 실험 7의 재식별은 깊이 대신 정답 자세로 크롭을 놓았다(이상화). 10-09 원칙은 깊이를 허용했지만, 10-11 틀(메모리 research-direction)로 보면 RGB만 쓰는 후보 생성 아래에서는 검증된 적이 없다. RGB만으로도 넘어짐 0.92는 남는다."
+  }
+ },
+ {
+  "experiment": "4 (J1-J3 / interface tuning, topple)",
+  "kind": "design_error",
+  "title": "넘어짐 AUC 0.97/0.988은 쉬운 문항만 남긴 값이라, 'Clef 2차 의견이 더하는 것이 없다'를 검증할 수 없는 표본이다",
+  "what": "15~60° 기울기, 그리퍼가 8cm 안에 있는 경우, 추적이 틀린 물체를 문항에서 뺐다. 그래서 코드가 천장에 가까운 쉬운 문항만 남았다. Clef의 외관 판단이 더할 수 있는 경우(부분 기울기, 그리퍼 근처, 깊이 가림)는 빠졌다.",
+  "evidence": "rtscene_clef_iface.py:11-12 docstring, :227-230 (mid 제외, track_correct만), :243 gripped 제외. Clef_객체_모니터_결과.md:46 (0.972 대 코드 0.988, '추적이 맞을 때').",
+  "impact": "low",
+  "fix": "15~60° 기울기, 그리퍼 근처, 추적 오류를 포함한 전체 범위에서, 모니터가 실제로 만드는 크롭으로 '코드 단독'과 '코드+Clef'를 비교한다.",
+  "cost": "offline_clef_only",
+  "group": "early",
+  "verdict": null
+ },
+ {
+  "experiment": "5",
+  "kind": "design_error",
+  "title": "공짜 대조군인 Gemini 자신의 scene 글을 시험하지 않았다: 단어 규칙 하나로 모니터와 같은 범위만큼 회차를 아낀다",
+  "what": "모니터의 대조군은 '깊이 코드만' 하나뿐이다. 연구 원칙이 정한 공정 비교 기준은 베이스라인 자신의 정보인데, 그 안에서 가장 먼저 세워야 할 대조군이 빠졌다. Gemini는 매 회차 scene 글에 물체 상태를 적는다. 이 글로 넘어짐을 잡아 멈추는 규칙은 모델 호출도 깊이도 쓰지 않는데, 한 번도 시험하지 않았다.",
+  "evidence": "원래 평가 궤적 100개를 썼다. trace.json의 scene만 읽고, 정답 자세는 채점에만 썼다. 규칙: scene에 lying/on its side/tipped/toppled/knocked over/fallen/upside down/horizontal 중 하나가 두 회차 연속 나오면 멈춘다(scratchpad/an6.py). 결과는 멈춤 15건이다. 그중 14건이 실패 에피소드였고, 성공을 멈춘 것은 1건(place_empty_cup 3, F7의 다시 세운 컵)이다. 아낀 회차는 310으로 전체 평가 1,967회차의 15.8%, 모니터 대상 8과제 1,601회차의 19.4%다. 회차 단위로 보면 실제로 넘어진 667회차 중 21%에서 언급했고, 서 있는 836회차에서 잘못 언급한 비율은 0.7%다. need=3이면 멈춤 10, 성공 멈춤 1, 절감 9.2%다. 모니터의 오프라인 절감은 14~16%다(reports/Clef_객체_모니터_결과.md:19-22). 주의할 점이 둘 있다. 단어 목록은 같은 데이터에서 사후에 정했다. 비교도 원래 궤적 대 재생 궤적이다.",
+  "impact": "high",
+  "fix": "1) 단어 규칙을 dev 시드에서 정하고, 평가 에피소드에서 모니터와 같은 궤적에 짝지어 비교한다. 2) Clef를 이 규칙 위에 얹는 설계를 시험한다. Gemini가 '누웠다'고 쓴 회차에 Clef가 START/NOW 크롭으로 확인한다(크롭 위치는 Gemini 좌표를 보정값으로 투영). 그러면 컵 3 같은 잘못 멈춤을 없애는 몫과 더 일찍 잡는 몫을 Clef 몫으로 따로 잴 수 있다. 그 몫이 0이면 '모니터에 Clef가 필수'라는 주장(_oracle_call_reduction_context.md §4 'the one working Clef component')은 내려야 한다.",
+  "cost": "offline_clef_only",
+  "group": "monitor",
+  "verdict": {
+   "title": "공짜 대조군인 Gemini 자신의 scene 글을 시험하지 않았다: 단어 규칙 하나로 모니터와 같은 범위만큼 회차를 아낀다",
+   "real": true,
+   "impact_after_check": "medium",
+   "reason": "원래 평가 trace 100개로 독립적으로 다시 계산했다. 같은 단어 목록과 2연속 조건, 모니터 대상 8과제에서 멈춤 14건이고, 그중 실패 13건, 성공 1건(place_empty_cup 3)이다. 아낀 회차는 279로 1,601의 17.4%, 1,967의 14.2%다(이 지적은 15건, 310이라 했다). need=3이면 멈춤 9건, 성공 멈춤 1건, 180회차다. adjust_bottle을 넣으면 성공 8건을 멈추므로 대상 과제 선택이 결과를 좌우한다. 단어 목록은 사후에 정했고 비교 궤적도 다르다. 그래도 Clef 없는 대조군이 빠졌다는 점은 확인된다."
+  }
+ },
+ {
+  "experiment": "5",
+  "kind": "design_error",
+  "title": "'코드만' 대조가 기권 장치 없이 약하게 만들어졌고 한 동작점에서만 비교됐다: Clef 필수성의 근거는 3 대 0 에피소드",
+  "what": "코드만 판(--no-clef)은 가장 가까운 덩어리를 확률 1로 받아들이고 추적을 무조건 옮긴다. 기권하는 길이 없다. Clef 판은 Clef의 선택이 융합 결과와 같고 p≥0.5일 때만 추적을 옮기고, 다르면 판정에 넣지 않는다. 따라서 두 판의 차이는 이미지 판단이 아니라 기권 장치가 있느냐일 수 있다. 파서는 덩어리마다 색(Lab), 높이, 면적, hollow 서명을 이미 계산하는데 코드 판은 이것을 쓰지 않는다. 데이터에서 찾은 수정 다섯 가지는 Clef 판의 잘못 멈춤을 보고 넣었다.",
+  "evidence": "src/branchlab/rtscene/monitor.py:192-193 (ans={'choice':'T1','probabilities':{'T1':1.0}}), 기권 장치 :211, :232. blobs.py:41-43 signature()에 lab이 있다. 보고서 :90-92: Clef 판은 멈춤 13, 실제 넘어짐 13, 잘못 멈춤 0, 절감 14%. 코드 판은 20, 14, 3, 15%다. 코드 판이 실제 넘어짐을 더 많이 잡았고 더 많이 아꼈다. 잘못 멈춤 3 대 0은 정확 부호검정 p=0.25다. rtscene_monitor_replay.py:209는 코드 판의 need=3 결과도 계산하지만 보고서에는 없다. 실험 10에서 '시작 위치에서 가장 가까운 타일'(0.900)이 Clef의 모든 재식별 방식(0.717~0.825)보다 높았다(Clef_한장_대_여러장.md:54-60). 재인코딩만 바꿔도 Clef 판정이 8~17% 뒤집힌다(같은 문서 :10). 그래서 구해 준 3건이 안정적인지 알 수 없다. outputs/analysis/monitor_replay/rows*.jsonl이 이 작업공간에 없어서 다시 계산하지 못했다.",
+  "impact": "high",
+  "fix": "코드 추적기에 기권을 넣는다. REF와의 서명 거리(Lab ΔE, h95 비, 면적 비)가 τ 미만이고, 가장 가까운 후보와 두 번째 후보의 거리 차가 m 이상일 때만 옮기고 판정한다. τ와 m은 dev 시드에서 정한다. 모든 판을 같은 잘못 멈춤 수(need 2/3, 문턱 조정)에서 곡선으로 비교한다. 구해 준 3건의 Clef 호출은 q85/q95/PNG로 다시 물어 안정성을 확인한다. 행(rows) 파일을 원래 기기에서 가져와야 한다.",
+  "cost": "offline_clef_only",
+  "group": "monitor",
+  "verdict": {
+   "title": "'코드만' 대조가 기권 장치 없이 약하게 만들어졌고 한 동작점에서만 비교됐다: Clef 필수성의 근거는 3 대 0 에피소드",
+   "real": true,
+   "impact_after_check": "high",
+   "reason": "monitor.py:192-193에서 ask가 None이면 {'T1':1.0}이다. 그러면 :211의 조건(p≥0.5이고 Clef 선택과 같음)이 항상 참이 되어 추적이 무조건 옮겨진다. :232에서 판정 제외도 일어나지 않는다. Clef 판에만 기권 장치가 있는 셈이다. blobs.py:41-43 signature()에는 lab, hollow가 있지만 쓰이지 않는다. 보고서 :91-92의 코드 판은 실제 넘어짐 14, 절감 15%로 Clef 판(13, 14%)보다 많다. 잘못 멈춤 3 대 0은 양측 부호검정 p=0.25다. rows 파일이 로컬에 없어 다시 돌리지는 못했다. 'Clef 필수' 주장을 뒤집을 수 있다."
+  }
+ },
+ {
+  "experiment": "5",
+  "kind": "unfair_to_clef",
+  "title": "모니터 전체가 완벽한 시뮬레이터 깊이 위에 서 있어서, Clef의 몫이 동점 깨기로만 측정됐다",
+  "what": "다음이 모두 SAPIEN의 정확한 'Position' 버퍼에서 나온다: 후보 생성, 결속(h≥1.5), 높이 하한, 형상 점수, 높이 거부, can_fall, Clef 질문에 붙는 깊이 수치. 10-11 기준(깊이 코드는 특권 참고치, 공정 비교는 RGB+고유감각+보정값)으로 보면 이 모니터 자체가 특권 참고치다. Clef는 그 위에 남는 몫으로만 평가됐다. 공정한 정보 조건에서는 형상 점수가 없다. 그러면 Clef의 START/NOW 넘어짐 판정(깊이 수치 없이 AUC 0.92)이 주 탐지기가 된다. 역할 표의 '넘어졌는지: 코드 (+Clef 2차 의견)'는 이 조건에서만 성립하는 결론이다.",
+  "evidence": "src/branchlab/rtscene/live.py:16-19,46 (depth_mm(cam.get_picture('Position'))). monitor.py:68-69 (높이 지도에서 덩어리), :99-106 (topple_request에 깊이 수치). 보고서 :50 (수치 없이 0.92, 있으면 0.97). 연구_방향.md:34. 원래 평가 trace에는 회차마다 4개 카메라 RGB가 있고(turnNNN_{agent,top,left,right}_camera.png, 45회차 에피소드에 46장씩), 정답 쿼터니언도 있어 채점할 수 있다. 그래서 깊이 없는 모니터는 재생이 아닌 원래 궤적에서 평가할 수 있다.",
+  "impact": "high",
+  "fix": "RGB만 쓰는 모니터를 오프라인으로 만든다. Gemini의 1회차 좌표를 보정값으로 투영해 결속한다(judgment_forms_offline.py의 top_project). START/NOW agent 크롭은 회차마다 Gemini가 다시 적은 좌표에, 또는 넓은 크롭으로 1회차 지점에 둔다. Clef 'fallen'의 문턱은 dev에서 정한다. 결과를 F1의 단어 규칙, 그리고 특권 참고치인 깊이 코드와 같은 궤적에서 비교한다. 약 1,600회차 × 물체 1~2개로 Clef 2~3천 회, 약 $0.5다.",
+  "cost": "offline_clef_only",
+  "group": "monitor",
+  "verdict": {
+   "title": "모니터 전체가 완벽한 시뮬레이터 깊이 위에 서 있어서, Clef의 몫이 동점 깨기로만 측정됐다",
+   "real": true,
+   "impact_after_check": "medium",
+   "reason": "live.py:16-19, :45는 SAPIEN 'Position' 버퍼를 쓴다. 후보 생성(monitor.py:68-69), 결속(h≥1.5), can_fall과 upright, topple_request의 깊이 수치가 모두 이 깊이에서 나온다. 10-11 틀로 보면 이것은 특권 참고치다. 다만 10-09 원칙은 깊이를 명시적으로 허용했고, 조기 종료는 이제 기여로 세지 않으므로 실제 결정에는 영향이 작다."
+  }
+ },
+ {
+  "experiment": "5",
+  "kind": "design_error",
+  "title": "정책을 평가 데이터에서 다듬었다: '성공 47개 중 잘못 멈춤 0'은 표본 안 수치다",
+  "what": "코드 문턱, 인터페이스와 거리 사전확률, 물리 규칙이 모두 같은 재생 140개(평가 80개 포함)에서 정해졌다. can_fall 규칙은 평가 시드의 라이브 실패를 본 뒤 더했다. 라이브 '평가'도 같은 평가 시드 0~9, 같은 장면을 다시 돌렸다. dev 시드(24~49)는 바로 이런 조정을 위해 있지만 정책 고정에 쓰이지 않았다.",
+  "evidence": "CODE_THR=2.34는 J1에서 같은 재생 기준 잘못 경보 0이 되는 문턱이다(monitor.py:48, rtscene_j1.py:13-15,122-127, ROOTS가 같다). 인터페이스 문항도 같은 재생에서 뽑았다(rtscene_clef_iface.py:38). 수정 다섯 가지는 '개발과 평가 데이터에서 함께 확인'했다(보고서 :94-100, :107). can_fall은 place_object_stand 3 라이브 실패 뒤에 넣었다(:138). 0/47의 95% 상한은 3의 규칙으로 약 6.4%다. 라이브에서는 이미 성공할 수 있던 약 30개 중 1건을 잘못 멈췄다(:34).",
+  "impact": "medium",
+  "fix": "dev 시드 재생에서 문턱, 사전확률, 규칙을 고정하고 평가 시드는 한 번만 채점한다. 당장은 기존 행으로 과제 하나씩 빼고 다시 채점하고(leave-one-task-out), 신뢰구간과 함께 보고한다.",
+  "cost": "none",
+  "group": "monitor",
+  "verdict": {
+   "title": "정책을 평가 데이터에서 다듬었다: '성공 47개 중 잘못 멈춤 0'은 표본 안 수치다",
+   "real": true,
+   "impact_after_check": "low",
+   "reason": "확인했다. CODE_THR=2.34(monitor.py:48)는 같은 재생(ROOTS가 같음)에서 J1 잘못 경보 0이 되는 문턱이다. 수정 다섯 가지는 '개발과 평가 데이터에서 함께 확인'했다(:100). can_fall은 라이브 평가 실패 뒤에 넣었다(:138). 0/47의 95% 상한은 약 6.4%다. 다만 보고서 :107이 이미 이 점을 인정하고, 라이브에서 실제로 1/8 잘못 멈춤이 드러났다."
+  }
+ },
+ {
+  "experiment": "5",
+  "kind": "design_error",
+  "title": "라이브 짝짓기에 실행 간 잡음, 등급 차이, 중단 표본이 섞였다. 그래서 24%/13%/19%와 '성공률 유지'를 그대로 읽으면 안 된다",
+  "what": "라이브 비교는 다른 날, 다른 등급(flex 대 standard)의 실행을 에피소드별로 짝지은 것이다. 성공 13개 얻음, 10개 잃음으로 불일치가 40%다. 모니터가 조용할 때 Gemini 입력은 베이스라인과 같으므로, 이 불일치는 거의 다 잡음이다. 58개는 중간에 멈춘 실행에서 끝난 에피소드만 모은 것이라 과제 구성이 치우쳤다. 비용과 시간에는 캐시와 등급 차이가 섞였다. '성공률은 떨어지지 않았다'는 p=0.68에서 끌어낸 비열등성 주장이다.",
+  "evidence": "차이 +5.2%p, 95% 구간 −11.0%~+21.3%다. 베이스라인과 사이트의 에피소드 일치는 69%다(outputs/robodawn_colab/compare_flex.txt). 구성(보고서 :108, :139): handover_block 10/10이 들어갔고 click_bell 0/10, lift_pot 4, place_a2b_right 1이다. compare_flex의 과제별 회차로 계산하면 handover_block은 58개 표본에서 베이스라인 호출의 26%이지만 전체 100개에서는 18%다. 그런데 절감은 handover 멈춤 7건에 몰려 있다. 순증 3개 성공만으로도 약 1.1회/에피소드(전체 5.6회 감소 중)가 설명된다. 호출당 비용은 모니터 쪽이 12.6% 높다($0.0298 대 $0.0265). 비싼 후반 회차만 뺐으니 오히려 낮아져야 정상이므로, 캐시 비율과 등급 차이가 섞였다는 뜻이다. Gemini 시간은 각 실행 자신의 지연(호출당 63.4초 대 59.8초)으로 계산했다. 보고서 :25-33과 연구_방향.md:51은 이 수치를 결과로 내세운다.",
+  "impact": "medium",
+  "fix": "그림자 모드로 재설계한다. 모니터가 판정만 기록하고 멈추지 않으면, 멈춤 결정마다 같은 궤적에서 정확한 반사실(이후 성공했는지, 몇 회차를 아끼는지)을 얻는다. 실행 간 잡음도 0이 된다. 당장은 라이브 절감을 전체 100개 과제 구성으로 재가중하고, 비용은 공통 캐시 비율로 다시 계산한다. 성공률은 '유지'가 아니라 '구간 −11~+21%p, 검정력 없음'으로 적는다.",
+  "cost": "needs_colab",
+  "group": "monitor",
+  "verdict": {
+   "title": "라이브 짝짓기에 실행 간 잡음, 등급 차이, 중단 표본이 섞였다. 그래서 24%/13%/19%와 '성공률 유지'를 그대로 읽으면 안 된다",
+   "real": true,
+   "impact_after_check": "low",
+   "reason": "다시 계산했다. 얻음 13, 잃음 10이면 불일치 40%, 차이 +5.2%p이고 짝지은 95% 구간은 [−11.0, +21.3]이다. 호출당 비용은 $0.539/18.1=0.0298 대 $0.627/23.7=0.0265로 모니터 쪽이 12.6% 높다. handover는 compare_flex 기준 전체 회차의 18%(360/1967)인데 58개 표본에서는 약 26%다. 다만 보고서 :110이 이미 오프라인 14~16%가 모니터 효과를 더 잘 보여 준다고 적었고, 조기 종료는 기여로 세지 않는다."
+  }
+ },
+ {
+  "experiment": "5",
+  "kind": "unfair_to_clef",
+  "title": "넘어짐 탐지기 비교가 비대칭이다: 코드는 조정한 문턱과 물리 규칙을 받았고 Clef는 0.5 고정에 규칙도 없었다",
+  "what": "'넘어짐에 대한 Clef 2차 의견은 더하는 것이 없다'는 결론과 역할 배정('넘어졌는지 = 코드')은 비대칭 비교에서 나왔다. 코드는 같은 데이터에서 잘못 경보 0으로 맞춘 문턱 2.34를 쓰고, 표의 코드 행에는 can_fall과 높이 거부가 붙었다. Clef는 보정하지 않은 0.5 문턱에 물리 규칙 없이 평가됐다. 대칭 행인 'Clef 넘어짐 + 물리 규칙(Clef 추적)'은 표에 없다.",
+  "evidence": "rtscene_monitor_replay.py:194 ('code, height veto'에는 can_fall과 not upright가 있다)와 :195 ('clef, height veto'에는 can_fall이 없다). 보고서 표 :85-92에 Clef와 물리 규칙을 함께 쓴 행이 없다. monitor.py:49 CLEF_THR=0.5 고정, :48 코드 문턱은 조정값이다. 문항 단위 AUC는 0.972 대 0.988(120문항, 보고서 :46)로 표준오차 하나 안팎이라 구별되지 않는다. 연구_방향.md:34.",
+  "impact": "medium",
+  "fix": "캐시된 Clef P(넘어짐)을 다시 채점한다. can_fall과 높이 거부를 같게 붙이고, 문턱은 dev 분할에서 잘못 경보 0이 되게 정한다. 같은 잘못 멈춤 수에서 코드와 비교한다. 재현율이 목표라면 코드 OR Clef 조합도 본다. 새 호출은 필요 없다.",
+  "cost": "none",
+  "group": "monitor",
+  "verdict": {
+   "title": "넘어짐 탐지기 비교가 비대칭이다: 코드는 조정한 문턱과 물리 규칙을 받았고 Clef는 0.5 고정에 규칙도 없었다",
+   "real": true,
+   "impact_after_check": "medium",
+   "reason": "rtscene_monitor_replay.py:194의 'code, height veto'에는 can_fall과 not upright가 있다. :195의 'clef, height veto'에는 can_fall이 없고, 그나마 보고서 표 :85-92에는 들어가지 않았다. CLEF_THR=0.5는 고정이고 CODE_THR는 조정값이다. 문항 AUC는 0.972 대 0.988(120문항)로 구별되지 않는다. '넘어짐에서 Clef 2차 의견은 더하는 것이 없다'는 결론이 대칭 비교에서 바뀔 수 있다. rows가 로컬에 없어 다시 채점하지는 못했다."
+  }
+ },
+ {
+  "experiment": "5",
+  "kind": "design_error",
+  "title": "'넘어진 물체는 다시 세워지지 않는다'는 전제가 평가 데이터에서 틀렸다. 정밀도 라벨도 '망함'이 아니라 '60° 넘게 기욺'이다",
+  "what": "멈춤 규칙의 안전 논리(보고서 :14, 연구_방향.md:48)는 넘어지면 성공할 수 없다는 전제에 기댄다. 그런데 평가 베이스라인에서 넘어진 컵이 다시 세워져 성공했다. 모니터는 컵도 감시한다. 실험 3의 실패 분석 JSON도 컵 회복이 한 번 있었다고 적었다. 실패 에피소드만 분석해서 성공 쪽의 넘어짐은 체계적으로 보지 않았다. 또 오프라인 표의 '실제로 넘어짐'(기울기 60° 초과 또는 탁자 밖)은 '그 뒤 성공하지 못함'과 같지 않다.",
+  "evidence": "outputs/robodawn_colab/robotwin/robodawn/gemini_flash_flex/place_empty_cup/shard_0/episode_003/trace.json의 경과: t4 빈 닫기, t5 컵 기울기 113°. t6~t12 탁자 위에 83~84°로 누워 있었다(z 3.3cm). t6~t8과 t11~t12에는 집게가 열려 있었다. Gemini의 scene은 t6부터 'lying on its side'라고 적었다. t19에 집고 pitch +90을 하고 t21에 받침 위에 세워 성공했다. 평가에서 넘어진 컵 4개 중 1개가 회복된 셈이다. baseline_failures_2026-10-09.json:1360에도 'For cups ... the recovery that worked once'라고 적혀 있다. SKIP은 laptop과 bottle뿐이다(rtscene_monitor_replay.py:34, robodawn_relay.py:64). 라벨은 rtscene_monitor_replay.py:223에서 정한다. place_object_stand 성공 1~5에서는 과제 물체 기울기가 84~180°였다(종 141°→0°, 큐브 180°, 리모컨 90°, 마우스 84°, 스테이플러 174°). 계산은 scratchpad/an2.py, an3.py.",
+  "impact": "medium",
+  "fix": "멈춤의 정밀도를 '원래 에피소드가 그 회차 뒤로 성공하지 못함'으로 다시 라벨한다. 100개 trace 전체로 과제별 종단 상태를 점검한다. 컵은 멈춤 대상에서 빼거나, k회차 동안 다시 집으려는 시도가 없을 때만 멈춘다. 보고서 :14와 연구_방향.md:48을 정정한다.",
+  "cost": "none",
+  "group": "monitor",
+  "verdict": {
+   "title": "'넘어진 물체는 다시 세워지지 않는다'는 전제가 평가 데이터에서 틀렸다. 정밀도 라벨도 '망함'이 아니라 '60° 넘게 기욺'이다",
+   "real": true,
+   "impact_after_check": "medium",
+   "reason": "직접 확인했다. place_empty_cup ep3에서 t5 기울기 113°, t6~t18 약 83°(scene 'lying on its side'), t20 22.6°, t21 성공이다. 평가에서 60°를 넘긴 컵 4개 중 1개가 회복했다. baseline_failures JSON :1053도 'The only success after a tip-over was ep3'라고 적었는데, 보고서 :14는 '하나도 없다'고 한다. place_object_stand 성공 1~5의 과제 물체 최대 기울기는 141/180/90/84/174°다. :223의 라벨은 '그 뒤 실패'와 같지 않다."
+  }
+ },
+ {
+  "experiment": "5",
+  "kind": "improvement",
+  "title": "재현율을 보고하지 않았다: 모니터는 자기 차단 조건 아래서도 가능한 절감의 절반만 잡고, 선풍기는 하나도 못 잡았다",
+  "what": "'멈춤 13건 모두 실제 넘어짐'은 정밀도만 말한다. 몇 건 중에 잡았는지는 없다. 네 조건(코드 & Clef & 일치 확인 & 높이 거부)에 2연속까지 요구하는 AND 설계는 재현율을 크게 깎는다. Clef의 재식별은 움직인 물체에서 가장 약한데, 일치 확인이 실패하면 연속 횟수가 0으로 돌아간다. 그래서 '넘어짐에서 Clef 몫은 0'은 낮은 재현율 동작점에서만 확인된 셈이다.",
+  "evidence": "원래 평가 trace에서 정답 기울기로 계산했다(scratchpad/an4.py, an5.py). 모니터의 차단 조건(집게가 쥐고 있지 않고, 손끝이 10cm 밖이고, 검사 가능 회차 2연속) 아래 완벽한 판정이라면 21개 에피소드에서 520회차를 아낀다. 전체의 26.4%다(선풍기 174, handover 228, 컵 70, 냄비 28, 캔 20). 조건 없는 상한은 576회차(29.3%)다. 넘어진 뒤 차단된 회차는 59개뿐(쥠 33, 손끝 근접 25)이라 병목은 차단 조건이 아니라 판정이다. 모니터 오프라인 절감은 14~16%다. 라이브에서 place_fan 7개 에피소드의 멈춤은 0건인데, 베이스라인에서는 선풍기 10개 중 7개가 넘어졌다. Clef 재식별은 움직인 물체 0.737, 안 움직인 물체 0.949다(Clef_한장_대_여러장.md:54). 연속 횟수 초기화는 monitor.py:232-233, :251에 있다.",
+  "impact": "medium",
+  "fix": "기존 행(true_tilt 포함)으로 과제별 재현율을 내고, 실제로 넘어진 검사가 어디서 빠지는지 분해한다(status, 일치 확인 실패, code<문턱, clef<0.5, upright, can_fall). 그다음 Clef에 마지막으로 확인된 크롭을 REF 이미지로 하나 더 준다(API는 4장까지 허용, 지금은 2장). 또는 재식별이 엇갈려도 융합 결과에 넘어짐을 물어, 둘 다 넘어졌다고 할 때만 센다.",
+  "cost": "offline_clef_only",
+  "group": "monitor",
+  "verdict": {
+   "title": "재현율을 보고하지 않았다: 모니터는 자기 차단 조건 아래서도 가능한 절감의 절반만 잡고, 선풍기는 하나도 못 잡았다",
+   "real": true,
+   "impact_after_check": "low",
+   "reason": "다시 계산했다. 완벽한 판정의 상한(조건 없음, 2연속)은 576회차로 1,967의 29.3%다. 선풍기 175, handover 235, 컵 91로 이 지적의 수치와 일치한다. 차단 조건 아래 520은 따로 검증하지 않았다. 보고서는 멈춘 것 중 정밀도만 보고하고 재현율은 없다. 라이브 place_fan 7개에서 멈춤은 0건이었다. 다만 개선 제안이고, 조기 종료가 기여로 세지 않으므로 결론 영향은 작다."
+  }
+ },
+ {
+  "experiment": "5",
+  "kind": "design_error",
+  "title": "오프라인 평가가 원래와 갈라진 재생 궤적(57%→40%) 위에서, 일치 여부를 거르지 않고 이뤄졌다",
+  "what": "재생은 기록된 명령을 열린 루프로 다시 실행한 것이다. 성공률이 57%에서 40%로 떨어질 만큼 갈라진다. 재생에서도 성공한 47개는 접촉이 적은 쉬운 성공 쪽으로 치우친다. 컵 3 같은 접촉 많은 회복은 재생되기 가장 어려워서 분모에서 빠진다. 재생에서만 생긴 넘어짐은 '맞는 멈춤'과 아낀 회차로 잡힌다. 다른 실험에서는 '원래와 1cm 안으로 일치하는 재생'만 쓰는 기준을 두면서 모니터 평가에는 쓰지 않았다.",
+  "evidence": "보고서 :104. rtscene_monitor_replay.py:224-227은 replay_success로 채점하고 일치 거르기가 없다. 연구_방향.md:80에는 1cm 일치 기준이 있다.",
+  "impact": "medium",
+  "fix": "멈춤 회차까지 과제 물체 자세가 원래와 1cm 안으로 일치하는 에피소드로 좁혀 다시 채점한다. 또는 멈춤마다 원래 에피소드의 결과로 채점하고, 두 결과를 함께 보고한다(manifest와 행만 있으면 된다).",
+  "cost": "none",
+  "group": "monitor",
+  "verdict": {
+   "title": "오프라인 평가가 원래와 갈라진 재생 궤적(57%→40%) 위에서, 일치 여부를 거르지 않고 이뤄졌다",
+   "real": true,
+   "impact_after_check": "medium",
+   "reason": "rtscene_monitor_replay.py는 replay_success로 채점하고 일치 거르기가 없다. 보고서 :104가 갈라짐을 인정하지만 고치지는 않았다. 연구_방향.md:80에는 1cm 일치 기준이 있다. 원래 결과로 채점하면 컵 ep3 같은 원래 성공(넘어진 뒤 회복)이 분모에 들어와 '0/47'이 바뀔 수 있다. 10과제 재생과 rows가 로컬에 없어 다시 계산하지는 못했다."
+  }
+ },
+ {
+  "experiment": "3",
+  "kind": "design_error",
+  "title": "실패 분석의 '빠른 모델이 못 하는 것' 판정과 개입 지점 순위가 이미지를 못 본 Clef 수치에 기댔다",
+  "what": "10-09 실패 분석은 다음 수치를 '측정된 한계'로 써서 실패 대부분을 빠른 모델이 다룰 수 없다고 판정했다: 닫기 예측 AUC 0.50, 2cm 안 AUC 0.63, 후보 고르기는 Gemini 수준. 이를 근거로 번호 후보 위치 고르기를 low로 내렸다. 그런데 이 수치는 judgment_forms_offline.py가 Clef()를 기본 백엔드(openrouter)로 불러 얻은 것이고, 그 경로는 이미지를 버렸다. 뒤에 유효하게 다시 잰 것은 닫기 직전(0.59~0.65)과 방향 걸음(인형뽑기 재시험)뿐이다. 하네스 분석이 '가장 먼저 시험'하라던 2위 형식(그린 후보점 가운데 고르기)과 개입 지점 2(정적 사실 중재: 받침 정체, 노트북 여는 쪽, 선풍기 방향)는 원래 10과제에서 이미지를 본 Clef로 시험된 적이 없다. 후보 가운데 고르기는 연구_방향.md:39가 Clef의 강점으로 꼽는 형태다.",
+  "evidence": "커밋 4b35272(10-09 00:53)의 judgment_forms_offline.py:93은 Clef(cache_path=...)를 부르고 백엔드 인자가 없다. src/branchlab/clef.py:54의 기본값은 backend='openrouter'이고, 이 경로가 이미지를 버린다는 정정은 reports/Clef_오프라인_실험_보고서.md:3에 있다. 실패 분석 파일은 10-09 01:45에 쓰였고, :247과 :1403에서 AUC 0.50/0.63을 인용한다. insertion_points #3의 feasibility_reason과 doubts #8도 같은 근거다. RoboDawn_하네스_분석.md:276-289, :329. 지금도 clef.py의 기본 백엔드는 openrouter라, backend를 빠뜨린 스크립트는 조용히 이미지 없는 Clef를 쓰게 된다.",
+  "impact": "medium",
+  "fix": "judgment_forms_offline.py의 candidates와 checks를 CLEF_BACKEND=workers로 다시 돌린다. 정답은 들어 올린 닫기의 손끝 위치로 이미 맞게 잡혀 있다. 개입 지점 2의 how_to_test(a)~(c)도 원래 10과제 trace의 1회차 이미지로 시험한다. 실패 분석 JSON, baseline-failures 메모, 연구_방향 3절의 '못하는 것' 목록을 고친다. clef.py의 기본 백엔드를 workers로 바꾸거나, 백엔드를 반드시 적게 한다.",
+  "cost": "offline_clef_only",
+  "group": "monitor",
+  "verdict": {
+   "title": "실패 분석의 '빠른 모델이 못 하는 것' 판정과 개입 지점 순위가 이미지를 못 본 Clef 수치에 기댔다",
+   "real": true,
+   "impact_after_check": "medium",
+   "reason": "확인했다. git 4b35272의 judgment_forms_offline.py:93은 backend 없이 Clef()를 부르고, 기본값은 openrouter라 이미지가 없다. 실패 분석 JSON(10-09 01:45)의 insertion point 3은 'low'이고 근거가 AUC 0.50/0.63, 'Gemini-level'이다. point 2도 같은 근거를 쓴다. 234dda4에서 CLEF_BACKEND가 추가됐지만 Workers로 다시 돌린 결과는 어디에도 인용되지 않는다. 닫기 직전 판정만 J3(0.59~0.65)로 다시 쟀고, 번호 후보 고르기는 이미지를 본 Clef로 시험된 적이 없다."
+  }
+ },
+ {
+  "experiment": "9",
+  "kind": "design_error",
+  "title": "The arm-clear after-release vantages were built but never sent to Clef",
+  "what": "The retest found the cause of the failure: the arm hides the toe. For that reason it pre-registered and built after-release vantages where the arm has moved away: R1c/R2c/R3c (fingertips at least 18 cm away), R1a/R2a/R3a (arm away), and T_R1c/T_R3c/T_R1a on dev traces. None of these was ever asked. Only the occluded moments were scored: P0-P3, R1-R3 immediate (the arm moved <1 cm in 40/44 dev cases) and L1/T_L1. The report then concludes there is no usable configuration and that Clef's value is limited to unoccluded state judgments. The one unoccluded toe moment it set up was never measured.",
+  "evidence": "scripts/clef_vantage_offline.py:38-44 and :511-512 / :727 build the clear/away vantages. outputs/analysis/clef_vantage/items.jsonl holds R1c 10, R1a 20, T_R1c 37, T_R3c 37, T_R1a 45 items. The answer files hold only P0/P1/P2/P3/LIVE_P0 (answers_release-views), R1/R2/R3/LIVE_R* (answers_after-release), T_R1/T_R3 (answers_after-release-dev) and L1/T_L1 (answers_carried). No R*c/R*a/T_R*c/T_R*a ids appear. Pooled non-pilot counts: R1a+T_R1a 57 events (A 15 wrong/11 correct, B 16/13); R1c+T_R1c 40 events (A 10/8, B 11/11). The report table (reports/앞코_판정_시점_재시험.md:47-55) and conclusion (:112-115, :128) do not mention them.",
+  "impact": "high",
+  "fix": "Ask R1a/T_R1a and R1c/T_R1c with the frozen forced4/abstain5/noul interfaces (about 340 calls, under $0.1). Report AUC per task with episode-cluster CIs as well as the 5%-false-alarm rule, which is underpowered at about 13 correct events per half. Then state whether the toe can be read after release once the arm is clear.",
+  "cost": "offline_clef_only",
+  "group": "semantic",
+  "verdict": {
+   "title": "The arm-clear after-release vantages were built but never sent to Clef",
+   "real": true,
+   "impact_after_check": "medium",
+   "reason": "확인했다. items.jsonl에 R1a/R2a/R3a 20개, R1c/R2c/R3c 10개, T_R1a 45개, T_R1c/T_R3c 37개가 있다. 하지만 answers 파일에는 P*/R1-3/T_R1/T_R3/L1/T_L1/LIVE만 있다. 비병합 사건 수도 맞다. R1a+T_R1a는 57개(A 15/11, B 16/13), R1c+T_R1c는 40개(A 10/8, B 11/11)다. 보고서 표 :47-55에 없는데도 :128은 '가려지지 않은 상태 판단에 머문다'고 결론짓는다. 다만 사건이 적고 place_shoe의 숨은 조건이 섞여 있어 통과해도 결론은 일부만 바뀐다."
+  }
+ },
+ {
+  "experiment": "9",
+  "kind": "improvement",
+  "title": "Reading the toe before the grasp and carrying it forward with gripper rotation already gives AUC 0.95 for the release decision",
+  "what": "The gate asks about the toe at the moment of greatest occlusion. The study never tried reading the toe while the shoe sits on the table with the arm clear (where Clef is good) and carrying that reading to the release moment with the gripper's own rotation. The gripper quaternion is proprioception and is in the harness state. While the shoe is held it is rigid in the gripper, so the release toe direction is determined by the pre-grasp toe and the gripper rotation. Release = occluded is a property of the chosen moment, not of Clef.",
+  "evidence": "Recomputed from the 26 replay preopen events with a held shoe (rt8d place_shoe/place_dual_shoes), with no new Clef calls. (1) Truth-only check: toe_release ≈ R_grip(preopen)·R_grip(preclose)^T·toe(preclose) gets left/not-left right in 24/26 cases (median error 5.4°). From the first capture after the close it is 26/26 (median 0.2°). Yaw-only from rpy_deg fails (median 43°), so the full quaternion is needed. (2) End-to-end: take exp 7's existing top-crop 4-way answers (outputs/analysis/clef_semantic/answers.jsonl, arm 'top') at the last capture before the close where no fingertip is within 8 cm of the shoe. Rotate the 4 direction probabilities by the gripper rotation and score P(not left) at release. Result: AUC 0.951, catches 8/8 wrong releases at every threshold 0.5-0.8, false alarms 4/18 at ≤0.7 and 2/18 at 0.8. The deployed P0 gate scores AUC 0.84 with B false alarms 5/9 (report :68); offline it caught 1/3 dual-shoe wrong releases. One remaining false alarm comes from a shoe pushed 74° between the read and the grasp. The 8 wrong releases come from 5 episodes, 4 of them from place_shoe ep4. Dev traces carry quat_wxyz too (rt9b trace state keys), so validation is possible.",
+  "impact": "high",
+  "fix": "Build the pre-grasp read from run-time inputs only. Crop centred on the close-time fingertip xy projected into the last turn-start image where the fingertips were ≥8-10 cm from it; re-read if the shoe was pushed. Propagate the read by the gripper quaternion. Validate on the 20 rt9b dev episodes (about 200 calls) under the same A/B split rule. If it holds, re-open the live A/B with this gate and keep the nudge control D.",
+  "cost": "offline_clef_only",
+  "group": "semantic",
+  "verdict": {
+   "title": "Reading the toe before the grasp and carrying it forward with gripper rotation already gives AUC 0.95 for the release decision",
+   "real": true,
+   "impact_after_check": "high",
+   "reason": "독립 스크립트로 정확히 재현했다. 신발을 든 P0 26건에서 truth 기반 R_grip(preopen)·R_grip(preclose)^T 전파는 left/not-left를 24/26 맞히고 중앙 오차는 5.4°다. 실험 7의 top 답(near와 held가 모두 False인 닫기 전 마지막 캡처)을 그리퍼 회전으로 돌리면 AUC 0.951이다. 틀린 놓기는 0.5~0.8 문턱 모두에서 8/8 잡고, 잘못 경고는 ≤0.7에서 4/18, 0.8에서 2/18이다. dual의 틀린 놓기 3건(0.955/0.941/0.970)도 모두 잡는다. 배포된 P0 게이트는 이 중 1/3만 잡았다. 주의할 점이 셋 있다. 크롭은 정답 위치 중심(이상화)이다. 틀린 놓기 8건은 5 에피소드에서 나왔고 그중 4건이 place_shoe ep4다. 표본 안 결과다. 그래도 '앞코는 실행에 쓸 수 없다'는 결론을 뒤집을 수 있다."
+  }
+ },
+ {
+  "experiment": "9",
+  "kind": "design_error",
+  "title": "'No signal in place_dual_shoes' comes from one pooled threshold on task-confounded labels, not from a lack of discrimination",
+  "what": "The after-release labels are nearly determined by task: place_shoe releases are mostly wrong, dual-shoe releases mostly correct. One threshold set on the pooled A half (0.858) is effectively a place_shoe threshold. Applied to place_dual_shoes it 'catches 1/8', and the report calls that no signal. Within-task discrimination was never reported. Task identity is known at run time, so per-task thresholds are allowed. The pooled AUC 0.86-0.91 also mixes in the task effect.",
+  "evidence": "R1+T_R1 non-pilot events: place_shoe 29 wrong / 12 correct, dual 6 / 25. Task alone predicts the label with AUC 0.747. Within-task non-pilot AUCs, recomputed from answers_after-release(-dev).jsonl: place_dual_shoes R1 forced4 0.77, abstain5 0.91, noul 0.79; R3 forced4 0.89, abstain5 0.91, noul 0.88; place_shoe 0.86-0.90. Dual abstain5 wrong-release scores are [0.36,0.55,0.59,0.68,0.83,0.92] and the highest correct is 0.62, so t=0.65 gives 3/6 catches and 0/25 false alarms (in-sample, n tiny). The '1/8' (reports/앞코_판정_시점_재시험.md:16, :109, :121) counts B plus pilot. Pilot shoes were mostly lying on their side after false vetoes (report :135); with them included the dual AUC drops to 0.65-0.73.",
+  "impact": "medium",
+  "fix": "Report per-task AUC with episode-bootstrap CIs and use task-specific thresholds chosen on A. Treat pilot shoes (non-upright, post-veto) as a separate stratum. Replace 'no signal in place_dual_shoes' with 'n=6 wrong events, within-task AUC 0.77-0.91, untested at scale'.",
+  "cost": "none",
+  "group": "semantic",
+  "verdict": {
+   "title": "'No signal in place_dual_shoes' comes from one pooled threshold on task-confounded labels, not from a lack of discrimination",
+   "real": true,
+   "impact_after_check": "medium",
+   "reason": "다시 계산했다(R1/R3 + T_R1/T_R3, pilot 제외). dual은 틀림 6, 맞음 25다. 과제 안 AUC는 R1 forced4 0.77, abstain5 0.91, noul 0.79이고 R3는 0.89/0.91/0.88이다. place_shoe는 0.85~0.90이다. 과제 이름만으로 AUC 0.72다(이 지적은 0.747). pilot을 넣으면 dual이 0.61~0.67로 떨어진다. dual abstain5의 틀린 놓기 점수는 [0.36, 0.55, 0.59, 0.68, 0.83, 0.92]다. '신호 없음'은 '틀린 놓기 n=6, 미검증'으로 고쳐야 한다. 다만 전체 INCONCLUSIVE 판정은 유지된다."
+  }
+ },
+ {
+  "experiment": "9",
+  "kind": "design_error",
+  "title": "The 'top camera only' and 'several views never beat the best top crop' rules contradict the project's own data",
+  "what": "The memory rule (clef-camera-views) and the direction documents say oblique views add nothing for fine or semantic judgments and that several views never beat the single top crop. That was generalised from occluded moments (release, carrying) and from one threshold-based comparison. In the arm-clear regime, adding the oblique agent crop to the top crop significantly improves toe reading. After release, the 'adding hurt' claim (15/18 vs 10/18) is a threshold artefact; AUCs are equal or better with both views. For QR, the oblique view is where the QR face is visible.",
+  "evidence": "Exp 7 toe items with no fingertip within 8 cm and not held (n=606, 20 episodes), from outputs/analysis/clef_semantic/answers.jsonl. Top+agent ('both') vs top: 4-way 0.754 vs 0.703, both-only/top-only right 47:16, McNemar p=1.2e-4, episode bootstrap +5.1 pp [+2.0, +8.7], 10 of 11 non-tied episodes favour both. Left-vs-not AUC 0.907 vs 0.872. With margin≥10: 0.86 vs 0.816, AUC 0.966 vs 0.913. After release (R vs R3, pooled non-pilot) AUC forced4 0.862 vs 0.885, noul 0.861 vs 0.885, abstain5 0.911 vs 0.893. P3 (3 views) vs P0: 4-way 0.69 vs 0.54 (reports/Clef_한장_대_여러장.md:21). The claims appear at _oracle_call_reduction_context.md:99-101 and _oracle_direction_context_2026-10-11.md:23,28.",
+  "impact": "high",
+  "fix": "Retract the general rule. Keep 'avoid views where the target is occluded; the wrist view is useless'. Allow top+oblique pairs for arm-clear semantic reads and compare by AUC, not by a threshold fitted on one view. Update memory/clef-camera-views.md and the capability map.",
+  "cost": "none",
+  "group": "semantic",
+  "verdict": {
+   "title": "The 'top camera only' and 'several views never beat the best top crop' rules contradict the project's own data",
+   "real": true,
+   "impact_after_check": "medium",
+   "reason": "정확히 재현했다. 실험 7에서 팔이 떨어진 신발 606개(20 에피소드) 기준으로 top+agent 0.754 대 top 0.703이다. 둘만 맞힌 것 47개 대 top만 맞힌 것 16개로 McNemar p=1.2e-4, 에피소드 부트스트랩 [+1.8, +8.6]%p다. left 대 not-left AUC는 0.907 대 0.872, margin≥10에서는 0.860 대 0.816이다. 놓은 직후의 AUC는 R3가 R1 이상이고, '15/18 대 10/18'은 문턱에서 생긴 인공물이다. 따라서 _oracle_call_reduction_context.md:99, :101과 메모리 clef-camera-views의 일반 규칙은 데이터와 맞지 않는다. 다만 +5%p 수준이라 이것만으로 성공을 올리는 구성이 되지는 않는다."
+  }
+ },
+ {
+  "experiment": "7",
+  "kind": "design_error",
+  "title": "'QR face: no signal' was measured on data that cannot test it, with a mismatch between options and labels",
+  "what": "(1) The positive class barely exists, and nearly all of it is occluded. (2) The arm named 'top' is the agent camera only; the top camera alone was never tried. (3) Labels are yaw buckets relative to the checker pose, but the elevated agent camera looks down on a backward-leaning plate. At 'edge' yaw the QR face is plainly visible, which contradicts the option text 'edge-on to the robot'. Many items also sit near the 135° back/edge boundary. (4) Accuracy was compared with nothing, and it sits below the majority-class rate. Per-class AUCs are weak but not zero. (5) Clef's proven framing was not used. The sign always starts back-facing, so 'has it been turned relative to START?' is the same kind of question as topple (AUC 0.97). The 40-task reading itself proposed a reference crop.",
+  "evidence": "outputs/analysis/clef_semantic/items.jsonl: 302 QR items from only 7 episodes; labels back 235 / edge 55 / front 12. 11 of the 12 front items have a fingertip within 8 cm or the sign held. The 98 unoccluded items are 93 back, 4 edge, 1 front. scripts/clef_semantic_offline.py:317 maps arm 'top' to ['agent']. Agent-only arm: accuracy 0.735 vs majority 0.778; it never answers 'front'. One-vs-rest AUC front 0.69, back 0.64, edge 0.64. |yaw| histogram: 86 items in 120-150°. All 7 first-turn labels are 'back' (|yaw| 155-180°). The contact sheet of 'edge' items (yaw 91-100) shows the QR pattern in the agent crop. outputs/analysis/robodawn40/rotate_qrcode.jsonl recommends a 'reference crop of the QR face from the first frame'. There is no written report; the verdict appears only at _oracle_direction_context_2026-10-11.md:27,38 and _oracle_call_reduction_context.md:97.",
+  "impact": "high",
+  "fix": "Rebuild QR items at the decision point: the arm-clear turn start after each release. Ask (a) START vs NOW: 'turned relative to START: not / about a quarter / about half a turn' with separate START and NOW images; (b) a noul 'is the QR pattern visible in this oblique picture'; (c) the top crop alone. Score per-class AUC with episode clusters. Get more front-facing states by replaying successful or extended rotate_qrcode episodes if the 12 existing ones are not enough. Until then, report QR as untested, not negative.",
+  "cost": "offline_clef_only",
+  "group": "semantic",
+  "verdict": {
+   "title": "'QR face: no signal' was measured on data that cannot test it, with a mismatch between options and labels",
+   "real": true,
+   "impact_after_check": "medium",
+   "reason": "확인했다. QR 302개가 7 에피소드에서만 나왔고, back 235 / edge 55 / front 12다. front 12개 중 11개가 held 또는 near이고, 가려지지 않은 98개는 back 93 / edge 4 / front 1이다. :317은 arm 'top'을 ['agent']로 매핑한다. 정확도 0.735는 최빈 0.778보다 낮고 'front'를 한 번도 고르지 않는다. 클래스별 AUC는 front 0.69, back 0.64, edge 0.64다. |yaw| 120~150이 86개이고, 1회차는 7개 모두 back이다. 보고서도 없이 Oracle 문서에만 '신호 없음'이 있다. '미검증'으로 고쳐야 한다."
+  }
+ },
+ {
+  "experiment": "7",
+  "kind": "unfair_to_clef",
+  "title": "The re-ID comparison (Clef 0.82 vs position 0.90) pits appearance-only Clef against a simulator-truth position oracle",
+  "what": "Four design choices penalise Clef. (1) The tile set always contains the target, so 'none' is never right, yet it is offered and scored. (2) Half the items have an identical-model twin distractor, which appearance alone cannot resolve. (3) The 'nearest to start' baseline uses simulator-truth positions; the depth-blob version is 82%. (4) Clef gets tiles in random hashed order with no position cue, while the baseline uses only position. The fair question is whether Clef adds to position. It does, substantially, using the answers already collected.",
+  "evidence": "scripts/clef_semantic_offline.py:263-266 keeps only items whose target is among the tiles; :273 computes 'nearest' from true state positions (:260-262); :326 adds the 'none' option. Recomputed: 0/389 labels are 'none', yet Clef answered 'none' 45 times; tile-only accuracy is 0.877. 190/389 items have a twin (pick_diverse_bottles 88%). On no-twin items Clef tile-only scores 0.920 vs nearest 0.864. Where nearest fails (39 items), Clef tile-only scores 0.846. Clef tile probability × Gaussian distance prior: σ=8 cm gives 0.959 (moved 0.936) vs nearest 0.900 (moved 0.845); leave-one-episode-out σ gives 0.949. The claim appears at _oracle_call_reduction_context.md:98 and _oracle_direction_context_2026-10-11.md:38.",
+  "impact": "high",
+  "fix": "Report Clef+prior against prior alone, with the prior from run-time position estimates (depth blobs or Gemini's turn-1 scene), and also against the oracle prior. Drop 'none' or add target-absent items. Report twin and no-twin strata. Also try a set-of-marks scene image (numbered candidates in place) so that Clef can use spatial continuity itself.",
+  "cost": "none",
+  "group": "semantic",
+  "verdict": {
+   "title": "The re-ID comparison (Clef 0.82 vs position 0.90) pits appearance-only Clef against a simulator-truth position oracle",
+   "real": true,
+   "impact_after_check": "medium",
+   "reason": "다시 계산했다. 389개 중 none 라벨은 0개인데 Clef는 none을 45번 답했고, 타일만 고르면 0.877이다. 쌍둥이 문항 190개는 모두 pick_diverse_bottles다. 쌍둥이 없는 문항에서는 Clef 타일 0.920 대 nearest 0.864다. nearest가 틀린 39개에서 Clef는 0.846이다. Clef 확률에 가우스 거리 사전확률(정답 위치 기준)을 곱하면 σ=8에서 0.958(움직인 물체 0.934) 대 nearest 0.897(0.838)이다(재구성된 377개). σ는 표본 안에서 골랐고 사전확률은 오라클이다. 그래도 'Clef는 위치보다 못하다'는 'Clef가 위치에 더한다'로 바뀐다."
+  }
+ },
+ {
+  "experiment": "8",
+  "kind": "design_error",
+  "title": "The gate pilot ran on the task where its offline support was 1 catch out of 3; the headline numbers came from one place_shoe episode",
+  "what": "The design's offline evidence ('6/8 caught, 2/20 false at 0.8') pooled both tasks. Four of the six catches were four releases of the same shoe in place_shoe ep4. The threshold and crop size were chosen by looking at those same 28 events. The pilot then ran on place_dual_shoes, where the gate had caught 1 of 3 wrong releases offline. In the pilot only 1 of 9 releases was wrong, so even a modest false-alarm rate makes vetoes mostly wrong. Occlusion at release (14 of 26 events by segmentation) could have been checked offline before the pilot. The pilot shows that the release moment fails. It does not show that the toe judgment fails in general.",
+  "evidence": "outputs/analysis/clef_semantic/gate_tcp/rows.json, h15 at t=0.8: place_shoe 5/5 caught, 1/11 false; place_dual_shoes 1/3 caught, 1/9 false. The wrong events are dual ep2/3/8 and shoe ep4 ×4 plus ep8. Dual ep3 (toe right) scored 0.098. reports/앞코_경고_라이브AB_설계.md:19-22 and :48 ('fixed before the runs'). In the pilot (answers_release-views LIVE_P0), live P(not left) on correct shoes was 0.05, 0.85, 0.11, 0.82, 0.21, 0.79, 0.84, 0.77: 5 of 8 at ≥0.77, of which 3 were vetoed. Visible-toe vs hidden-toe accuracy (report :30-31: 11/12 vs 3/14) was computable before the pilot.",
+  "impact": "medium",
+  "fix": "Before any live pilot, require per-task offline support on held-out episodes, a visibility audit of the trigger moment, and a check of PPV at the pilot task's prevalence. Make the veto message state uncertainty or ask Gemini to verify, so that a false veto does not make it turn a correct shoe. Re-attribute the failure in the reports to the trigger moment, not to Clef's toe reading.",
+  "cost": "none",
+  "group": "semantic",
+  "verdict": {
+   "title": "The gate pilot ran on the task where its offline support was 1 catch out of 3; the headline numbers came from one place_shoe episode",
+   "real": true,
+   "impact_after_check": "low",
+   "reason": "gate_tcp/rows.json h15, t=0.8에서 확인했다. place_shoe는 5/5 잡고 잘못 경고 1/11이며, 틀린 놓기는 ep4 네 번과 ep8이다. place_dual_shoes는 1/3 잡고 잘못 경고 1/9이며, ep3는 0.098이다. 라이브 forced4에서 맞는 신발 8개 중 5개가 0.82 이상이었다. 절차상 결함은 맞다. 하지만 재시험 보고서가 이미 실패 원인을 놓는 순간의 가림으로 돌렸으므로 결론은 바뀌지 않는다."
+  }
+ },
+ {
+  "experiment": "10",
+  "kind": "design_error",
+  "title": "'JPEG re-encoding flips 8-17% of decisions' is an artefact of an enriched subset and an uncalibrated 0.5 threshold",
+  "what": "The re-encoding test used 129 items enriched to 69% positives (all 89 topples plus 40 standing). Flips were counted at P(yes)=0.5, which falls inside the positive score distribution. Nearly every flip is a toppled item near 0.5. At the calibrated thresholds the report itself recommends, flips are fewer. Discrimination (AUC) is essentially unchanged under every encoding. The figure has spread into the capability map as 'inputs are fragile' and into a recommendation to pay four times per query.",
+  "evidence": "cache_topple_verify.jsonl vs answers_topple.jsonl. Flips at 0.5 are 10-22 of 129 per format and encoding, all on toppled items except 1. At the 5%-false-alarm thresholds (sep2 0.275, one_lr 0.262, one_tb 0.378) sep2 flips 4-9 of 129. Median |ΔP| is 0.03-0.05. AUC under q85/q95/PNG is 0.974-0.992 (q90: 0.967-0.980). Over the natural 356 items the flip rate would be about 1-6%. The claim appears at reports/Clef_한장_대_여러장.md:10, :122, _oracle_direction_context_2026-10-11.md:29 and _oracle_call_reduction_context.md:100. The format ranking for topple rests on TPR at 0.5, while AUCs are 0.980/0.980/0.967 (:82-84).",
+  "impact": "medium",
+  "fix": "Restate as: 'decisions near the threshold move by about 0.04 in P; AUC is stable at 0.97-0.99 across encodings; 3-7% of sep2 decisions on an enriched set flip at the calibrated threshold'. Compare formats by AUC or at per-format calibrated thresholds on the natural distribution. Drop the four-encoding averaging recommendation unless it improves held-out AUC.",
+  "cost": "none",
+  "group": "semantic",
+  "verdict": {
+   "title": "'JPEG re-encoding flips 8-17% of decisions' is an artefact of an enriched subset and an uncalibrated 0.5 threshold",
+   "real": true,
+   "impact_after_check": "low",
+   "reason": "다시 계산했다. 129개 중 89개가 넘어짐이다. 0.5에서 뒤집힌 판정은 10~22개이고 서 있는 물체는 1개뿐이다. 보정 문턱에서 sep2는 4~9개다(one_tb는 11~16개로 크게 줄지 않는다). 중앙 |ΔP|는 0.03~0.05이고 AUC는 0.974~0.992로 안정적이다. '입력이 취약하다'와 '인코딩 네 가지 평균' 권고는 과장이다. 큰 결론에는 영향이 없다."
+  }
+ },
+ {
+  "experiment": "10",
+  "kind": "unfair_to_clef",
+  "title": "The one-vs-many test penalised 'none' and never tested a well-designed single picture",
+  "what": "(1) In the re-ID format comparison 'none' is never correct, because the target is always present. sepK's deficit is mostly 'none', so the ranking rewards formats that under-use an option the dataset cannot score. Deployment needs that option when the target is held, hidden or gone. (2) The 'one picture' arms only concatenated the same crops. The user's intuition was about a well-made single picture. Nothing tested a picture that adds information, such as the current scene with numbered marks on candidates in place (this keeps the spatial layout, the cue worth 0.90 on its own) or an aligned START/NOW pair for topple. The conclusion that the intuition is not supported is therefore narrower than stated.",
+  "evidence": "reports/Clef_한장_대_여러장.md:74 (tile-only, sepK vs sep2 15:11, p=0.56) and :114. clef_semantic_offline.py:263-266 (target always present). In the reused re-ID items Clef answered 'none' on 45/389, all of them wrong. The tile sheets are in hashed random order (clef_semantic_offline.py:265), so every format strips the position information.",
+  "impact": "medium",
+  "fix": "Add target-absent items (target held or occluded, or a distractor-only sheet) before ranking formats on 'none'. Add a single-image arm with set-of-marks on the top-camera scene (REF inset plus numbered candidates in place), and for topple an aligned START/NOW pair. Compare by AUC and by Clef+prior.",
+  "cost": "offline_clef_only",
+  "group": "semantic",
+  "verdict": {
+   "title": "The one-vs-many test penalised 'none' and never tested a well-designed single picture",
+   "real": true,
+   "impact_after_check": "low",
+   "reason": "확인했다. 정답이 항상 타일 안에 있어 none은 항상 오답이다(라벨 0/389, Clef none 45회). 타일 순서는 해시 무작위다. 보고서 :74도 타일만 고르면 sepK와 sep2가 15:11(p=0.56)로 같다고 인정한다. 단일 그림 방식은 같은 크롭을 이어 붙인 것뿐이고, set-of-marks 장면은 시험하지 않았다. 사용자 직관에 대한 판정 범위가 좁을 뿐, 다른 결론은 바뀌지 않는다."
+  }
+ },
+ {
+  "experiment": "7",
+  "kind": "unfair_to_clef",
+  "title": "The candidate-ends toe framing hid the ends under its own markers and was never carried into the vantage retest",
+  "what": "The 'ends' arm (pick which marked end is the toe) is the choose-among-candidates framing that suits Clef. It drew 30 px magenta discs exactly on the toe cap and heel collar, 9 cm from the centre, covering the cues it asks about. Even so it beat 4-way on arm-clear items. The vantage retest dropped it and used only 4-way, yes/no and abstain variants. Gemini was the comparator in only 4 turns, so whether Clef is essential for the toe has not been shown.",
+  "evidence": "scripts/clef_semantic_offline.py:99-103, :236-239 (discs of radius 15 px at p±9·toe on a 256 px tile). Visual check of the topAB crops: the discs sit on the heel opening and toe cap. Arm-clear items (n=606): ends 0.807 (2-way) vs top 4-way 0.703 and both 4-way 0.754. On all items ends 0.722. The report's Gemini comparator has n=4 (Gemini 0.75). The two ends came from the true pose, which by the project rule is privileged unless obtained from RGB.",
+  "impact": "low",
+  "fix": "Mark the ends outside the silhouette (labels at ±16 cm with leader lines), or send two end crops as separate images and ask 'which picture shows the toe'. Get the axis from an RGB step or a Clef axis question, not from the pose. Use this framing for the pre-grasp read. Add a Gemini comparator that asks the same question on the same images (about 100 calls) to support the ablation.",
+  "cost": "needs_gemini",
+  "group": "semantic",
+  "verdict": null
+ },
+ {
+  "experiment": "6 (40-task site failure reading -> choice of the 8 tasks)",
+  "kind": "design_error",
+  "title": "The 8 tasks were picked from site episodes that do not predict our runs, and most of the target failures are absent from our 80-episode baseline",
+  "what": "The 8 tasks were chosen because their site failures looked like facing or identity judgments. The +10 estimate (34->44) assumes those failures come back in our runs. They mostly do not. Nobody re-coded our own 47 failures before the toe, QR and re-ID tests were built, so the success ceiling those tests could reach on this baseline was never checked.",
+  "evidence": "Per episode, site outcomes (_groups.json + robodawn40/*.jsonl) and our baseline (rt8b, rt8c results.json) agree on 47/80 = 58.8%. Chance agreement is 51.3% (site 34/80, ours 33/80), so Cohen's kappa is about 0.15. Of the 22 site failures flagged likely or possible, 10 succeeded in our baseline, including 3 of the 4 'likely' ones (place_dual_shoes ep1 and ep8, rotate_qrcode ep5). I checked end states against trace ground truth (quat_wxyz, position_cm) for our failures. Only 2-5 of 47 end with a roughly 180-degree facing error: place_shoe ep5 (shoe on the mat at 176 deg), place_dual_shoes ep9 (left shoe at 174 deg), and possibly rotate_qrcode ep1/3/8 (139-175 deg after being held). In 5 of 6 place_dual_shoes failures a shoe leaves the table instead: ep3 at turn 4 (x=-801 cm), ep7 at turn 7, ep6 at turn 12, ep4 at turn 23, ep5 at turn 38. Episodes 3/4/5/7 still ran to 45 turns, about 108 turns after the loss. A facing check cannot fix these. Even on the site, pick_diverse_bottles failures were hidden-condition or state failures, and 3 of place_object_scale's 4 'possible' rows are geometric placement errors. The +10 estimate is at reports/RoboDawn_40과제_실패_분석.md:121; the 69% site-vs-ours agreement is stated only for the old 10 tasks (:143).",
+  "impact": "high",
+  "fix": "Before building a Clef component, re-code our own failures with the same rubric plus ground truth (end pose, facing angle, off-table, gripper feedback). Count per task how many failures a correct answer to the judgment could flip, and choose tasks by that ceiling on our own harness, not on site episodes. Report the ceiling next to the noise of an 80-episode A/B; a ceiling of about 2-5 episodes cannot be detected.",
+  "cost": "none",
+  "group": "site",
+  "verdict": {
+   "title": "The 8 tasks were picked from site episodes that do not predict our runs, and most of the target failures are absent from our 80-episode baseline",
+   "real": true,
+   "impact_after_check": "high",
+   "reason": "다시 계산했다(episodes.csv 대 rt8b/rt8c results). 일치는 47/80이고 사이트 34, 우리 33 성공으로 우연 일치 0.513, kappa 0.153이다. likely 또는 possible로 표시된 사이트 실패 22개 중 10개가 우리 실행에서는 성공했고, likely 4개 중 3개(dual 1, dual 8, qrcode 5)가 포함된다. 우리 place_dual_shoes 실패 6개 중 5개는 신발이 탁자를 벗어났다(ep3 t4 x=−801, ep7 t7, ep6 t12, ep4 t23, ep5 t38). 보고서 :121의 +10 추정은 우리 하네스에서 성립하지 않는다."
+  }
+ },
+ {
+  "experiment": "6 (40-task site failure reading)",
+  "kind": "improvement",
+  "title": "Measure an oracle-judgment ceiling before testing Clef on a judgment type",
+  "what": "Each semantic test (toe, QR, re-ID, claw) checked Clef's accuracy, but none checked whether a perfect answer would raise success on our harness. If ground truth injected as the answer (correct toe facing before release, true target identity when Gemini re-targets) flips almost nothing, Clef's accuracy is moot and the direction is closed for the right reason. If it flips a lot, building an interface for Clef is justified even when the first try failed.",
+  "evidence": "Facing-type end states are 2-5 of 47 failures (previous finding). Identity relabels inside 'geometric' failures are common on the site (next findings). None of the reports gives an oracle ceiling (reports/RoboDawn_40과제_실패_분석.md §5 lists only accuracy comparisons with depth code, Gemini re-ask and random).",
+  "impact": "high",
+  "fix": "Fork the replay at the decision turns: inject the ground-truth answer as the harness action (rotate 180 deg before release; reject a retarget whose candidate is not the turn-1 object), let Gemini continue, and count success flips per judgment type on our 80 (or 180) episodes. Use those ceilings to decide what to build next.",
+  "cost": "needs_colab",
+  "group": "site",
+  "verdict": {
+   "title": "Measure an oracle-judgment ceiling before testing Clef on a judgment type",
+   "real": true,
+   "impact_after_check": "medium",
+   "reason": "어떤 보고서에도 정답을 주입했을 때의 성공 상한이 없다. 40과제 §5는 정확도 비교만 계획했다. 위 항목에서 확인했듯 방향형 종단 실패는 많아야 2~5개이고, dual 실패는 대부분 신발이 탁자를 벗어난 경우다. 그래서 상한을 재면 의미 판단 방향을 접은 결정이 오히려 올바른 근거로 확정될 가능성이 크다. 앞으로의 설계에는 중요하지만, 지난 결론을 뒤집지는 않는다."
+  }
+ },
+ {
+  "experiment": "6 (40-task site failure reading)",
+  "kind": "design_error",
+  "title": "The '28% vs 7% discrete' comparison uses two different coding protocols, and readers were primed",
+  "what": "The claim that the 10-task sample was biased (28% vs about 7%) compares two different codings. The 40-task readers were explicitly asked to find discrete judgments, with a decision_kind axis. The 10-task analysis used a cause taxonomy with no discrete axis, multi-label secondary causes and ground-truth access, and it filed discrete content under geometric primary causes. Also, 12 of the 40 'discrete' failures are hidden success conditions (task information, not perception), which is the very class that gave the 10-task 3/43.",
+  "evidence": "_instructions.md:19-27 tells readers the 10-task failures were 'mostly geometric' and that 'the question now' is discrete judgments. In baseline_failures_2026-10-09.json, synthesis.taxonomy has a 'Correct information overridden' row with 6 eval cases: handover_block e1/e3/e4/e6 released a held block while the prompt said 'still holding'; place_fan e3 overrode its own facing judgment; place_empty_cup e5 overrode its own coaster identity. The 40-task rubric codes exactly this kind as discrete (handover_mic ep03 -> holding_state). My cross-tab: 12 rows are hidden_or_misread x discrete and 4 are holding_state. Like for like, hidden conditions are 12-15/145 (8-10%) vs 3/43 (7%). Perceptual discrete without hidden conditions and holding state is 24/145 (17%) vs about 2-3/43 (5-7%). With holding state it is 28/145 (19%) vs 6-7/43 (14-16%). Report lines: :24, :114.",
+  "impact": "medium",
+  "fix": "Draw 30 failures at random from each set. Have readers who do not know which set an episode comes from re-code them with one neutral rubric (no hypothesis in the instructions). Report Cohen's kappa and the corrected shares before claiming the 10-task sample was biased.",
+  "cost": "none",
+  "group": "site",
+  "verdict": {
+   "title": "The '28% vs 7% discrete' comparison uses two different coding protocols, and readers were primed",
+   "real": true,
+   "impact_after_check": "medium",
+   "reason": "Confirmed. _instructions.md:19-27 tells readers the 10 tasks were 'mostly geometric' and that 'the question now' is discrete judgments. The 10-task taxonomy has no discrete axis, and its cross-cutting 'Correct information overridden' row (handover e1/e3/e4/e6 'still holding' releases, fan e3 facing, cup e5 identity) holds exactly what the 40-task rubric codes as discrete. 40-task cross-tab: hidden×discrete 12, holding_state 4. Compared like for like, the gap shrinks to about 19% vs 14-21%, so the claim 'the 10-task sample was biased' (report :24, :114) is overstated."
+  }
+ },
+ {
+  "experiment": "6 (40-task site failure reading)",
+  "kind": "design_error",
+  "title": "The persistence rates (36% dropped judgment, 57% flip-flop) have no control group and no reliability check",
+  "what": "dropped_own_judgment, flip_flop and false_done were coded only for failures. Report §3 uses them as the motivation for the research question (store judgments as reference image + options). Without the rate in successful episodes, they do not show that dropping a judgment causes failure. Each failure was read by one agent, and agents are confounded with task groups.",
+  "evidence": "0 of the 35 success rows have these fields; they only have a 'strategy' sentence. Across the 8 reader groups, dropped_own_judgment ranges 3-10/18 (17-56%) and flip_flop 7-15/18 (39-83%). 116 of 145 rows are low or medium confidence. On our 180 eval traces I used a proxy: a turn-to-turn x/y reversal with the same arm and holding state. It occurs in 22% of turns in successes vs 28% in failures. 44% of successes vs 84% of failures have 3 or more reversals, but so do 90% of successes with 20 or more turns, so flip-flopping tracks episode length. The rotate_qrcode success ep2 row shows the same 'never checked the QR face' behaviour as the failures. Report lines: :58-61, :117-120.",
+  "impact": "medium",
+  "fix": "Code the same fields on all successes (35 site + our 90). Compare per-turn rates matched on turn count. Double-code 20% of episodes and report kappa. Only then claim persistence failures as a cause.",
+  "cost": "none",
+  "group": "site",
+  "verdict": {
+   "title": "The persistence rates (36% dropped judgment, 57% flip-flop) have no control group and no reliability check",
+   "real": true,
+   "impact_after_check": "medium",
+   "reason": "Confirmed. All 35 success rows carry only task/episode/turns/outcome/instruction/strategy. By reader group, dropped is 3-10 of 18-19 and flip_flop 7-15. 116/145 rows are medium or low confidence. My own reversal proxy on the 180 traces gives ≥3 reversals in 41% of successes vs 82% of failures, but 17/20 long successes also have them, so flip-flopping tracks episode length. The rates do not support §3's causal motivation."
+  }
+ },
+ {
+  "experiment": "6 (40-task site failure reading)",
+  "kind": "unfair_to_clef",
+  "title": "One primary label per failure hid target re-labelling inside 'geometric' failures, the judgment Clef has valid evidence for",
+  "what": "decision_kind allowed one label per failure. So the readers' own notes on re-labelling the target or flip-flopping an object's state (upright vs lying) were counted as geometric. Group B (identity) was counted as 8. Identity persistence against a turn-1 reference is Clef's validated strength: re-ID 89%, the object monitor, and topple-vs-start AUC 0.97. The task choice favoured facing (where Clef later failed because the arm hides the toe) over identity-switch tasks. On top of that, the depth-code filter dropped upright/lying-vs-start opportunities, although depth is a privileged reference under the later project rule. Readers were also told Clef is bad at directions and distances, based on the 10-07 servo results later declared invalid (OpenRouter dropped the images).",
+  "evidence": "About 15 failures coded geometric or unclear describe target re-labelling or state flips in their dropped/flip/evidence text. Target re-labelling: place_object_scale ep1/ep3/ep6 (switched to a 'stapler in the organizer' or a 'dumbbell' 15-80 cm away), stamp_seal ep1 (after 30 turns decided the real seal was a brown block), place_phone_stand ep8, put_object_cabinet ep6, turn_switch ep0 (re-labelled the switch 3 times), hanging_mug ep1/ep4, place_mouse_pad ep3, move_playingcard_away ep4, place_cans_plasticbox ep1, move_pillbottle_pad ep3. State flips: pick_dual_bottles ep1/ep7 (upright/lying alternating). Only 17 geometric rows have any Clef opportunity: 0 likely, 7 possible. The depth filter (report :85) removed 5 'possible' rows; 3 of them are upright-vs-start questions (move_pillbottle_pad 1, pick_dual_bottles 2, place_cans_plasticbox 4). The Clef weaknesses given to readers are at _instructions.md:31-33.",
+  "impact": "medium",
+  "fix": "Add a secondary multi-label flag (identity_switch / state_flip) over the 145 rows. Find retarget events in our own 180 traces: turns where Gemini's scene coordinates for the task object jump more than 10 cm onto another object. Test a veto in which Clef compares the proposed candidate crop with the turn-1 reference crop (same/different), combined with the position prior. Exp 7's static re-ID (Clef 0.82 vs position 0.90) did not test this event-triggered, candidate-vs-reference framing.",
+  "cost": "offline_clef_only",
+  "group": "site",
+  "verdict": {
+   "title": "One primary label per failure hid target re-labelling inside 'geometric' failures, the judgment Clef has valid evidence for",
+   "real": true,
+   "impact_after_check": "medium",
+   "reason": "Mostly confirmed. All 15 cited rows are geometric or unclear, and their drop/flip text describes target re-labelling or upright/lying flips. 17 geometric rows have an opportunity (0 likely, 7 possible). The depth filter removed 5 'possible' rows, 3 of them upright-vs-start. _instructions.md:31-32 repeats the invalid direction/distance weaknesses. One part is wrong: the 8 chosen tasks are balanced, with 4 identity tasks (bottles, bread, dustbin, scale), not facing-favoured."
+  }
+ },
+ {
+  "experiment": "6 (80-episode baseline of the 8 tasks, used by later offline tests)",
+  "kind": "design_error",
+  "title": "Replay captures cover only 66 of 80 episodes and diverge from the original runs",
+  "what": "Offline items for the 8 tasks come from the rt8d replays. Many episodes are missing, and many replays diverge from what Gemini actually saw and did. This most affects the successful placements, where toe and QR answers end up correct. So the offline item pool is not representative of the baseline.",
+  "evidence": "From rt8d/replay/eval_baseline/*/episode_*/meta.json: 66/80 episodes were replayed (scan_object 4/10, place_object_scale 6/10, rotate_qrcode 7/10, pick_diverse_bottles 9/10). Original vs replay success: 15 both succeed, 13 succeed originally but fail on replay, 1 the reverse. By task: place_dual_shoes 4->0, place_shoe 7->3, scan_object 1->0, place_bread_basket 6->4.",
+  "impact": "medium",
+  "fix": "For each turn, compare replay object poses with trace state. Keep items only up to the first divergence above 1-2 cm, and report coverage by task and outcome. Replay the 14 missing episodes.",
+  "cost": "none",
+  "group": "site",
+  "verdict": {
+   "title": "Replay captures cover only 66 of 80 episodes and diverge from the original runs",
+   "real": true,
+   "impact_after_check": "low",
+   "reason": "The numbers are exact: 66/80 replayed, with scan_object 4, place_object_scale 6, rotate_qrcode 7 and pick_diverse_bottles 9. meta success vs replay_success: 15 both, 13 succeed only in the original, 1 the reverse. By task: dual_shoes 4→0, shoe 7→3, bread 6→4. Labels come from the replay's own poses, so offline perception scores stay internally valid; only the class mix shifts. The toe retest also added 44 dev traces."
+  }
+ },
+ {
+  "experiment": "13 (cost/latency/turn anatomy)",
+  "kind": "design_error",
+  "title": "The 'looking before closing does not help' result is an unadjusted observational comparison",
+  "what": "The context doc compares lift rates of closes issued first in a turn with closes issued after a move (22% vs 19%) and concludes that looking first does not help. The two groups start from different fingertip offsets and different numbers of earlier empty closes. Stratified by offset, the result is mixed and favours looking in the 1.5-3 cm band, which is where a pre-close check would act.",
+  "evidence": "_oracle_call_reduction_context.md:56-58. I recomputed with analyze_robodawn_traces.grasp_events over 180 episodes: 961 closes, 84% after a move. Close-first lifts 25.5% vs 18.1% after a move. Median offset is 5.3 vs 6.1 cm; mean earlier empty closes 4.2 vs 5.5. By offset band (close-first vs after-move lift rate): 0-1.5 cm 48% (n=25) vs 54% (n=69); 1.5-3 cm 58% (n=19) vs 37% (n=131); 3-6 cm 23% vs 25%; above 6 cm 9% vs 3%.",
+  "impact": "low",
+  "fix": "Report a regression adjusted for task, pre-close offset and earlier empty closes, and call the result inconclusive. If it matters, test a harness rule on dev episodes that allows a close only as the first command of a turn (no Gemini tuning).",
+  "cost": "none",
+  "group": "site",
+  "verdict": null
+ },
+ {
+  "experiment": "13 (cost/latency/turn anatomy)",
+  "kind": "design_error",
+  "title": "Gemini-time numbers mix flex and standard tiers",
+  "what": "Absolute Gemini seconds and time savings compare runs on different tiers and under different load. The flex tier is about 40% slower per call on the same harness.",
+  "evidence": "107 of 180 baseline episodes ran on flex (all original 10 tasks plus 7 new), 73 on standard. Median latency per call: flex 50.0 s (48.4 s on cache hits) vs standard 36.7 s (34.1 s). The '1,400 s per episode' at _oracle_call_reduction_context.md:9 is flex-dominated; I get 1,276 s over the 180 traces. The object monitor's '-19% Gemini time' (Clef_객체_모니터_결과.md:27-33) puts a flex baseline (1,417 s, 59.8 s per call) against a standard run under 429 contention (1,148 s, 63.4 s per call); compare_relay.py:140 sums raw latency_s. Line :109 of that report admits total time is not comparable, but the headline table still shows the figure.",
+  "impact": "low",
+  "fix": "Apply one latency model to both arms' token counts. My fit on standard cache-hit calls is 12.6 s + 6.8 s per 1k output tokens (r = 0.73). Report time from that model, or rerun the baseline on the same tier.",
+  "cost": "none",
+  "group": "site",
+  "verdict": null
+ },
+ {
+  "experiment": "13 (cost/latency/turn anatomy)",
+  "kind": "design_error",
+  "title": "Trace ground truth lacks the target objects in two new tasks, so geometry stats are wrong there",
+  "what": "In put_bottles_dustbin, state['objects'] holds only the dustbin and one 'cluttered_obj'. In place_bread_basket it holds only the breadbasket and one 'cluttered_obj'. 'cluttered_obj' is a single key although scenes have several distractors. The anatomy script scores estimates and closes against these objects, so bread and bottle lifts and estimates are mis-scored. The report's premise that identity labels can be built from ground-truth poses (report :148) also fails for these two tasks unless replay segmentation is used.",
+  "evidence": "Per-task key counts in the traces (load of rt8b/rt8c). analyze_robodawn_traces.py uses state objects at :91, :257 and :352. 121 of 1,001 closes come from these two tasks and only 1 is 'lifted'; 49 are 'held_not_lifted'. 320 bread estimates name-match to 'breadbasket' through the token 'bread'. Frozen vs fresh estimate error is 4.0 vs 4.05 cm with all tasks, and 3.64 vs 4.00 cm without these two.",
+  "impact": "low",
+  "fix": "Exclude these tasks from trace-ground-truth statistics or take ground truth from replay segmentation. Log every actor in state['objects'] in future runs.",
+  "cost": "none",
+  "group": "site",
+  "verdict": null
+ },
+ {
+  "experiment": "13 (cost/latency/turn anatomy)",
+  "kind": "design_error",
+  "title": "The all-18-task turn-type shares sent to the Oracle do not reproduce and overstate the continuation pool",
+  "what": "The project's own turn classifier, run on the 180 eval episodes, gives a lower continuation share than the context doc. Continuation turns are the pool a relay could address, so the stated relay ceiling is about 4 points too high.",
+  "evidence": "analyze_robodawn_traces.turn_features (:139-250) on the 180 episodes gives new sub-goal 24.7%, retry 36.6%, continuation 38.7%. On the original 10 alone it gives 23.1/39.0/37.9, which matches the bracketed numbers. On the new 8 it gives 26.0/34.6/39.4. _oracle_call_reduction_context.md:29-31 states 24/33/43 for all 18 tasks.",
+  "impact": "low",
+  "fix": "Regenerate the table from the script and correct the context doc. The relay conclusion does not change, but the numbers given to the Oracle should match the data.",
+  "cost": "none",
+  "group": "site",
+  "verdict": null
+ },
+ {
+  "experiment": "11",
+  "kind": "design_error",
+  "title": "Unresolved packets are counted as rejections, so the reported savings (and the 9.3% 'upper bound') are a lower bound, not a point estimate",
+  "what": "A packet is judged only if P1b's own current-turn commands match the recorded ones within 1 cm / 5 deg. Unresolved packets stay in the denominator as non-skips. Whether a packet resolves mostly depends on Gemini's sampling noise: P0 matches the recorded turn only 34% of the time. So about two-thirds of packets can never count as skips, whatever their quality. The report still presents 2.5-4.9% as the point estimate, and the bootstrap upper limit of that estimator (9.3%) as 'the most optimistic upper bound', then compares both with Oracle's 10-15% bar.",
+  "evidence": "scripts/shadow_relay_audit.py:701-706 (strict resolution; unresolved returns before the gate) and :830 (unresolved rows add 0 to p). outputs/analysis/shadow_relay/report.md:38: P1b packets 22/49, resolved 5/22 (23%), loose rule 7. Of the 5 resolved: 4 accepted, 3 safe. Recomputed (stratified by call type, p/(1+p)): truth-accepted 4.9%, bootstrap 1.3-9.3%; this is where the 9.3% comes from. Packets given at all: 26.9% (18.8-34.1%). If unresolved packets behave like resolved ones (3/5 safe, Clopper-Pearson 15-95%), removed calls are about 18%. The report's own hand labels over all 22 packets (same 2 + minor 5, line 48-52) times the measured gate acceptance of 4/5 give about 8.5%. Under the loose rule, scan_object/0/t5 resolves and its packet equals N1 ('full'), which would be one more skip. Report line 7 and line 89 call this 'upper bound 9.3%'.",
+  "impact": "high",
+  "fix": "Report the result as an interval: lower bound = the current rule; ceiling = packets given (about 27%); a middle estimate from the resolved rate. Then resolve the unresolved packets properly: (a) on Colab, branch from the replay state at t, run P1b's own commands, capture the true successor, and run the gate and N1 there; or (b) more cheaply, sample P1b K=3-5 times per window and keep the samples whose current commands match the recorded ones. Also report the loose resolution rule next to the strict one.",
+  "cost": "needs_colab",
+  "group": "shadow",
+  "verdict": {
+   "title": "Unresolved packets are counted as rejections, so the reported savings (and the 9.3% 'upper bound') are a lower bound, not a point estimate",
+   "real": true,
+   "impact_after_check": "medium",
+   "reason": "Confirmed at :705-706 (return before the gate) and :830. Recomputed: truth-accepted 4.9% [1.3-9.3%], packets given 26.9%. So 9.3% is the bootstrap top of a lower-bound estimator, not an upper bound. Oracle itself asked to keep unresolved packets in the denominator but labelled as unresolved. Even ignoring resolution, packets that are 'full' vs recorded or N1 still give 4.9%, and the report's hand labels give about 3-8.5%. The below-bar verdict probably holds, but less firmly."
+  }
+ },
+ {
+  "experiment": "11",
+  "kind": "design_error",
+  "title": "The safety ground truth is 'equals one Gemini sample'; with genuinely stochastic Gemini this makes the 21% ceiling, the 'root cause' and the research answer artefacts of the metric",
+  "what": "A skip counts as safe only if the packet equals the recorded decision or N1, and 'critical' means any difference of more than 3 cm or 15 deg, or in a gripper event, from that sample. Gemini's own re-sample is labelled critical against the recorded decision more often than it is labelled full. So the metric mostly measures how predictable a stochastic policy is, not whether the packet is harmful. A packet that is a fair draw from Gemini's own distribution is as safe as Gemini's real decision. Low self-agreement means many next actions are equally acceptable; it does not mean a relay is impossible. The hand-judged '9 truly critical' was never calibrated against Gemini-versus-Gemini pairs, and those labels are not saved anywhere. The 'own-variance criterion gives the same 3.7%' check (line 53) cannot show robustness, because the binding limit is resolution (finding 1), not the criterion.",
+  "evidence": "report.md:17: N1 vs recorded = full 18, critical 26, conflict 5, partial 1 (of 50). Recomputed with the same rubric dimensions: Gemini's two samples differ in gripper action in 5/50 and in net per-arm motion by more than 3 cm in 23/50; either applies in 24/50 (48%), against 9/22 (41%) for packets judged by hand (Fisher p=0.62). 'Wrong gripper action': packets 5/22 vs Gemini's own re-sample 5/50 (p=0.27). The self-agreement figure depends on the metric: 36% event-structured, 44% with the same per-arm gripper events and net motion within 3 cm, 54% within 5 cm. The weighted 27.5% gives the reported 21.5% ceiling. Replay image bytes are not the cause: P1 vs P0 on identical bytes agree 34%, and P0 vs recorded on different bytes also 34% (report.md:14-16). Report lines 8 and 74 present the 36% as the root cause and as the answer to the research question. No file in outputs/analysis/shadow_relay/ holds the hand labels.",
+  "impact": "high",
+  "fix": "Define safety relative to Gemini's own spread. Draw K=3-5 N1 samples per window and call a packet acceptable when its distance to the recorded decision is no larger than the median N1 sample's distance. Apply the hand rubric blind to a shuffled mix of packet and N1 pairs, and save the labels. In the end, test outcomes on Colab: from the replay state, execute the packet or an N1 sample and compare grasp results, topples and progress. Remove the '36% means relays are impossible' claim from §1 and §5.",
+  "cost": "needs_gemini",
+  "group": "shadow",
+  "verdict": {
+   "title": "The safety ground truth is 'equals one Gemini sample'; with genuinely stochastic Gemini this makes the 21% ceiling, the 'root cause' and the research answer artefacts of the metric",
+   "real": true,
+   "impact_after_check": "medium",
+   "reason": "Confirmed. N1 vs recorded: critical 26, full 18. Recomputed: the two samples differ in gripper action in 5/50 and in net motion over 3 cm in 23/50; either applies in 24/50. No file holds the hand labels. The 36% 'root cause', the 21% ceiling and the §5 research answer depend on the metric. The measured savings do not, because resolution caps them at ≤5 packets."
+  }
+ },
+ {
+  "experiment": "11",
+  "kind": "design_error",
+  "title": "The narrow lift/carry/place relay was dismissed using the wrong pool (19%); in the audit's own data the holding phase is 36% of calls and looks like it can reach the 10% bar",
+  "what": "§5 dismisses the untested narrow variant because 'those calls are 19% of the total'. 19% is the share of 'new' calls (right after a gripper event). Lift, carry and place packets, however, arise during continuation calls while an arm is holding something. All 3 safe skips in the audit were in the continuation stratum. Separately, the P1b wording allowed closes and opens in packets, although Oracle's spec said to stop before contact decisions. Most wrong packets were premature closes or releases.",
+  "evidence": "Report line 76 (19%) vs the population: calls where an arm is closed on something at call time = 843/2340 = 36% of the 8 tasks' calls. The safe skips (rotate_qrcode/0/t9, place_shoe/7/t5, place_object_scale/0/t2) are all continuation calls. In the 18 clean holding-phase windows: N1 self-agreement 11/18 (61%) vs 7/32 elsewhere; P1b packets 10/18; resolved 4; safe 2; accepted 3 (the third, rotate_qrcode/5/t5, is 'critical' only by the metric; report line 67). Rough estimate: 0.36 x 0.56 x (0.5-0.75) = 10-15% per call, i.e. about 9-13% of calls removed. Gripper actions appear in 9 of the 22 packets (4 closes, 5 opens); report line 51 attributes 5 of the 9 'truly critical' packets to wrong gripper actions.",
+  "impact": "high",
+  "fix": "Run a P1c wording: a continuation only while holding (lift, carry, lower, release), or for free-space moves, and never a close. Ask for the complete next turn. Run it on about 40 holding-phase windows plus a P0 control. Resolve and judge as in findings 1 and 2.",
+  "cost": "needs_gemini",
+  "group": "shadow",
+  "verdict": {
+   "title": "The narrow lift/carry/place relay was dismissed using the wrong pool (19%); in the audit's own data the holding phase is 36% of calls and looks like it can reach the 10% bar",
+   "real": true,
+   "impact_after_check": "medium",
+   "reason": "Confirmed. 19% is the 'new' share (469/2420). Calls while holding are 843/2340 (36%), though 246 of these are retries. All 3 safe skips are continuation calls. At t+1 the 18 holding windows show N1 full 11/18, packets 10, resolved 4, accepted 3, safe 2. P1b dropped P1's 'leave out before closing' clause, against Oracle's 'stop before contact'; packets contain 5 closes and 5 opens. The 10-15% estimate rests on n=4, and the gate here would be pure code."
+  }
+ },
+ {
+  "experiment": "11",
+  "kind": "unfair_to_clef",
+  "title": "Clef could hardly contribute by design: its only predicate is object_unmoved, checked at the end of an approach",
+  "what": "Of the three gate conditions, object_held and gripper_open are pure code. Clef only re-identifies the object for object_unmoved, and this check happens at t+1, typically after an approach toward the object, when the top view is covered. The vocabulary has no predicate that fits Clef's proven strengths: re-identifying the destination among candidates, or a before/after 'unchanged / not tilted' comparison against a reference crop taken while the arm was clear. Oracle's go criterion (Clef adds 3-5 pp of coverage) could therefore never be met, and 'Clef's share untested (n=1)' was guaranteed by the design, not bad luck.",
+  "evidence": "scripts/shadow_relay_audit.py:719-723 (only object_unmoved uses mode-specific association) and :588 (abstains when the arm is near). 8 clean packets used object_unmoved; 7 were unresolved, and 1 reached Clef (place_object_scale/0/t2). There Clef answered 'none' with p=0.81 (fused 0.454 -> abstain) while the truth was 'unmoved'; the object was 81% covered and the fingertip at 10.001 cm (report line 66). At the recorded successors of these approach packets, the nearest fingertip is 10.5-16.4 cm from the object origin in 4 of 8 windows (place_dual_shoes/4/t9, place_object_scale/0/t2, scan_object/0/t5, place_dual_shoes/2/t3), i.e. at the occlusion boundary. outputs/analysis/shadow_relay/clef_responses.jsonl holds that single call.",
+  "impact": "medium",
+  "fix": "For holding-phase packets, give Clef predicates it is good at, several questions per call (clef-flash for speed): (1) the destination (basket, dustbin, scale, mat) is the same object, chosen among numbered top-camera tiles against a REF crop; (2) the held object is unchanged in the grasp or not tilted, as a before/after crop pair against a grasp-time reference (a topple-style judgment); (3) object_unmoved judged against the monitor's persistent identity, using an arm-clear reference from turn t rather than re-binding. Test offline on the existing replay captures of the holding-phase windows, with code given the same candidates.",
+  "cost": "offline_clef_only",
+  "group": "shadow",
+  "verdict": {
+   "title": "Clef could hardly contribute by design: its only predicate is object_unmoved, checked at the end of an approach",
+   "real": true,
+   "impact_after_check": "medium",
+   "reason": "Confirmed: :719-723 gives Clef only object_unmoved, and :588 abstains when the arm is near. The single Clef call (place_object_scale/0/t2) answered none p=0.81, fused 0.454, so it abstained. 'Guaranteed by design' overstates it: n=1 came mainly from 7/8 packets being unresolved. Clef could only add coverage where code is ambiguous, so the 3-5 pp go bar was structurally hard."
+  }
+ },
+ {
+  "experiment": "11",
+  "kind": "design_error",
+  "title": "The sample skews to early turns and successful episodes, is weighted by call type only, and the result is compared with a bar defined on calls left after the monitor",
+  "what": "Windows had to match the replay at t and t+1 and come before the first divergence, which pushes them to early turns. The quota also alternates successful and failed episodes, using the replay's success flag rather than the original run's. The estimate is reweighted only by call type, while skip rates clearly depend on phase and outcome. The retry stratum (32% of the weight) has 6 windows and 0 packets that resolved and passed. Oracle's bar is 10-15% of calls left after the monitor, but the audit reports a share of all baseline calls.",
+  "evidence": "scripts/shadow_relay_audit.py:214 (clean rule), 233-244 (quota and success alternation using meta['success']), 830 (weighting by call type only). Clean windows: 62% at t+1 <= 6 vs 17% of population calls; 29/50 (58%) from successful episodes vs 534/2340 (23%) of population calls; population median turn 19 (retry 24). Population: continuation 1088, retry 783, new 469, first 80 (report.md:4). The monitor removes 14-24% of calls, so the same skips would be about 1.2-1.3x larger as a share of the calls left.",
+  "impact": "medium",
+  "fix": "Post-stratify by call type x original-run success x turn bin, and report the retry stratum as unmeasured rather than as 0. Express savings over the calls left after the monitor (replay the monitor's stops on the same traces). If the result stays close to the bar, add windows from later turns of failed episodes.",
+  "cost": "none",
+  "group": "shadow",
+  "verdict": {
+   "title": "The sample skews to early turns and successful episodes, is weighted by call type only, and the result is compared with a bar defined on calls left after the monitor",
+   "real": true,
+   "impact_after_check": "low",
+   "reason": "Confirmed: 31/50 windows at t+1≤6 vs 17% of calls; 29/50 from successes vs 534/2340 (23%); weighting by call type only (:830); retry has 6 windows and 1 resolved packet; the bar is on residual calls. One claim is wrong: meta['success'] is the original run's flag (it matches results.json), not the replay's. The early skew is acknowledged in §6. A 1.2-1.3x rescale does not reach 10%."
+  }
+ },
+ {
+  "experiment": "11",
+  "kind": "design_error",
+  "title": "Oracle's fold criterion was declared met although the contingency lever it covers was never tested, and the gate excludes failed-command turns by design",
+  "what": "Oracle's stop rule was that even with correct association, continuation and contingency programs together cannot approach 30% of the calls left. The audit tested only the continuation packet. The gate also requires every command of turn t to have run ok, so the 17% of calls that follow a failed command are out of reach by design. Yet §7 marks the fold criterion as met, and the memory note generalises to 'don't re-propose next-step relays' and 'Clef-based call reduction in relay form is dropped'.",
+  "evidence": "report.md:93 ('해당', i.e. criterion met, with 4.9%); _oracle_call_reduction_2026-10-11.md lines 259-300 (lever 2, contingency, 3-10%) and 'Coverage failure: ... union of complete continuation and contingency programs'. scripts/shadow_relay_audit.py:710 (commands_ok). Population: retry calls whose previous turn had a failed command = 391/2340 (17%); a further 392 retry calls ran all ok. The P1b packets-given ceiling of 26.9% is below 30% for continuation alone, which is the only part of the fold rule this audit can support.",
+  "impact": "medium",
+  "fix": "Restate the conclusion as: the one-packet continuation lever alone is unlikely to reach the 30% overall target; whether it reaches 10% is unresolved (findings 1-3); contingency is untested. Correct the memory note accordingly. If call reduction is revisited, screen contingency packets ('if the close comes back empty / the object moved, do X') on the retry windows with the same resolution and safety fixes.",
+  "cost": "none",
+  "group": "shadow",
+  "verdict": {
+   "title": "Oracle's fold criterion was declared met although the contingency lever it covers was never tested, and the gate excludes failed-command turns by design",
+   "real": true,
+   "impact_after_check": "medium",
+   "reason": "Confirmed. Oracle's stop rule (:496) covers the union of continuation and contingency programs, but only continuation was tested, and §7 marks the fold as '해당'. commands_ok (:710) excludes retries after a failed command: 391/2340 (17%). The memory note generalises to 'don't re-propose next-step relays' and 'dropped'. The supportable statement is narrower."
+  }
+ },
+ {
+  "experiment": "11",
+  "kind": "improvement",
+  "title": "The packet wording produces short packets and sometimes just splits the current turn, so even correct packets rarely save a call",
+  "what": "The note asks for '1 to 4 commands' but never for the complete next turn. Packets are therefore much shorter than Gemini's real next turns and can at best match a prefix ('partial', which correctly counts as no saving). In some windows P1b moved commands from the current turn into the packet, so current turn plus packet equals the single recorded turn and no call is saved. Matching a packet against the next decision does not measure progress per Gemini call.",
+  "evidence": "scripts/shadow_relay_audit.py:87 ('1 to 4 commands'). Clean P1b packets average 2.23 commands vs 3.27 for the recorded next turn; 15/22 are shorter. place_shoe/0/t5: P1b's current ['left gripper 0.00'] plus packet ['left move z +8.0'] equals the recorded turn t ['left gripper 0.00','left move z +8.0']. Current turns that carry a packet average 3.14 commands vs 3.27 for P0 and 3.32 recorded. place_object_scale/3/t10 (lift only) is 'partial'.",
+  "impact": "medium",
+  "fix": "Word the packet as 'your complete next turn, up to 4 commands, e.g. lift AND carry', and keep the current-turn instruction unchanged ('do not shorten this turn'). Count savings as Gemini calls per unit of progress, e.g. commands executed per call, or by simulating whole-episode call counts on branched replays, not as packet equality.",
+  "cost": "needs_gemini",
+  "group": "shadow",
+  "verdict": {
+   "title": "The packet wording produces short packets and sometimes just splits the current turn, so even correct packets rarely save a call",
+   "real": true,
+   "impact_after_check": "medium",
+   "reason": "Confirmed. The prompt says '1 to 4 commands' (:87). Packets average 2.23 commands vs 3.27 for the next turn, and 15/22 are shorter. In place_shoe/0/t5, P1b's current turn ['left gripper 0.00'] plus its packet ['left move z +8.0'] equals the recorded turn t. Current turns with a packet average 3.14 vs P0 3.27. A 'full' match is structurally hard, and the 6 hand-labelled prefixes might become skips."
+  }
+ },
+ {
+  "experiment": "12",
+  "kind": "design_error",
+  "title": "The 'bad < 5%' rule sits below the label-noise floor: every reference fails it on the test half, so the STOP verdict says nothing about Clef",
+  "what": "The decision rule needs bad < 5% on 13 test approaches. With 13 approaches, one single-item approach that goes the wrong way is already 7.7 pp. On the test half every comparator fails the rule as well: the privileged depth blob (it has both depth and the true grasp point), Gemini's actual moves, and Gemini given the same crop. Clef passed the other three criteria. Paired against the privileged depth reference, Clef cannot be told apart from it. Even so, §1 and §5 conclude 'Clef의 일이 아니다' and 'Clef 자체의 한계다'.",
+  "evidence": "Rule: scripts/claw_retest_offline.py:45 and :744-752. outputs/analysis/claw_retest/report_v2.md, test half, tracked targets, 3-8 cm: Clef img_table/p0.5 66/24; depth (privileged) 69/18; Gemini actual 56/19; Gemini on the same crop 77/8. On the dev half the same references passed (depth 96/2, Gemini actual 73/0), so the threshold only looked feasible on dev. My recomputation, with paired bootstrap over approaches (4000 reps): Clef minus depth good -2.8 pp [-25.9, +17.9], bad +6.2 pp [-10.8, +26.9]; Clef minus Gemini actual good +9.7 pp [-19, +37]. The 24% bad is 3.17 approach-units. One of those is eval_baseline/scan_object/0/left/c3: P(stay)=0.4996, the four directions all at 0.12-0.13, top-two margin 0.001. Moving the stay threshold from 0.50 to 0.49 changes bad from 24% to 17% while good stays 65-66%.",
+  "impact": "high",
+  "fix": "Restate the verdict as a relative one, e.g. non-inferiority to the privileged depth reference and to Gemini on the same crop, using a paired bootstrap CI with a pre-set margin. Report the absolute bad-rate goal only alongside the label-noise floor (the depth-oracle bad rate). Pool both halves through cross-fitting for the final estimate. Rewrite §1 and §5 to say 'no method reaches bad < 5% on this label; Clef is statistically equal to depth and Gemini'.",
+  "cost": "none",
+  "group": "claw",
+  "verdict": {
+   "title": "The 'bad < 5%' rule sits below the label-noise floor: every reference fails it on the test half, so the STOP verdict says nothing about Clef",
+   "real": true,
+   "impact_after_check": "medium",
+   "reason": "Reproduced: test 3-8 cm, Clef 66/24, depth 69/18, Gemini actual 56/19, Gemini on crop 77/8; dev depth 96/2. Paired bootstrap: Clef minus depth good -2.8 [-25.9, +17.9], bad +6.2 [-10.8, +26.9]. scan_object/0/left/c3 has P(stay)=0.498 and margin 0.0005; at a 0.49 stay threshold bad drops to 17%. §1:10 concedes this, but §5 still says 'Clef의 일이 아니다'. The STOP still rests on stay detection."
+  }
+ },
+ {
+  "experiment": "12",
+  "kind": "design_error",
+  "title": "'On the same crop, Gemini errs less than Clef' rests on 1-2 discordant items and contradicts the larger §8 Gemini-on-crop run",
+  "what": "§1 line 15 and §5 line 93 conclude that Clef errs more often on the same information, so the limit is Clef's own and not the view or the crop. That comparison has 18 items from 13 approaches, and the gap is two bad items. Gemini's 3 'stay' answers count as stalls, while Clef under p0.5 is forced to pick a direction. The later §8 run of Gemini on the same img_tip crop (60 items) shows parity, and the report never reconciles the two.",
+  "evidence": "outputs/analysis/claw_retest/gemini_v2.jsonl against clef_v2.jsonl on the 18 shared test items at 3-8 cm: Clef 14 good / 4 bad, Gemini 13 good / 2 bad / 3 stay. Discordant items: Clef bad with Gemini good on place_object_scale/3/right/c7 and scan_object/0/left/c3 (Clef's margin there is 0.001); Clef bad with Gemini stay on pick_diverse_bottles/3/right/c40, a target that moved 8.1 cm and rotated 49 deg, where depth and Gemini actual are also bad; Clef good with Gemini bad on scan_object/9/left/c35. If Clef abstains on its 3 lowest-margin items to match Gemini's coverage, it scores 69/15 against Gemini 77/8, a one-item gap. In empty_gemini.jsonl, on the 30 empty closes beyond 1.5 cm, Gemini scores 21 good / 8 bad / 1 neutral and Clef img_tip forced scores exactly the same. On the 30 held controls Gemini said 'stay' only 9 times, and on that subset Clef's P(stay) AUC is 0.74.",
+  "impact": "high",
+  "fix": "Pool both Gemini-on-crop runs (78 items) and report a paired McNemar test or paired bootstrap at matched coverage, letting Clef abstain at the same rate. Withdraw 'Clef 자체의 한계' unless the pooled paired difference excludes zero. If more power is needed, enlarge the Gemini subset.",
+  "cost": "none",
+  "group": "claw",
+  "verdict": {
+   "title": "'On the same crop, Gemini errs less than Clef' rests on 1-2 discordant items and contradicts the larger §8 Gemini-on-crop run",
+   "real": true,
+   "impact_after_check": "high",
+   "reason": "Reproduced on the 18 items: Clef 14 good/4 bad, Gemini 13/2/3 stay. Discordant items are c7, c3 (margin 0.0005), c40 (moved 8.1 cm, 49°) and c35. empty_gemini.jsonl (60 calls, absent from the report) gives Gemini 21/8/1 on 30 empties, identical to Clef img_tip forced; Gemini said stay on 9/30 held. 'Clef 자체의 한계' and the memory's '3x Gemini' are unsupported."
+  }
+ },
+ {
+  "experiment": "12",
+  "kind": "unfair_to_clef",
+  "title": "Alignment ('stay') is asked from a top camera where the spot is hidden under the gripper and under the red cross",
+  "what": "Failure evidence #1 ('Clef doesn't know when it is aligned') and #2 (the closed loop never stops) come from questions asked when the target spot is occluded. In the top view the gripper body covers the spot. The red cross is drawn over the whole 1.5 cm stay zone, and at 320 px that zone is about one Clef image token. Gemini given the same crop fails the same judgement, so this is a property of the interface, not evidence about Clef.",
+  "evidence": "items_v2.json 'occluded' field: of 115 tracked items within 1.5 cm, 75 have at least 50% of a 2 cm disc around the grasp point covered by the robot (31 of the 33 pre-close captures). Crop: HALF=16, SIZE=320 (claw_retest_offline.py:84-85). The 32 cm window is 187 raw px at 5.65 px/cm, upscaled 1.71x, so the cross arm r=SIZE//22=14 px (line 522) is about ±1.4 cm at the table. Exp 10 found about one token per 28 px (reports/Clef_한장_대_여러장.md:48), which here is about 2.8 cm per token. Gemini on the same crop gets stay right only 37% within 1.5 cm (report line 59) and says stay on 9/30 held closes (empty_gemini.jsonl). Clef's P(stay) AUC (<1.5 cm vs 3-8 cm) is 0.64-0.68 on items with the spot visible versus 0.60 on covered ones (my recomputation).",
+  "impact": "high",
+  "fix": "Draw the current fingertip position (projected at fingertip height) onto an earlier capture where the arm is clear of the target, and give Clef that before/now pair. Replace the cross with a thin 1.5 cm ring. Send a larger image (640-896 px) so the stay zone spans several tokens. Optionally add the agent camera as a second image. Then re-measure the stay AUC and rerun the closed-loop numbers.",
+  "cost": "offline_clef_only",
+  "group": "claw",
+  "verdict": {
+   "title": "Alignment ('stay') is asked from a top camera where the spot is hidden under the gripper and under the red cross",
+   "real": true,
+   "impact_after_check": "medium",
+   "reason": "Confirmed: 75/115 tracked items within 1.5 cm are ≥50% occluded, and 31/33 pre-close captures are. The window is 187 px scaled 1.71x, so the cross arm of 14 px is about ±1.4 cm. Stay AUC is 0.66-0.68 visible vs 0.60-0.61 covered. But visible items are still far below the ideal 0.89-0.96, so occlusion alone does not explain it; resolution and the cross are untested."
+  }
+ },
+ {
+  "experiment": "12",
+  "kind": "unfair_to_clef",
+  "title": "Direction errors cluster on the arm's own outward side, which points to occlusion from the viewpoint, yet §5 rules the viewpoint out without varying it",
+  "what": "§5 says the cause is 'not the viewpoint or the crop', but this retest varied only the cross height. Clef's misses concentrate where the target lies on the outward side of the arm that is reaching, where the arm's own links cover it in the top view. Toward the inside, accuracy is high.",
+  "evidence": "Centre test (centre_items.json + centre_clef.jsonl, img_tip forced, 3 cm and beyond): left arm with target to the left 25% good (n=28), left arm with target to the right 78% (n=59). Grasp test (items_v2, img_table forced, tracked, 3 cm and beyond): left arm with target left 36% (n=14), with target right 84% (n=19). True-left grasp targets are at least 50% covered in 67% of items, against 17% for up and 29% for right. Overall the true-left row of the confusion matrix is only 4/18 correct (grasp test) and 19/56 (centre test). An image-only oracle that steps toward the visible centroid gets 89-91% good and 0-4% bad at 3-8 cm in the centre test, so the information is in the pixels whenever the object is visible.",
+  "impact": "medium",
+  "fix": "Add a second image in the same call (up to 4 are allowed): the arm-clear reference crop, or the agent or opposite camera. Alternatively, when the arm-side region is covered, select the crop from the camera in which the target is unoccluded. Report the results split by inward and outward side.",
+  "cost": "offline_clef_only",
+  "group": "claw",
+  "verdict": {
+   "title": "Direction errors cluster on the arm's own outward side, which points to occlusion from the viewpoint, yet §5 rules the viewpoint out without varying it",
+   "real": true,
+   "impact_after_check": "medium",
+   "reason": "Reproduced. Centre test: left arm with target left 25% good (n=28) vs target right 78% (n=59); right arm with target right 58% (n=12). Grasp test: left arm/left 36% vs left arm/right 84%; right arm/right 20% (n=5). True-left rows are 4/18 and 19/56 correct. True-left targets are ≥50% covered in 67% of items. The viewpoint was never varied. The '89-91% oracle' is near-tautological, since the label is that centroid."
+  }
+ },
+ {
+  "experiment": "12",
+  "kind": "design_error",
+  "title": "Widening the decision stratum to moved targets brought in grasp points carried through large rotations, and the dev and test halves differ in composition",
+  "what": "To gain sample size, the rule moved from stationary targets to all tracked targets, with the grasp point carried rigidly. For targets that were knocked or turned (rotations of 50-99 deg), the carried point marks where the planner grasped after the disturbance, not where it intended to grasp at the time of the capture. The test half is also much harder than dev: more moved targets, more occlusion, and a whole task (scan_object) that dev does not have. So the policy picked on 11 dev approaches does not transfer.",
+  "evidence": "Test half, 3-8 cm: rotate_qrcode/1/left/c19 and c22 rotated 87-90 deg; all six scan_object/9 items rotated 97-99 deg; pick_diverse_bottles/3/right/c40 moved 8.1 cm and rotated 49 deg. Composition at 3-8 cm: moved 61% on test vs 45% on dev; at least 50% occluded 68% vs 36%; scan_object 9 items on test vs 0 on dev. On items whose label is reliable (stationary, or rotation ≤30 deg and movement ≤5 cm), pooling both halves (20 approaches): Clef img_table/p0.5 74/10, depth 80/10, Gemini actual 70/6. On the unreliable items: Clef 52/22, depth 75/20, Gemini actual 42/19. Carry code: claw_retest_offline.py:265-273; the widening is documented at :42-44.",
+  "impact": "medium",
+  "fix": "Report the reliable-label stratum as the primary result. Split by episode within each task so both halves have the same task mix. Choose the policy by cross-fitting rather than on a single dev half of 11 approaches.",
+  "cost": "none",
+  "group": "claw",
+  "verdict": {
+   "title": "Widening the decision stratum to moved targets brought in grasp points carried through large rotations, and the dev and test halves differ in composition",
+   "real": true,
+   "impact_after_check": "medium",
+   "reason": "Reproduced. At 3-8 cm, test vs dev: moved 61% vs 45%, ≥50% occluded 68% vs 36%, scan_object 9 vs 0 items. Test items include rotations of 87-99°. On the reliable-label stratum (both halves, 20 approaches): Clef 74/10, depth 80/10, Gemini actual 70/6. On the unreliable stratum: Clef 52/22, depth 75/20, Gemini 42/19."
+  }
+ },
+ {
+  "experiment": "12",
+  "kind": "design_error",
+  "title": "§8 treats free detection after the close as equivalent to prevention before it; empty closes are costly and the veto label is clean",
+  "what": "The report dismisses a pre-close veto because the gripper reports 'closed fully' for free. That argument confuses detecting an empty close with preventing one. Empty closes cost turns and push objects (the report itself counts 36/137 pushes), and they mark failing episodes. The held-vs-empty outcome label comes straight from the gripper and is clean; only the direction label was weak. No cost-benefit analysis was done for any veto threshold.",
+  "evidence": "Replay meta and original traces: 134 of the 143 empty closes are in failed episodes. Episodes with at least one empty close succeed 4/33, against 24/33 for episodes without one (an association, not proof of cause). After an empty close, the same arm needs a median of 7 Gemini turns (about 317 s of Gemini latency) before its next caught close, and 80/143 never get one. Veto operating points on empty_clef.jsonl with img_tip: blocking 6% of held closes (5/85) catches 45% of empties (64/143); blocking 11% catches 53%. Overall held-vs-empty AUC is 0.816 for img_tip and 0.772 for img_table.",
+  "impact": "high",
+  "fix": "Build a cost model per close: the turns and pushes saved per vetoed empty close, against one extra step and the occasional lost grasp per falsely vetoed held close. Pick the threshold on half the episodes. If the estimate is positive, run a Colab A/B in which a Clef veto is passed to Gemini as feedback before it closes.",
+  "cost": "needs_colab",
+  "group": "claw",
+  "verdict": {
+   "title": "§8 treats free detection after the close as equivalent to prevention before it; empty closes are costly and the veto label is clean",
+   "real": true,
+   "impact_after_check": "low",
+   "reason": "Numbers confirmed: 134/143 empties in failed episodes, success 4/33 vs 24/33, AUC 0.816/0.772, block 5/85 held to catch 66/143 empties. No cost model exists, and 'free' ignores the 36 pushes. But a veto without a correct direction saves only the close/reopen and any push, not the 7-turn misalignment cost, and the AUC is inflated by clustering (finding 19). The argument overstates the benefit."
+  }
+ },
+ {
+  "experiment": "12",
+  "kind": "design_error",
+  "title": "'Without the picture it separates just as well (AUC 0.78)' ignores that the history count is blind on first attempts and that the two signals combine",
+  "what": "The no-image control, the number of earlier empty closes by this arm, is 0 for every first attempt, so it cannot separate anything exactly where a veto would help most. Clef's signal holds up on first attempts, and combining it with the history count (no fitting) beats both. The report's wording implies the two are redundant.",
+  "evidence": "I reconstructed the count control and got AUC 0.778 (the report says 0.78). Restricted to closes with no earlier empty close by that arm: Clef img_tip P(stay) AUC 0.826 (69 held / 37 empty), while the count gives no information there. Rank-sum of Clef P(stay) and the negated count: AUC 0.886, against 0.824 for Clef alone and 0.778 for the count alone (held vs empty beyond 1.5 cm).",
+  "impact": "medium",
+  "fix": "Report the AUC conditional on first attempts and the combined score. Alternatively, put the history ('this arm already missed N times') into Clef's state text and ask again.",
+  "cost": "none",
+  "group": "claw",
+  "verdict": {
+   "title": "'Without the picture it separates just as well (AUC 0.78)' ignores that the history count is blind on first attempts and that the two signals combine",
+   "real": true,
+   "impact_after_check": "low",
+   "reason": "Reproduced: count AUC 0.781. On first attempts (68 held/35 empty), Clef AUC is 0.822 and the count is uninformative. The no-fit rank-sum combination gives 0.887. 'Redundant' is wrong, but this matters only if a pre-close veto is worth pursuing, which finding 17 doubts."
+  }
+ },
+ {
+  "experiment": "12",
+  "kind": "design_error",
+  "title": "§8 counts each repeated empty close as an independent approach, and positives and negatives get different target wording",
+  "what": "For empty_mid items the approach key is key/arm/e{turn}, so 19 near-duplicate empty closes in a single failing episode count as 19 independent approaches. This inflates both the original pass and the 'remaining possibility' subgroup, and makes the confidence intervals too narrow. Separately, held controls are worded 'the bottle' while empty_mid negatives are worded 'the middle of the bottle', which confounds the P(stay) AUC with the text.",
+  "evidence": "claw_retest_offline.py:391 and :394 set the approach key; :348 adds 'the middle of'; :378 builds the held wording. Of the 137 empties beyond 1.5 cm, rotate_qrcode/9 contributes 19 and the top three episodes 39. Weighting by episode: AUC 0.756 for img_table and 0.783 for img_tip (reported 0.786 and 0.824); forced step 73/19 and 70/17 (reported 79/14 and 80/13), so bad ≤15% already fails with the original labels. Single-target subgroup at 3-8 cm: 37 items from only 9 episodes, with place_shoe contributing none despite being named in the report; episode-weighted img_table 72/18 and img_tip 86/7. Wording check at 1.5-5 cm: same-wording empty_grasp negatives give img_table AUC 0.39 (n=8), against 0.71 for 'middle of' negatives (n=34).",
+  "impact": "medium",
+  "fix": "Cluster by episode for both weights and the bootstrap. Ask held and empty items with identical target text. Treat the single-target subgroup as hypothesis-generating only.",
+  "cost": "offline_clef_only",
+  "group": "claw",
+  "verdict": {
+   "title": "§8 counts each repeated empty close as an independent approach, and positives and negatives get different target wording",
+   "real": true,
+   "impact_after_check": "low",
+   "reason": "Confirmed at :391/:394 (key/arm/e{turn}) and the wording at :348 vs :378. rotate_qrcode/9 contributes 19 and the top three 39. Episode-weighted: AUC 0.756/0.783, forced 73/19 and 70/17. The single-target subgroup has 37 items from 9 episodes and no place_shoe; episode-weighted img_table 72/18, img_tip 86/7. This reinforces the existing STOP. The img_tip niche survives."
+  }
+ },
+ {
+  "experiment": "12",
+  "kind": "unfair_to_clef",
+  "title": "Only one question form was tried: a 5-way softmax mixing stay with four directions, a fixed 2 cm step, one crop size, and no candidate framing",
+  "what": "Following the project's approach of building interfaces where Clef shines, many cheap variants of Clef's API were left untried: separate questions in one call (a noul for 'is it aligned', two binary axis questions, a score question for distance); a choose-among-candidates framing (labelled markers at the candidate step destinations, or at 2/4/8 cm offsets, asking which lies on the object); clef-flash; and crop zoom matched to distance or a wide-plus-zoom pair. In the joint softmax, uncertainty spread over directions inflates P(stay), and the p0.5 rule then converts near-uniform directions into confident 'bad' steps. The 'one step can't fix a 6.5 cm miss' argument is a property of the fixed 2 cm step, not of Clef.",
+  "evidence": "QUESTION/OPTIONS at claw_retest_offline.py:94-106 and apply_rule at :433-442. Margin-based abstention computed on the existing answers (move only when the top-two direction margin is at least 0.05): img_tip on dev at 3-8 cm 61/4 with 21% abstaining, on test 57/14 with 22% abstaining, against 60/28/0 without abstention. img_table: dev 65/4 with 27% abstaining, test 56/19. Gemini on the crop is 77/8 with 15% abstaining. Contextual calibration with the blind probabilities does not help (test img_table 56/42). The empty-close median miss of 6.5 cm is reproduced.",
+  "impact": "medium",
+  "fix": "Run a small factorial on the existing captures: factorized questions with a score for distance, a candidate-marker choice, a larger image, a wide-plus-zoom pair, and clef vs clef-flash. Choose on dev by a risk-coverage criterion and compare with Gemini on the crop at matched coverage.",
+  "cost": "offline_clef_only",
+  "group": "claw",
+  "verdict": {
+   "title": "Only one question form was tried: a 5-way softmax mixing stay with four directions, a fixed 2 cm step, one crop size, and no candidate framing",
+   "real": true,
+   "impact_after_check": "medium",
+   "reason": "True: one QUESTION (:99-106), two cross heights, three stay rules. Margin abstention (top-two ≥0.05) recomputed on test 3-8 cm: about 56/13 with 26-29% abstaining, vs forced 60-66/28. That cuts wrong steps but still misses 5%, and Gemini on crop is 77/8. Other forms (noul, score, candidates, zoom) are untested, so conclusions about Clef's ability are form-specific."
+  }
+ },
+ {
+  "experiment": "12",
+  "kind": "design_error",
+  "title": "The 'Gemini actual' reference is circular: the label is where Gemini's own next close landed",
+  "what": "The grasp-point label is the fingertip position at Gemini's later successful close. At pre-close captures Gemini's 'next move' is that very close, so it scores stay_ok by construction, and its turn-start moves are steps along its own path to the label. The §3 table nonetheless sets Gemini's 84% stay_ok within 1.5 cm against Clef's 8% as a like-for-like comparison.",
+  "evidence": "claw_retest_offline.py:284 sets gemini_next='close' for pre-close captures; scoring at :423-430. Test half, tracked targets, within 1.5 cm: Gemini actual stay_ok is 100% on the 20 pre-close items and 71% on the 53 turn-start items. The report's 84% (line 47) mixes the two.",
+  "impact": "low",
+  "fix": "Drop pre-close items from Gemini-actual comparisons, or use only Gemini on the same crop as the comparator. Flag the circularity in the table.",
+  "cost": "none",
+  "group": "claw",
+  "verdict": null
+ },
+ {
+  "experiment": "12",
+  "kind": "design_error",
+  "title": "Several headline numbers come from no committed code, and one no-image control depends heavily on an ad-hoc choice",
+  "what": "Neither script, both untracked in git, computes the closed-loop simulation (2-17% / 64-72%), the fixed-point rule, the §8 AUC and forced-step scoring, the relabelled 71-73/20, the '8-33% blocked' and 'one quarter become misses' figures, or the 86%-of-held diagnostic. I could reconstruct some of these. The fixed-point control's result moves from 36% to 58% depending on which point is chosen, and it is strong only because most items lie on the inward side.",
+  "evidence": "build_empty_items (claw_retest_offline.py:314-395) exists, but no command scores it, and claw_center_offline.py reports only 'always up'. Reproduced: §8 AUC 0.786/0.824, forced 79/14 and 80/13, count control 0.778. The fixed point turns out to be the mean target of the dev half (test 3-8 cm: 56/23, matching the report). Other points: origin 36/36, mean of all items 58/24, test mean 39/37. Split by side: inward targets 66/14, outward 25/59 (Clef 58/15 and 48/36).",
+  "impact": "medium",
+  "fix": "Commit the scoring code for §8, the closed loop and the controls. Declare in advance which point the fixed-point control uses, or report its range across reasonable choices.",
+  "cost": "none",
+  "group": "claw",
+  "verdict": {
+   "title": "Several headline numbers come from no committed code, and one no-image control depends heavily on an ad-hoc choice",
+   "real": true,
+   "impact_after_check": "low",
+   "reason": "Confirmed: no subcommand runs build_empty_items, there is no closed-loop or fixed-point code, and claw_center reports only 'always up'. Reproduced the fixed-point control on test 3-8: dev-mean point 56/23 (the reported value), origin 36/36, all-items mean 58/24, test mean 39/37. The dev-mean is a defensible dev-fitted choice, so the problem is mainly reproducibility."
+  }
+ },
+ {
+  "experiment": "12",
+  "kind": "design_error",
+  "title": "File timestamps contradict 'fixed before any Clef answer on the test half existed'",
+  "what": "The docstring says the v2 labels and rule were fixed before any test-half answer existed. The output files show that Clef answers covering both halves, and Gemini test-half answers, existed before the final labels and the policy choice were written. Which way this biases the result is unknown, because the verdict went against Clef, but the pre-registration cannot be verified.",
+  "evidence": "outputs/analysis/claw_retest/clef_v2.log (last written 16:54:45) records a run of '1140 Clef calls (0 done)', roughly 381 items x 3 interfaces across both halves. gemini_v2.jsonl (73 test-half items) was last written at 17:00:07. items_v2.json and closes_v2.json (the labels) were written at 17:12:31, and chosen.json at 17:13:07. The final clef_v2.jsonl alternates dev and test rows (27 runs). The claim is at claw_retest_offline.py:39-44.",
+  "impact": "low",
+  "fix": "Hash and commit the item and label files and the decision rule before any model call, and log each split's calls separately.",
+  "cost": "none",
+  "group": "claw",
+  "verdict": null
+ },
+ {
+  "experiment": "12",
+  "kind": "improvement",
+  "title": "The 1.5-3 cm single-step numbers need a geometric ceiling: even a perfect image reader overshoots there",
+  "what": "With a fixed 2 cm step and the cross drawn at table or fingertip height, a perfect reader of the image still lands 'bad' or 'neutral' fairly often at 1.5-3 cm, because of overshoot and parallax. The report reads Clef's 27/20 at 1.5-3 cm as failure without stating this ceiling. At 3-8 cm the ceiling is high, so the comparison there is valid.",
+  "evidence": "Image-oracle (steps toward the projected true grasp point, scored in the world) on tracked items at 1.5-3 cm: table cross 59/9 (dev) and 76/12 (test); tip cross 70/25 and 73/15. At 3-8 cm: 92-100% good with 0-2% bad. Centre test image-oracle at 1.5-3 cm: 73-77 good, 13-19 bad. Camera: optical axis pointing straight down; 2 cm is 11.3 px at table height.",
+  "impact": "low",
+  "fix": "Print an image-oracle row in every table and normalize the near-range claims against it. Better still, score near-range behaviour with the before/now stay interface rather than with forced 2 cm steps.",
+  "cost": "none",
+  "group": "claw",
+  "verdict": null
+ },
+ {
+  "experiment": "8, 9 (앞코 놓기 게이트, 시점 재시험)",
+  "kind": "improvement",
+  "title": "앞코: 가려지기 전에 한 번 판단하고 집게 회전으로 전파하는 설계를 시험하지 않음",
+  "what": "앞코는 놓는 순간(P0), 들고 가는 중(L1), 놓은 직후(R)에만 물었다. 세 시점 모두 앞코가 팔에 가려지는 순간이다. 그런데 신발은 쥐고 있는 동안 집게와 강체로 함께 돈다. 그러면 팔이 비켜 있는 잡기 전 마지막 캡처에서 Clef가 앞코를 한 번 읽고, 코드가 집게 쿼터니언(고유감각)으로 놓을 때의 방향을 계산하면 된다. 이 설계는 실패 원인(가림)을 구조적으로 피하고, 놓기 몇 회차 전에 경고할 수 있다. '앞코는 조작 중 가림 때문에 실행에 쓸 수 없다'(앞코_판정_시점_재시험.md:128)는 결론은 이 설계를 시험하지 않고 내린 것이다.",
+  "evidence": "새 Clef 호출 없이 다시 계산했다(scratchpad prop.py, prop2.py; 재생 place_shoe/place_dual_shoes).\n- 쥔 동안 강체 회전: hold 26개에서 신발 yaw와 집게 yaw 변화의 차이는 중앙값 0.2°, p90 3.2°다. 4방향 일치는 26/26이다.\n- 출발 시점: 닫을 때의 손끝 xy에서 두 손끝이 모두 12cm 밖인 마지막 캡처(고유감각만 씀)다. 접근 중 신발이 45° 넘게 돈 경우는 12%이고, 정답 자세 기준 왼쪽/아님 일치는 88%(25개)다. 그 캡처는 놓기 3~22회차 전이다.\n- 같은 25 사건(틀린 놓기 7)에서 clef_semantic/cache.jsonl의 기존 'top' 답을 회전시켜 비교했다.\n  - AUC: 0.93 대 현재 게이트 P0/forced4(answers_release-views.jsonl) 0.82\n  - t=0.5: 잡음 7/7, 잘못 경고 5/18 대 P0 6/7, 10/18\n  - t=0.8: 둘 다 6/7, 2/18\n- 한계: 표본이 작고 같은 데이터 안에서 잰 수치다. 크롭 위치는 정답 자세로 정했고, 그림은 q75다.",
+  "impact": "high",
+  "fix": "사건을 고정한다. 재생 28건에 개발 트레이스 44건을 더하고, 실제 게이트가 받을 놓기(다음 회차가 있는 것)만 센다. 크롭은 고유감각으로 정한 깨끗한 시점(잡은 손끝 xy, 팔 12cm 밖)에서 만든다. 4방향과 'ends' 두 형식으로 묻고 집게 회전으로 전파한다. A/B 분할에서 문턱값을 미리 정하고 P0 게이트와 짝지어 비교한다. 통과하면 '들고 가는 중 경고' 라이브 A/B(B 대 nudge D)로 간다.",
+  "cost": "offline_clef_only",
+  "group": "clef-usage",
+  "verdict": {
+   "title": "앞코: 가려지기 전에 한 번 판단하고 집게 회전으로 전파하는 설계를 시험하지 않음",
+   "real": true,
+   "impact_after_check": "medium",
+   "reason": "Reproduced with the existing caches. While held, the shoe follows the gripper (4-way agreement 1.0). In 12% of approaches the shoe turns more than 45°, and the chain agrees with the true direction 88% of the time. On 25 events with 7 wrong: AUC 0.93-0.94 vs P0 0.82; t=0.5 7/7 caught, 4-5/18 false alarms vs 6/7, 10/18. At t=0.8 both give 6/7, 2/18, so neither meets 5%. Small n, in-sample, crops placed from the true pose. The place_shoe hidden-condition confound remains, but report :128 overgeneralises."
+  }
+ },
+ {
+  "experiment": "공통 (4, 7, 9, 10, 12; 특히 12 인형뽑기)",
+  "kind": "unfair_to_clef",
+  "title": "크롭 해상도: Clef는 같은 크롭을 Gemini의 약 1/10 시각 토큰으로 보는데, 크롭 크기를 한 번도 바꾸지 않음",
+  "what": "모든 실험이 224~320px 크롭을 썼다. Clef는 약 32px당 토큰 하나라서 그림 한 장이 약 50~100 토큰이다. 인형뽑기에서 판정이 갈리는 1.5~8cm 차이는 0.5~2.5 토큰에 불과하다. 같은 크롭을 받은 Gemini는 약 1,000 토큰과 추론으로 본다. 그런데도 보고서는 '시점이나 크롭이 아니라 Clef의 판별 한계'라고 결론냈다. 업샘플이나 더 좁은 크롭은 한 번도 시험하지 않았다.",
+  "evidence": "- **Clef 토큰:** 면적 약 1,000px²당 토큰 하나다.\n  - topple: 256² 두 장이 339 토큰, 글만 보내면 205 토큰이다. 그림 한 장이 약 67 토큰이다(cache_topple_verify.jsonl).\n  - reid: one_tb와 sep2의 면적 차 143,552px가 토큰 차 143개다(answers_reid.jsonl).\n  - 인형뽑기 320² 한 장: 호출 전체 413~423 토큰 가운데 그림 몫이 약 100이다(claw_retest/clef_responses.jsonl).\n- **Gemini, 같은 크롭:** 133회 호출에서 prompt 1,254~1,262 토큰에 추론 약 1,009 토큰이다(claw_retest/gemini_calls/llm_calls.jsonl).\n- **크롭 배율:** 위 카메라는 5.66px/cm다.\n  - 인형뽑기 ±16cm(claw_retest_offline.py:94-95)는 원본 181px를 320px로 늘려 10px/cm, 토큰 하나가 약 3.2cm다.\n  - 앞코 ±15cm에서 256px(release_gate.py:33)는 토큰 하나가 약 3.8cm다.\n- **고정된 크기:** TILE 224(monitor.py:39), 256(clef_semantic_offline.py:50, release_gate.py:33), SIZE 320이다.\n- **결과와의 대응:**\n  - 이미지 효과는 8~15cm에서만 보였다(인형뽑기_재시험_결과.md 3절).\n  - 정렬 감지('그대로')는 AUC 0.50~0.61이다.\n  - '크롭이 아니다'라는 주장은 같은 보고서 :93에 있다.",
+  "impact": "high",
+  "fix": "인형뽑기 시험 절반과 앞코 탁자 위 항목을 그대로 쓴다. 같은 픽셀을 320 / 640 / 1024px로 업샘플한 판과, 더 좁은 ±8cm를 640px로 한 판을 만든다. 응답 usage로 서버가 줄이지 않는지 확인한다. 3~8cm의 맞음/반대와 '그대로' AUC를 비교한다. 약 2~3천 회, $1 미만이다.",
+  "cost": "offline_clef_only",
+  "group": "clef-usage",
+  "verdict": {
+   "title": "크롭 해상도: Clef는 같은 크롭을 Gemini의 약 1/10 시각 토큰으로 보는데, 크롭 크기를 한 번도 바꾸지 않음",
+   "real": true,
+   "impact_after_check": "medium",
+   "reason": "Confirmed: claw Clef calls use 413-424 input tokens, about 100 for the image. Topple uses 339 tokens with two images vs 205 with text only. Gemini on the same crop has a 1254-1262-token prompt and median reasoning 1144. Crop sizes are fixed at 224/256/320, and the same pixels were never upsampled; only a different wrist zoom (P2c) was tried. The line citation should be :84-85, not :94-95. Whether upsampling helps is speculative, but 'not the crop' (:93) is untested."
+  }
+ },
+ {
+  "experiment": "7, 10 (의미 판단 reid, 한 장 대 여러 장)",
+  "kind": "design_error",
+  "title": "재식별 '위치만으로 0.90 > Clef 0.82': 정답이 늘 있는 문항에 none을 주고, 시스템이 쓰는 결합 없이 비교함",
+  "what": "항목을 만들 때 대상이 타일에 없으면 뺐다. 그래서 'none'은 결코 정답일 수 없는데 Clef에게는 선택지로 줬다. 비교 대상인 '가장 가까운 타일'은 시뮬레이터 정답 위치를 쓰고 none을 고를 수도 없다. 또 모니터는 Clef 확률을 거리 사전확률과 결합해서 쓰는데, 이 비교는 Clef 단독을 쟀다. 커밋 b53b993과 Clef_한장_대_여러장.md:60의 'Clef가 위치 규칙보다 못하다'는 결론은 이 두 문제 위에 있다.",
+  "evidence": "- **none 문제:** clef_semantic_offline.py:266이 대상이 없는 항목을 뺀다. 그런데도 Clef는 389개 중 45개(11.6%)에 none을 답했다. 타일 중에서만 고르면 0.877이다.\n- **모니터 결합으로 다시 계산**(새 호출 없음, scratchpad reid.py, 389/389 재구성): 모니터 자신의 fuse(monitor.py:109-116, D=10은 이 데이터 전에 고정)를 쓰면 0.902 대 가장 가까운 타일 0.900이다.\n  - 차이의 에피소드 bootstrap 95% 구간은 [−0.10, +0.11](22 에피소드)이다.\n  - 남은 none 선택 22개가 모두 오답이다.\n- **타일만으로 결합하면**\n  - 전체 0.933\n  - 3cm 넘게 움직인 물체 0.896 대 0.845\n  - D를 반쪽에서 고르고 다른 반쪽에서 재면 0.930 대 0.900",
+  "impact": "medium",
+  "fix": "결합 결과와 사전확률을 짝지어 보고한다. 대상이 없는 항목(가장 가까운 규칙이 반드시 틀리는 경우)을 섞어 none을 공정하게 채점한다. 이 결론은 연구_방향과 메모리에서 고친다.",
+  "cost": "offline_clef_only",
+  "group": "clef-usage",
+  "verdict": {
+   "title": "재식별 '위치만으로 0.90 > Clef 0.82': 정답이 늘 있는 문항에 none을 주고, 시스템이 쓰는 결합 없이 비교함",
+   "real": true,
+   "impact_after_check": "medium",
+   "reason": "Reproduced on 389 items. clef_semantic_offline.py:266 drops absent targets, yet 'none' is offered: Clef scores 0.812 with none, 0.877 on tiles only, nearest 0.900. The monitor's own fuse (D=10) gives 0.902, with 22 none picks, and episode CI [-0.10, +0.11]. Tiles-only fusion gives 0.933, cross-fit 0.93. 'Clef is worse than position' should read 'tie or slightly better with the prior'. The prior itself uses privileged positions."
+  }
+ },
+ {
+  "experiment": "12 (인형뽑기 재시험)",
+  "kind": "unfair_to_clef",
+  "title": "인형뽑기: 목표가 집게에 가려지는 현재 장면에서만 물음 (팔이 비킨 시점과 짝짓지 않음)",
+  "what": "방향은 그 회차의 크롭으로만 물었다. 판정이 갈리는 3~8cm와 1.5cm 이내에서는 목표 지점의 절반 이상이 로봇에 가려진 항목이 절반 가까이다. J 시험의 grip 문항은 같은 문제를 이미 피했다. 손가락 위치를 팔이 비킨 앞선 캡처에 그렸다. 인형뽑기에서는 이 방식도, 깨끗한 시점과 지금 시점의 짝도 쓰지 않았다.",
+  "evidence": "- **가림 비율**(items_v2.json, 목표 지점 가림 ≥0.5): 3~8cm 43/93, 1.5cm 미만 95/170, 8~15cm 3/55\n- **고른 정책 성적**(img_table, p0.5, 추적되는 대상, 3~8cm; scratchpad claw.py)\n  - 두 절반 합: 보임 74% 맞음 / 9% 반대(n=24), 가림 63% / 25%(n=29)\n  - 시험 절반: 보임 75 / 19(n=10), 가림 56 / 31(n=21). 결정 항목의 2/3가 가려진 것이다.\n- **이미 있는 대안:** grip 문항의 clear_view(rtscene_clef_iface.py:298, 324)",
+  "impact": "medium",
+  "fix": "같은 항목에서 십자를 마지막으로 팔이 비킨 캡처(손끝 12cm 밖)에 투영한다. 그 그림과 지금 크롭을 짝(전후 비교)으로 준다. 시험 절반의 3~8cm에서 맞음/반대를 다시 잰다. 물체가 밀린 경우는 따로 나눠 본다.",
+  "cost": "offline_clef_only",
+  "group": "clef-usage",
+  "verdict": {
+   "title": "인형뽑기: 목표가 집게에 가려지는 현재 장면에서만 물음 (팔이 비킨 시점과 짝짓지 않음)",
+   "real": true,
+   "impact_after_check": "medium",
+   "reason": "Confirmed occlusion counts: 3-8 cm 43/93, <1.5 cm 95/170, 8-15 cm 3/55. report_v2's own split on test is clear 75/19 vs covered 56/31. clear_view exists (rtscene_clef_iface.py:298) but was not used. Caveat: the J grip question with a clear view still gave AUC about 0.6, and visible items still miss 5% wrong, so the gain is uncertain. Overlaps finding 14."
+  }
+ },
+ {
+  "experiment": "9, 12, 7 (앞코 게이트, 인형뽑기, QR)",
+  "kind": "unfair_to_clef",
+  "title": "정렬과 게이트에서 그림 가장자리 기준 방향 단어로 절대 판단을 시키고, 그려진 후보 중 고르기는 쓰지 않음",
+  "what": "연구_방향.md:39는 Clef의 강점을 '후보 가운데 맞는 것을 고르기'로 적는다. 그런데 인형뽑기(left/right/up/down/stay), 앞코 게이트, 시점 재시험(forced4/예아니오/abstain5), QR은 모두 그림 가장자리 기준 방향 단어를 고르게 했다. 후보를 표시한 형식('ends')은 의미 시험에서 더 나았지만, 게이트와 시점 재시험에는 쓰지 않았다.",
+  "evidence": "- **같은 앞코 938개:** 'ends'(코드가 양 끝에 A/B를 표시하고 고르게 함) 0.722 대 4방향 0.640(top) / 0.662(both)\n- **탁자 위 + 집게에서 멂(606개):** 'ends' 0.807\n- **방향 단어를 쓰는 곳:** claw_retest_offline.py:99-108, release_gate.py:39-46\n- **연구_방향.md 메모의 후보 형식** 가운데 '그려진 후보 중 고르기'는 정렬에서 시험된 적이 없다.",
+  "impact": "medium",
+  "fix": "인형뽑기: 지금 손끝과 2cm 걸음 4개(또는 2cm 간격 3x3)를 번호 점으로 크롭에 그린다. 그리고 'X의 잡을 부분 바로 위인 점은?'으로 묻는다. 앞코: 위 1번 설계의 깨끗한 시점에서 'ends' 형식을 쓴다. 같은 항목과 같은 채점으로 비교한다.",
+  "cost": "offline_clef_only",
+  "group": "clef-usage",
+  "verdict": {
+   "title": "정렬과 게이트에서 그림 가장자리 기준 방향 단어로 절대 판단을 시키고, 그려진 후보 중 고르기는 쓰지 않음",
+   "real": true,
+   "impact_after_check": "low",
+   "reason": "Confirmed: on 938 items, ends 0.722 vs top 0.640 and both 0.662; on the 606 free items, ends 0.807 vs top 0.703. The claw and the gate use direction words. But 'ends' is a 2-way question with the axis given by code (from the true pose), so the gap is partly chance level and code help. Marking the ends does not fix the hidden-toe problem at release. Candidate points for the claw are untested but plausible."
+  }
+ },
+ {
+  "experiment": "1 → 연구_방향 3절, 5/10 넘어짐, 12",
+  "kind": "design_error",
+  "title": "'Clef는 거리를 못 읽는다'가 무효 실험에만 기대고, score 질문은 유효한 실험에서 한 번도 쓰지 않음",
+  "what": "역할표의 'Clef가 못하는 것: 거리 읽기'(연구_방향.md:38)의 유일한 근거는 10-07 실험이다. 그 실험은 OpenRouter를 거쳐 Clef가 이미지를 받지 못했다. 그 뒤 유효한 Workers 실험에서는 순서형 score 질문을 한 번도 쓰지 않았다. 정렬 감지는 5지선다 안의 P(stay)로만 쟀다. 넘어짐 시험은 15~60° 기울기를 빼서, 다음 계획인 기울어짐 경고가 필요로 하는 구간이 시험되지 않았다.",
+  "evidence": "- **거리 근거:** Clef_오프라인_실험_보고서.md:103-117이 유일하다. 그 보고서 :3이 이미지 결과 전부를 무효로 정정했다.\n- **score 사용:** score는 clef_offline.py:198-234(10-07)에만 있다. Workers 캐시 약 12,400개 답 가운데 score는 0개다.\n- **넘어짐 문항:** clef_one_vs_many.py:397-403과 rtscene_clef_iface.py:12가 15~60°를 뺀다. items_topple.jsonl은 서 있음 ≤13.8°, 넘어짐 ≥69.1°다. 그래서 AUC 0.97~0.98은 쉬운 양 끝에서만 잰 값이다.\n- **기울어짐 경고 계획**(연구_방향.md:84-86)은 8~60° 기울기를 근거로 든다.",
+  "impact": "medium",
+  "fix": "인형뽑기 항목에 score 질문을 단다. 구간은 <1.5 / 1.5–3 / 3–8 / 8–15cm다. 넘어짐 항목에는 15~60°를 포함해 0 그대로 / 1 약간 / 2 분명히 / 3 넘어짐 score 질문을 단다. 둘 다 위 2번의 확대 크롭과 함께 시험한다. 결과가 나오기 전까지 역할표의 '거리 읽기'는 '미검증'으로 고친다.",
+  "cost": "offline_clef_only",
+  "group": "clef-usage",
+  "verdict": {
+   "title": "'Clef는 거리를 못 읽는다'가 무효 실험에만 기대고, score 질문은 유효한 실험에서 한 번도 쓰지 않음",
+   "real": true,
+   "impact_after_check": "medium",
+   "reason": "Confirmed. 연구_방향.md:38 lists distance; the only evidence is Clef_오프라인 §6, which is invalidated at its line 3. Across 12,427 cached Workers answers: 9158 choice, 3269 noul, 0 score. Topple items exclude 15-60° (clef_one_vs_many.py:403); the data spans ≤13.8° to ≥69.1°. So AUC 0.97 does not cover the 8-60° tilt warning planned at :84-86."
+  }
+ },
+ {
+  "experiment": "7 (QR 면)",
+  "kind": "design_error",
+  "title": "QR '신호 없음': 목표 상태 항목이 12개뿐이고, 그중 11개가 집게 옆",
+  "what": "QR 결론은 302개 항목에서 나왔지만, 과제가 요구하는 상태(앞면이 로봇 쪽)는 12개뿐이다. 그 12개도 거의 모두 집게가 쥐고 있거나 바로 옆이라 가려진 상황이다. 인터페이스는 두 가지만 시험했다(agent, agent+top). 'QR 무늬가 보이는가' 같은 지각 질문이나 기준 그림은 쓰지 않았다.",
+  "evidence": "- **항목 구성**(clef_semantic/items.jsonl qr): 302개, 7 에피소드. back 235, edge 55, front 12(5 에피소드)다.\n- **front 12개:** 11개는 손끝 8cm 안이고, 5개는 쥔 상태다.\n- **Clef 정확도:** agent 0.735로 '항상 back' 0.778보다 낮다. front 12개를 모두 back으로 답했다. agent+top은 0.606이다.",
+  "impact": "medium",
+  "fix": "가려지지 않은 다양한 yaw의 표지판 장면이 필요하다. 시뮬레이터에서 자세를 정해 렌더링하거나 놓은 뒤 캡처를 쓴다. 그 위에서 noul '이 카메라에서 QR 무늬가 보이는가', 4방향, 기준 그림 비교를 시험한다. 그때까지 QR 결론은 '검정력 부족'으로 고친다.",
+  "cost": "needs_colab",
+  "group": "clef-usage",
+  "verdict": {
+   "title": "QR '신호 없음': 목표 상태 항목이 12개뿐이고, 그중 11개가 집게 옆",
+   "real": true,
+   "impact_after_check": "low",
+   "reason": "Confirmed: 302 items from 7 episodes (back 235, edge 55, front 12 from 5 episodes). 11 front items are within 8 cm and 5 are held. Agent-only scores 0.735 vs 0.778 for always-back, all 12 front answered back; agent+top 0.606. The front class is underpowered. But even back vs not-back is weak (AUC 0.64 / 0.54), so 'no usable signal' probably survives."
+  }
+ },
+ {
+  "experiment": "5 (객체 모니터) / 10-11 공정 비교 기준",
+  "kind": "design_error",
+  "title": "유일한 긍정 결과(모니터)는 깊이에 기대는데, RGB+고유감각 조건에서는 평가된 적 없음",
+  "what": "10-11에 깊이 코드를 특권 참고로 두고, Clef의 공정 비교는 베이스라인 자신의 정보(RGB, 고유감각, 보정)로 하기로 정했다. 그러나 모니터는 깊이에 기댄다. 후보를 깊이 덩어리로 만들고, Clef 넘어짐 질문에 깊이 높이와 면적을 넣는다. 게다가 넘어짐은 코드만으로 같은 결과가 나와서, 깊이 조건에서 Clef의 몫은 정체 확인뿐이다. RGB 조건의 모니터와 그 조건에서 Clef의 몫은 시험된 적이 없다.",
+  "evidence": "- **깊이 의존:** monitor.py:189-199는 후보 = 깊이 blob이다. topple_request(monitor.py:99-104)는 'Measured by depth' 높이와 면적을 넣는다.\n- **Clef 넘어짐 판정의 몫:** Clef_객체_모니터_결과.md:24와 표 90/91행에서 '코드 + 물리 규칙'과 '코드 & Clef + 물리 규칙'이 13/13/0/14%로 같다.\n- **수치 없는 Clef 넘어짐:** AUC 0.92(같은 보고서 :50)",
+  "impact": "medium",
+  "fix": "재생 140 에피소드로 RGB 판을 오프라인 재생한다.\n- 후보: Gemini 1회차 좌표와 탁자 평면 투영 주변의 고정 격자 크롭(또는 RGB 분할)\n- Clef 넘어짐: 수치 없이\n- 성공 에피소드 오정지와 아낀 회차를 깊이 판과 짝지어 보고한다.\n- Clef를 뺀 대조도 같이 보고한다.",
+  "cost": "offline_clef_only",
+  "group": "clef-usage",
+  "verdict": {
+   "title": "유일한 긍정 결과(모니터)는 깊이에 기대는데, RGB+고유감각 조건에서는 평가된 적 없음",
+   "real": true,
+   "impact_after_check": "medium",
+   "reason": "Confirmed: candidates are depth blobs (monitor.py:189-199), and topple_request adds 'Measured by depth' numbers (:99-104). Report rows 90/91: code+rules and code&Clef+rules both give 13/13/0/14%. Text numbers raise Clef topple from 0.92 to 0.97. Under the project's privileged-depth rule, the monitor result and Clef's share have no RGB-regime evaluation."
+  }
+ },
+ {
+  "experiment": "공통 (5~12)",
+  "kind": "unfair_to_clef",
+  "title": "모든 호출이 질문 1개: 64문항 다중 질문을 쓰지 않음",
+  "what": "10-09 이후 모든 Clef 호출이 질문 하나뿐이다. 다중 질문을 쓰면 세 가지가 가능하다. 첫째, 판단과 별도의 가림 질문을 함께 물어 기권할 수 있다. 둘째, 인형뽑기에서 방향마다 독립 예/아니오를 물어 대각선 목표와 '모두 낮음 = 그대로'를 표현할 수 있다. 셋째, reid에서 타일마다 독립 점수를 얻어 거리 사전확률과 더 잘 결합할 수 있다.",
+  "evidence": "- **질문 수:** 캐시 12개 파일 12,427행(claw, one_vs_many, semantic, vantage, shadow)을 훑었다. 모든 answers가 질문 1개다.\n- **가림 기권:** abstain5의 'hidden' 선택지는 가림을 못 알아챘다(P(hidden) 보일 때 0.23, 가려질 때 0.29; 앞코_판정_시점_재시험.md:34). 같은 호출에 별도 noul로 가림을 묻는 형식은 시험되지 않았다.\n- **인형뽑기 정렬 감지:** 5지선다 안의 P(stay)로 AUC 0.50~0.61이다.",
+  "impact": "medium",
+  "fix": "앞코: toe(choice)와 'toe end covered by gripper?'(noul)를 한 호출로 묻고 가림 판정 AUC를 잰다. 인형뽑기: 방향 4개 noul과 'on target?' noul을 한 호출로 묻고, 맞음/반대와 정렬 AUC를 5지선다와 비교한다.",
+  "cost": "offline_clef_only",
+  "group": "clef-usage",
+  "verdict": {
+   "title": "모든 호출이 질문 1개: 64문항 다중 질문을 쓰지 않음",
+   "real": true,
+   "impact_after_check": "low",
+   "reason": "Confirmed: all 12,427 cached answers (71 files) are single-question calls. The hidden option failed: P(hidden) is 0.23 visible vs 0.29 covered (앞코 report :34). A separate occlusion noul or per-direction nouls is untested, and the benefit is speculative."
+  }
+ },
+ {
+  "experiment": "7, 8, 10 (의미 판단 그림, 게이트, 한 장 대 여러 장)",
+  "kind": "design_error",
+  "title": "오프라인 앞코·QR·재식별 그림은 q75로 한 번 더 압축됨: 게이트의 '오프라인 수치가 그대로 옮겨진다'가 성립하지 않음",
+  "what": "의미 판단 크롭은 품질을 지정하지 않고 저장해서 PIL 기본 q75가 됐고, 물을 때 다시 q90으로 인코딩했다. 원본 재생 프레임(q95) 뒤에 손실 압축이 두 번 더 들어간 것이다. 실행 중 게이트는 렌더링 원본을 q90으로 한 번만 인코딩한다. 그런데 release_gate.py는 '오프라인 수치가 그대로 옮겨진다'고 적었다. 프로젝트 스스로 재인코딩만으로 판정이 바뀐다고 보고했으니 이 주장은 보장되지 않는다. 같은 앞코 연구 안에서도 인코딩 경로가 세 가지다.",
+  "evidence": "- **저장 품질:** clef_semantic_offline.py:233, 256 등의 .save()에 quality가 없다. img/*.jpg의 양자화표는 [8,6,5,8]로 q75와 같다.\n- **이중 인코딩:** uri()가 다시 q90으로 인코딩한다(:121). 원본 c*_raw.jpg는 [2,1,1,2](q95)다.\n- **라이브 경로:** 게이트는 render.jpeg_uri(quality=90)로 한 번 인코딩한다. 옮겨진다는 주장은 release_gate.py:14에 있다.\n- **다른 실험으로 번진 경우:** 한 장 대 여러 장의 reid sep2 요청은 이 바이트와 같다(Clef_한장_대_여러장.md:47).\n- **시점 재시험:** 크롭이 q92/95로, 또 다른 경로다.",
+  "impact": "low",
+  "fix": "크롭은 PNG로 저장하고 물을 때 한 번만 q90(라이브와 같게)으로 인코딩하는 경로 하나로 맞춘다. 앞코와 QR을 다시 묻고 이전 답과의 차이를 보고한다.",
+  "cost": "offline_clef_only",
+  "group": "clef-usage",
+  "verdict": null
+ },
+ {
+  "experiment": "10 (한 장 대 여러 장, 인코딩 민감도)과 공통",
+  "kind": "design_error",
+  "title": "'재인코딩으로 8~17% 뒤집힘'은 0.5 문턱값 보정의 문제이고, 여러 인코딩 평균은 AUC를 올리지 않음",
+  "what": "뒤집힘은 문턱값 0.5 근처에 몰린 넘어짐 항목에서만 생긴다. 항목도 넘어짐 쪽으로 쏠려 뽑혔다. 판정 순위(AUC)는 인코딩에 거의 무관하고, 네 인코딩 평균으로 나아지지 않는다. 그래서 '인코딩 여러 개로 물어 평균하라'는 권고는 근거가 없다. 실제 문제는 보정되지 않은 0.5 문턱값이다. 앙상블이 도움이 될 수 있는 어려운 판단(앞코, 인형뽑기)에서는 시험되지 않았다.",
+  "evidence": "cache_topple_verify.jsonl로 다시 계산했다(scratchpad enc.py).\n- **뒤집힘 위치:** q90 대비 뒤집힘은 방식·인코딩마다 12~22개이고, 1개를 빼면 전부 넘어짐 항목이다(서 있음 0~1/40).\n- **표본 쏠림:** 항목은 넘어짐 89 + 서 있음 40이다. 자연 분포 356개로 환산하면 약 3~6%다.\n- **AUC, 한 번 대 네 인코딩 평균**\n  - sep2 0.992 → 0.992\n  - one_lr 0.988 → 0.985\n  - one_tb 0.987 → 0.991\n- **변동 크기:** |ΔP| 중앙값은 0.03~0.05이고, 129개 중 53~59개가 0.2~0.8에 있다.\n- **문턱값:** 오경보 5% 문턱값은 0.26~0.38이다(Clef_한장_대_여러장.md:121). 평균 권고는 :122에 있다.\n- **인형뽑기:** 답의 27%가 1·2위 확률 차 0.1 미만이다.",
+  "impact": "low",
+  "fix": "방식 비교는 AUC나 log-loss, 짝지은 확률 차로 한다. 문턱값은 형식마다 분리된 절반에서 정한다. 앙상블(작은 이동과 배율 증강)은 AUC가 천장이 아닌 앞코와 인형뽑기 항목에서 시험한다.",
+  "cost": "offline_clef_only",
+  "group": "clef-usage",
+  "verdict": null
+ },
+ {
+  "experiment": "공통 (모든 Workers 실험)",
+  "kind": "unfair_to_clef",
+  "title": "clef-flash를 이미지로 한 번도 시험하지 않음",
+  "what": "10-09 이후 이미지가 실제로 전달된 모든 실험이 model='clef'만 썼다. clef-flash의 유일한 데이터는 이미지가 버려진 10-07 OpenRouter 실험이다. 그래서 clef-flash로 바꿔도 되는지는 알 수 없다(지연 0.47 대 0.73초, 비용 $0.00009 대 $0.00027).",
+  "evidence": "- **모델 표시가 있는 캐시 키:** 'clef' 6,755개, 'clef-flash' 0개(semantic, one_vs_many)\n- **기본값으로 'clef'를 쓰는 곳:** claw_retest_offline.py:547, shadow_relay_audit.py:545, rtscene_monitor_replay.py:63, rtscene_clef_iface.py:600\n- **clef-flash 수치:** Clef_오프라인_실험_보고서.md:71, 83, 111에만 있고 모두 무효다.",
+  "impact": "low",
+  "fix": "고정된 항목(reid, topple, 깨끗한 시점의 앞코)에 clef-flash로 같은 질문을 한다. 정확도와 지연을 짝지어 보고한다. 모니터에서는 지연이 숨겨지므로, 호출 수가 많은 판단에서만 의미가 있다.",
+  "cost": "offline_clef_only",
+  "group": "clef-usage",
+  "verdict": null
+ }
+]

@@ -1,0 +1,1362 @@
+[
+ {
+  "group": 1,
+  "tasks": [
+   "pick_diverse_bottles",
+   "place_can_basket",
+   "beat_block_hammer",
+   "click_alarmclock",
+   "stack_blocks_two"
+  ],
+  "failures": 19,
+  "episodes": [
+   {
+    "task": "pick_diverse_bottles",
+    "ep": 0,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100005"
+   },
+   {
+    "task": "pick_diverse_bottles",
+    "ep": 1,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100007"
+   },
+   {
+    "task": "pick_diverse_bottles",
+    "ep": 2,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100008"
+   },
+   {
+    "task": "pick_diverse_bottles",
+    "ep": 3,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100009"
+   },
+   {
+    "task": "pick_diverse_bottles",
+    "ep": 4,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100013"
+   },
+   {
+    "task": "pick_diverse_bottles",
+    "ep": 5,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100020"
+   },
+   {
+    "task": "pick_diverse_bottles",
+    "ep": 6,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100024"
+   },
+   {
+    "task": "pick_diverse_bottles",
+    "ep": 7,
+    "turns": 26,
+    "outcome": "failure",
+    "seed": "100026"
+   },
+   {
+    "task": "pick_diverse_bottles",
+    "ep": 8,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100027"
+   },
+   {
+    "task": "pick_diverse_bottles",
+    "ep": 9,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100029"
+   },
+   {
+    "task": "place_can_basket",
+    "ep": 1,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100003"
+   },
+   {
+    "task": "place_can_basket",
+    "ep": 3,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100005"
+   },
+   {
+    "task": "place_can_basket",
+    "ep": 4,
+    "turns": 12,
+    "outcome": "failure",
+    "seed": "100006"
+   },
+   {
+    "task": "place_can_basket",
+    "ep": 6,
+    "turns": 5,
+    "outcome": "failure",
+    "seed": "100008"
+   },
+   {
+    "task": "place_can_basket",
+    "ep": 0,
+    "turns": 12,
+    "outcome": "success",
+    "seed": "100002"
+   },
+   {
+    "task": "beat_block_hammer",
+    "ep": 3,
+    "turns": 5,
+    "outcome": "failure",
+    "seed": "100003"
+   },
+   {
+    "task": "beat_block_hammer",
+    "ep": 4,
+    "turns": 19,
+    "outcome": "failure",
+    "seed": "100004"
+   },
+   {
+    "task": "beat_block_hammer",
+    "ep": 7,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100010"
+   },
+   {
+    "task": "beat_block_hammer",
+    "ep": 0,
+    "turns": 18,
+    "outcome": "success",
+    "seed": "100000"
+   },
+   {
+    "task": "click_alarmclock",
+    "ep": 8,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100011"
+   },
+   {
+    "task": "click_alarmclock",
+    "ep": 0,
+    "turns": 15,
+    "outcome": "success",
+    "seed": "100000"
+   },
+   {
+    "task": "stack_blocks_two",
+    "ep": 9,
+    "turns": 21,
+    "outcome": "failure",
+    "seed": "100010"
+   },
+   {
+    "task": "stack_blocks_two",
+    "ep": 0,
+    "turns": 19,
+    "outcome": "success",
+    "seed": "100000"
+   }
+  ]
+ },
+ {
+  "group": 2,
+  "tasks": [
+   "hanging_mug",
+   "rotate_qrcode",
+   "blocks_ranking_size",
+   "move_playingcard_away"
+  ],
+  "failures": 18,
+  "episodes": [
+   {
+    "task": "hanging_mug",
+    "ep": 1,
+    "turns": 34,
+    "outcome": "failure",
+    "seed": "100002"
+   },
+   {
+    "task": "hanging_mug",
+    "ep": 2,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100003"
+   },
+   {
+    "task": "hanging_mug",
+    "ep": 3,
+    "turns": 19,
+    "outcome": "failure",
+    "seed": "100004"
+   },
+   {
+    "task": "hanging_mug",
+    "ep": 4,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100005"
+   },
+   {
+    "task": "hanging_mug",
+    "ep": 5,
+    "turns": 10,
+    "outcome": "failure",
+    "seed": "100006"
+   },
+   {
+    "task": "hanging_mug",
+    "ep": 6,
+    "turns": 14,
+    "outcome": "failure",
+    "seed": "100008"
+   },
+   {
+    "task": "hanging_mug",
+    "ep": 7,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100009"
+   },
+   {
+    "task": "hanging_mug",
+    "ep": 8,
+    "turns": 4,
+    "outcome": "failure",
+    "seed": "100010"
+   },
+   {
+    "task": "hanging_mug",
+    "ep": 9,
+    "turns": 7,
+    "outcome": "failure",
+    "seed": "100018"
+   },
+   {
+    "task": "hanging_mug",
+    "ep": 0,
+    "turns": 20,
+    "outcome": "success",
+    "seed": "100000"
+   },
+   {
+    "task": "rotate_qrcode",
+    "ep": 0,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100000"
+   },
+   {
+    "task": "rotate_qrcode",
+    "ep": 1,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100001"
+   },
+   {
+    "task": "rotate_qrcode",
+    "ep": 5,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100006"
+   },
+   {
+    "task": "rotate_qrcode",
+    "ep": 7,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100008"
+   },
+   {
+    "task": "rotate_qrcode",
+    "ep": 9,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100011"
+   },
+   {
+    "task": "rotate_qrcode",
+    "ep": 2,
+    "turns": 36,
+    "outcome": "success",
+    "seed": "100002"
+   },
+   {
+    "task": "blocks_ranking_size",
+    "ep": 1,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100001"
+   },
+   {
+    "task": "blocks_ranking_size",
+    "ep": 3,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100003"
+   },
+   {
+    "task": "blocks_ranking_size",
+    "ep": 5,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100005"
+   },
+   {
+    "task": "blocks_ranking_size",
+    "ep": 0,
+    "turns": 28,
+    "outcome": "success",
+    "seed": "100000"
+   },
+   {
+    "task": "move_playingcard_away",
+    "ep": 4,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100004"
+   },
+   {
+    "task": "move_playingcard_away",
+    "ep": 0,
+    "turns": 6,
+    "outcome": "success",
+    "seed": "100000"
+   }
+  ]
+ },
+ {
+  "group": 3,
+  "tasks": [
+   "pick_dual_bottles",
+   "dump_bin_bigbin",
+   "turn_switch",
+   "move_stapler_pad"
+  ],
+  "failures": 18,
+  "episodes": [
+   {
+    "task": "pick_dual_bottles",
+    "ep": 0,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100000"
+   },
+   {
+    "task": "pick_dual_bottles",
+    "ep": 1,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100001"
+   },
+   {
+    "task": "pick_dual_bottles",
+    "ep": 2,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100002"
+   },
+   {
+    "task": "pick_dual_bottles",
+    "ep": 3,
+    "turns": 44,
+    "outcome": "failure",
+    "seed": "100003"
+   },
+   {
+    "task": "pick_dual_bottles",
+    "ep": 4,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100004"
+   },
+   {
+    "task": "pick_dual_bottles",
+    "ep": 5,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100005"
+   },
+   {
+    "task": "pick_dual_bottles",
+    "ep": 6,
+    "turns": 35,
+    "outcome": "failure",
+    "seed": "100006"
+   },
+   {
+    "task": "pick_dual_bottles",
+    "ep": 7,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100007"
+   },
+   {
+    "task": "pick_dual_bottles",
+    "ep": 9,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100009"
+   },
+   {
+    "task": "pick_dual_bottles",
+    "ep": 8,
+    "turns": 13,
+    "outcome": "success",
+    "seed": "100008"
+   },
+   {
+    "task": "dump_bin_bigbin",
+    "ep": 2,
+    "turns": 17,
+    "outcome": "failure",
+    "seed": "100019"
+   },
+   {
+    "task": "dump_bin_bigbin",
+    "ep": 3,
+    "turns": 5,
+    "outcome": "failure",
+    "seed": "100020"
+   },
+   {
+    "task": "dump_bin_bigbin",
+    "ep": 4,
+    "turns": 15,
+    "outcome": "failure",
+    "seed": "100033"
+   },
+   {
+    "task": "dump_bin_bigbin",
+    "ep": 6,
+    "turns": 32,
+    "outcome": "failure",
+    "seed": "100027"
+   },
+   {
+    "task": "dump_bin_bigbin",
+    "ep": 0,
+    "turns": 7,
+    "outcome": "success",
+    "seed": "100007"
+   },
+   {
+    "task": "turn_switch",
+    "ep": 0,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100000"
+   },
+   {
+    "task": "turn_switch",
+    "ep": 1,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100002"
+   },
+   {
+    "task": "turn_switch",
+    "ep": 5,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100007"
+   },
+   {
+    "task": "turn_switch",
+    "ep": 9,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100011"
+   },
+   {
+    "task": "turn_switch",
+    "ep": 2,
+    "turns": 2,
+    "outcome": "success",
+    "seed": "100003"
+   },
+   {
+    "task": "move_stapler_pad",
+    "ep": 0,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100000"
+   },
+   {
+    "task": "move_stapler_pad",
+    "ep": 1,
+    "turns": 12,
+    "outcome": "success",
+    "seed": "100001"
+   }
+  ]
+ },
+ {
+  "group": 4,
+  "tasks": [
+   "move_pillbottle_pad",
+   "place_object_basket",
+   "stack_blocks_three",
+   "stack_bowls_two"
+  ],
+  "failures": 18,
+  "episodes": [
+   {
+    "task": "move_pillbottle_pad",
+    "ep": 1,
+    "turns": 4,
+    "outcome": "failure",
+    "seed": "100002"
+   },
+   {
+    "task": "move_pillbottle_pad",
+    "ep": 2,
+    "turns": 8,
+    "outcome": "failure",
+    "seed": "100003"
+   },
+   {
+    "task": "move_pillbottle_pad",
+    "ep": 3,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100004"
+   },
+   {
+    "task": "move_pillbottle_pad",
+    "ep": 6,
+    "turns": 29,
+    "outcome": "failure",
+    "seed": "100010"
+   },
+   {
+    "task": "move_pillbottle_pad",
+    "ep": 7,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100011"
+   },
+   {
+    "task": "move_pillbottle_pad",
+    "ep": 8,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100013"
+   },
+   {
+    "task": "move_pillbottle_pad",
+    "ep": 9,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100015"
+   },
+   {
+    "task": "move_pillbottle_pad",
+    "ep": 0,
+    "turns": 6,
+    "outcome": "success",
+    "seed": "100001"
+   },
+   {
+    "task": "place_object_basket",
+    "ep": 0,
+    "turns": 32,
+    "outcome": "failure",
+    "seed": "100000"
+   },
+   {
+    "task": "place_object_basket",
+    "ep": 2,
+    "turns": 11,
+    "outcome": "failure",
+    "seed": "100003"
+   },
+   {
+    "task": "place_object_basket",
+    "ep": 4,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100008"
+   },
+   {
+    "task": "place_object_basket",
+    "ep": 6,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100012"
+   },
+   {
+    "task": "place_object_basket",
+    "ep": 7,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100013"
+   },
+   {
+    "task": "place_object_basket",
+    "ep": 1,
+    "turns": 45,
+    "outcome": "success",
+    "seed": "100002"
+   },
+   {
+    "task": "stack_blocks_three",
+    "ep": 1,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100001"
+   },
+   {
+    "task": "stack_blocks_three",
+    "ep": 2,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100002"
+   },
+   {
+    "task": "stack_blocks_three",
+    "ep": 3,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100003"
+   },
+   {
+    "task": "stack_blocks_three",
+    "ep": 9,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100009"
+   },
+   {
+    "task": "stack_blocks_three",
+    "ep": 0,
+    "turns": 30,
+    "outcome": "success",
+    "seed": "100000"
+   },
+   {
+    "task": "stack_bowls_two",
+    "ep": 2,
+    "turns": 3,
+    "outcome": "failure",
+    "seed": "100002"
+   },
+   {
+    "task": "stack_bowls_two",
+    "ep": 6,
+    "turns": 31,
+    "outcome": "failure",
+    "seed": "100013"
+   },
+   {
+    "task": "stack_bowls_two",
+    "ep": 0,
+    "turns": 9,
+    "outcome": "success",
+    "seed": "100000"
+   }
+  ]
+ },
+ {
+  "group": 5,
+  "tasks": [
+   "place_dual_shoes",
+   "place_object_scale",
+   "stack_bowls_three",
+   "stamp_seal"
+  ],
+  "failures": 18,
+  "episodes": [
+   {
+    "task": "place_dual_shoes",
+    "ep": 0,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100000"
+   },
+   {
+    "task": "place_dual_shoes",
+    "ep": 1,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100001"
+   },
+   {
+    "task": "place_dual_shoes",
+    "ep": 2,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100002"
+   },
+   {
+    "task": "place_dual_shoes",
+    "ep": 4,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100004"
+   },
+   {
+    "task": "place_dual_shoes",
+    "ep": 7,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100011"
+   },
+   {
+    "task": "place_dual_shoes",
+    "ep": 8,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100012"
+   },
+   {
+    "task": "place_dual_shoes",
+    "ep": 9,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100013"
+   },
+   {
+    "task": "place_dual_shoes",
+    "ep": 3,
+    "turns": 27,
+    "outcome": "success",
+    "seed": "100003"
+   },
+   {
+    "task": "place_object_scale",
+    "ep": 1,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100001"
+   },
+   {
+    "task": "place_object_scale",
+    "ep": 2,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100002"
+   },
+   {
+    "task": "place_object_scale",
+    "ep": 3,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100004"
+   },
+   {
+    "task": "place_object_scale",
+    "ep": 6,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100009"
+   },
+   {
+    "task": "place_object_scale",
+    "ep": 9,
+    "turns": 32,
+    "outcome": "failure",
+    "seed": "100012"
+   },
+   {
+    "task": "place_object_scale",
+    "ep": 0,
+    "turns": 33,
+    "outcome": "success",
+    "seed": "100000"
+   },
+   {
+    "task": "stack_bowls_three",
+    "ep": 1,
+    "turns": 4,
+    "outcome": "failure",
+    "seed": "100001"
+   },
+   {
+    "task": "stack_bowls_three",
+    "ep": 3,
+    "turns": 14,
+    "outcome": "failure",
+    "seed": "100006"
+   },
+   {
+    "task": "stack_bowls_three",
+    "ep": 6,
+    "turns": 37,
+    "outcome": "failure",
+    "seed": "100012"
+   },
+   {
+    "task": "stack_bowls_three",
+    "ep": 7,
+    "turns": 37,
+    "outcome": "failure",
+    "seed": "100016"
+   },
+   {
+    "task": "stack_bowls_three",
+    "ep": 0,
+    "turns": 23,
+    "outcome": "success",
+    "seed": "100000"
+   },
+   {
+    "task": "stamp_seal",
+    "ep": 1,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100004"
+   },
+   {
+    "task": "stamp_seal",
+    "ep": 8,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100013"
+   },
+   {
+    "task": "stamp_seal",
+    "ep": 0,
+    "turns": 8,
+    "outcome": "success",
+    "seed": "100003"
+   }
+  ]
+ },
+ {
+  "group": 6,
+  "tasks": [
+   "place_phone_stand",
+   "place_cans_plasticbox",
+   "put_object_cabinet",
+   "blocks_ranking_rgb",
+   "place_a2b_left"
+  ],
+  "failures": 18,
+  "episodes": [
+   {
+    "task": "place_phone_stand",
+    "ep": 1,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100009"
+   },
+   {
+    "task": "place_phone_stand",
+    "ep": 5,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100014"
+   },
+   {
+    "task": "place_phone_stand",
+    "ep": 6,
+    "turns": 24,
+    "outcome": "failure",
+    "seed": "100015"
+   },
+   {
+    "task": "place_phone_stand",
+    "ep": 7,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100017"
+   },
+   {
+    "task": "place_phone_stand",
+    "ep": 8,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100020"
+   },
+   {
+    "task": "place_phone_stand",
+    "ep": 9,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100021"
+   },
+   {
+    "task": "place_phone_stand",
+    "ep": 0,
+    "turns": 7,
+    "outcome": "success",
+    "seed": "100000"
+   },
+   {
+    "task": "place_cans_plasticbox",
+    "ep": 0,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100000"
+   },
+   {
+    "task": "place_cans_plasticbox",
+    "ep": 1,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100002"
+   },
+   {
+    "task": "place_cans_plasticbox",
+    "ep": 4,
+    "turns": 13,
+    "outcome": "failure",
+    "seed": "100005"
+   },
+   {
+    "task": "place_cans_plasticbox",
+    "ep": 7,
+    "turns": 14,
+    "outcome": "failure",
+    "seed": "100008"
+   },
+   {
+    "task": "place_cans_plasticbox",
+    "ep": 9,
+    "turns": 31,
+    "outcome": "failure",
+    "seed": "100010"
+   },
+   {
+    "task": "place_cans_plasticbox",
+    "ep": 2,
+    "turns": 14,
+    "outcome": "success",
+    "seed": "100003"
+   },
+   {
+    "task": "put_object_cabinet",
+    "ep": 0,
+    "turns": 11,
+    "outcome": "failure",
+    "seed": "100010"
+   },
+   {
+    "task": "put_object_cabinet",
+    "ep": 4,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100056"
+   },
+   {
+    "task": "put_object_cabinet",
+    "ep": 6,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100091"
+   },
+   {
+    "task": "put_object_cabinet",
+    "ep": 7,
+    "turns": 29,
+    "outcome": "failure",
+    "seed": "100121"
+   },
+   {
+    "task": "put_object_cabinet",
+    "ep": 1,
+    "turns": 10,
+    "outcome": "success",
+    "seed": "100026"
+   },
+   {
+    "task": "blocks_ranking_rgb",
+    "ep": 8,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100008"
+   },
+   {
+    "task": "blocks_ranking_rgb",
+    "ep": 9,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100009"
+   },
+   {
+    "task": "blocks_ranking_rgb",
+    "ep": 0,
+    "turns": 16,
+    "outcome": "success",
+    "seed": "100000"
+   },
+   {
+    "task": "place_a2b_left",
+    "ep": 8,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100011"
+   },
+   {
+    "task": "place_a2b_left",
+    "ep": 0,
+    "turns": 30,
+    "outcome": "success",
+    "seed": "100000"
+   }
+  ]
+ },
+ {
+  "group": 7,
+  "tasks": [
+   "put_bottles_dustbin",
+   "place_mouse_pad",
+   "scan_object",
+   "open_microwave",
+   "place_burger_fries"
+  ],
+  "failures": 18,
+  "episodes": [
+   {
+    "task": "put_bottles_dustbin",
+    "ep": 0,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100000"
+   },
+   {
+    "task": "put_bottles_dustbin",
+    "ep": 2,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100003"
+   },
+   {
+    "task": "put_bottles_dustbin",
+    "ep": 4,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100010"
+   },
+   {
+    "task": "put_bottles_dustbin",
+    "ep": 5,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100011"
+   },
+   {
+    "task": "put_bottles_dustbin",
+    "ep": 6,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100013"
+   },
+   {
+    "task": "put_bottles_dustbin",
+    "ep": 8,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100021"
+   },
+   {
+    "task": "put_bottles_dustbin",
+    "ep": 1,
+    "turns": 24,
+    "outcome": "success",
+    "seed": "100002"
+   },
+   {
+    "task": "place_mouse_pad",
+    "ep": 2,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100002"
+   },
+   {
+    "task": "place_mouse_pad",
+    "ep": 3,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100003"
+   },
+   {
+    "task": "place_mouse_pad",
+    "ep": 4,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100004"
+   },
+   {
+    "task": "place_mouse_pad",
+    "ep": 7,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100007"
+   },
+   {
+    "task": "place_mouse_pad",
+    "ep": 8,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100008"
+   },
+   {
+    "task": "place_mouse_pad",
+    "ep": 0,
+    "turns": 20,
+    "outcome": "success",
+    "seed": "100000"
+   },
+   {
+    "task": "scan_object",
+    "ep": 1,
+    "turns": 10,
+    "outcome": "failure",
+    "seed": "100009"
+   },
+   {
+    "task": "scan_object",
+    "ep": 6,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100031"
+   },
+   {
+    "task": "scan_object",
+    "ep": 7,
+    "turns": 4,
+    "outcome": "failure",
+    "seed": "100033"
+   },
+   {
+    "task": "scan_object",
+    "ep": 9,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100047"
+   },
+   {
+    "task": "scan_object",
+    "ep": 0,
+    "turns": 28,
+    "outcome": "success",
+    "seed": "100007"
+   },
+   {
+    "task": "open_microwave",
+    "ep": 2,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100002"
+   },
+   {
+    "task": "open_microwave",
+    "ep": 3,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100003"
+   },
+   {
+    "task": "open_microwave",
+    "ep": 0,
+    "turns": 16,
+    "outcome": "success",
+    "seed": "100000"
+   },
+   {
+    "task": "place_burger_fries",
+    "ep": 5,
+    "turns": 3,
+    "outcome": "failure",
+    "seed": "100005"
+   },
+   {
+    "task": "place_burger_fries",
+    "ep": 0,
+    "turns": 10,
+    "outcome": "success",
+    "seed": "100000"
+   }
+  ]
+ },
+ {
+  "group": 8,
+  "tasks": [
+   "place_bread_basket",
+   "place_bread_skillet",
+   "place_shoe",
+   "handover_mic",
+   "shake_bottle_horizontally"
+  ],
+  "failures": 18,
+  "episodes": [
+   {
+    "task": "place_bread_basket",
+    "ep": 0,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100000"
+   },
+   {
+    "task": "place_bread_basket",
+    "ep": 3,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100004"
+   },
+   {
+    "task": "place_bread_basket",
+    "ep": 4,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100005"
+   },
+   {
+    "task": "place_bread_basket",
+    "ep": 5,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100006"
+   },
+   {
+    "task": "place_bread_basket",
+    "ep": 8,
+    "turns": 36,
+    "outcome": "failure",
+    "seed": "100009"
+   },
+   {
+    "task": "place_bread_basket",
+    "ep": 1,
+    "turns": 15,
+    "outcome": "success",
+    "seed": "100001"
+   },
+   {
+    "task": "place_bread_skillet",
+    "ep": 2,
+    "turns": 9,
+    "outcome": "failure",
+    "seed": "100008"
+   },
+   {
+    "task": "place_bread_skillet",
+    "ep": 3,
+    "turns": 8,
+    "outcome": "failure",
+    "seed": "100013"
+   },
+   {
+    "task": "place_bread_skillet",
+    "ep": 4,
+    "turns": 7,
+    "outcome": "failure",
+    "seed": "100017"
+   },
+   {
+    "task": "place_bread_skillet",
+    "ep": 6,
+    "turns": 8,
+    "outcome": "failure",
+    "seed": "100024"
+   },
+   {
+    "task": "place_bread_skillet",
+    "ep": 8,
+    "turns": 26,
+    "outcome": "failure",
+    "seed": "100034"
+   },
+   {
+    "task": "place_bread_skillet",
+    "ep": 0,
+    "turns": 30,
+    "outcome": "success",
+    "seed": "100001"
+   },
+   {
+    "task": "place_shoe",
+    "ep": 5,
+    "turns": 43,
+    "outcome": "failure",
+    "seed": "100006"
+   },
+   {
+    "task": "place_shoe",
+    "ep": 6,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100008"
+   },
+   {
+    "task": "place_shoe",
+    "ep": 7,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100010"
+   },
+   {
+    "task": "place_shoe",
+    "ep": 8,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100012"
+   },
+   {
+    "task": "place_shoe",
+    "ep": 0,
+    "turns": 17,
+    "outcome": "success",
+    "seed": "100001"
+   },
+   {
+    "task": "handover_mic",
+    "ep": 0,
+    "turns": 45,
+    "outcome": "failure",
+    "seed": "100000"
+   },
+   {
+    "task": "handover_mic",
+    "ep": 3,
+    "turns": 13,
+    "outcome": "failure",
+    "seed": "100004"
+   },
+   {
+    "task": "handover_mic",
+    "ep": 7,
+    "turns": 10,
+    "outcome": "failure",
+    "seed": "100008"
+   },
+   {
+    "task": "handover_mic",
+    "ep": 1,
+    "turns": 43,
+    "outcome": "success",
+    "seed": "100002"
+   },
+   {
+    "task": "shake_bottle_horizontally",
+    "ep": 2,
+    "turns": 12,
+    "outcome": "failure",
+    "seed": "100003"
+   },
+   {
+    "task": "shake_bottle_horizontally",
+    "ep": 0,
+    "turns": 17,
+    "outcome": "success",
+    "seed": "100001"
+   }
+  ]
+ }
+]

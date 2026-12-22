@@ -1,0 +1,31 @@
+{
+  "task": "pick_diverse_bottles",
+  "errors": [],
+  "reasoning_tokens": [
+    2714,
+    2578,
+    2056,
+    4910,
+    4175,
+    3801,
+    5186,
+    3428,
+    604,
+    1038,
+    2811,
+    2360,
+    7679,
+    7425,
+    7678,
+    7680,
+    7678,
+    7677
+  ],
+  "traffic_types": [
+    "ON_DEMAND"
+  ],
+  "site_success": 0,
+  "run_success": 1,
+  "reproduction_validated": false,
+  "note": "A smoke run checks conditions. Success-rate reproduction needs the chosen tasks' full ten episodes."
+}

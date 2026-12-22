@@ -1,0 +1,20 @@
+task                        run   site  agree  turns run/site  ended
+adjust_bottle             10/10   7/10   7/10            8/16  {'success': 10}
+click_bell                10/10  10/10  10/10            5/10  {'success': 10}
+handover_block             1/10   2/10   9/10           36/39  {'success': 1, 'max_turns': 7, 'object_fell': 2}
+lift_pot                   0/10   0/10  10/10           30/36  {'max_turns': 5, 'object_fell': 5}
+move_can_pot               6/10   8/10   6/10           13/15  {'object_fell': 3, 'success': 6, 'max_turns': 1}
+open_laptop                5/10   3/10   4/10           28/34  {'success': 5, 'max_turns': 5}
+place_a2b_right            8/10   9/10   7/10            9/12  {'object_fell': 2, 'success': 8}
+place_empty_cup            6/10   7/10   7/10           23/18  {'success': 6, 'max_turns': 3, 'object_fell': 1}
+place_fan                  2/10   4/10   4/10           26/22  {'object_fell': 4, 'max_turns': 4, 'success': 2}
+place_object_stand         9/10   6/10   5/10           17/17  {'success': 9, 'object_fell': 1}
+
+100 episodes: run 57.0%, site 56.0%, difference +1.0% (95% interval -12.7% to +14.7%) -> consistent with the site
+episode agreement 69.0%
+
+calls 1967 (answered 1967, failed attempts 0), traffic {'ON_DEMAND_FLEX': 1967}
+tokens: input 54.1M (cached 62%), output 8.44M (reasoning 8.01M, reply 0.43M)
+cut off by the token budget: 48 replies
+call time: median 49.7s, 90th percentile 87.0s
+rough cost (flex): $24.78; check the GCP bill for the real amount

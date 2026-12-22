@@ -1,0 +1,149 @@
+{
+ "taxonomy": [
+  {
+   "cause": "1. Approach collision knocks the object over or off the table before any stable grasp (analyst label collision_knockover, pre-grasp)",
+   "eval_count": 17,
+   "dev_count": 0,
+   "tasks": "lift_pot 5 (e1,e2,e3,e5,e7), handover_block 6 (e1,e2,e4,e5,e7,e9), place_fan 2 (e0,e5), place_empty_cup 1 (e2), move_can_pot 3 (e0,e2,e8)",
+   "mechanism": "The arm moves near an upright, tall or unstable object, and the planner ignores the object. Four motion patterns do it: (a) an in-place orientation snap within about 8 cm ('point down', 'rotate yaw +55', 'home' then demo roll -75); (b) a vertical descent onto a handle or rim whose position was misread by 3-7 cm; (c) a yawed diagonal approach into the upper half of a 20 cm block (it tips at about 17 deg); (d) advancing again after each empty close. The topple is effectively terminal: no toppled block, fan or pot was ever stood back up in any trace. 20 of the 29 eval topples happened by turn 10.",
+   "example_episodes": "handover e1 t4: 'rotate yaw +55' with the fingertips about 7 cm from the block, block lying at t5 (I checked this). lift_pot e2 t5: z-4.5 onto the left handle gave 40 deg tilt, pot gone at t6. fan e0 t2: a single 'point down' above the fan knocked it over. can e0 t9: 'home' plus demo 'roll -75' tipped the can."
+  },
+  {
+   "cause": "2. Grasp-point or grasp-pose error causing an empty-close loop or a knock on close (analyst labels localization_error and grasp_pose_error merged)",
+   "eval_count": 14,
+   "dev_count": 1,
+   "tasks": "lift_pot 5 (e0,e4,e6,e8,e9), place_fan 3 (e4,e7,e8), place_object_stand 1 (e7), open_laptop 3 (e3,e5,e8), place_empty_cup 1 (e1), move_can_pot 1 (e7); dev open_laptop 25",
+   "mechanism": "Two kinds of error. Metric errors of 2-7 cm: pot handle radius under-estimated (8-11 vs 12.5 cm); a y bias of about +4 cm from reading tall objects against the table-height grid; laptop-edge depth errors of 2-5 cm. Orientation errors copied from the demo: the laptop right-arm pitch +60 approach comes from +x, 75-100 deg off the lid facing; fan finger axis 28-53 deg off the face normal; can roll -70. After an empty close Gemini jitters ±1-3 cm around the same wrong spot with drifting estimates and never searches systematically (lift_pot e8: 25 left closes; laptop e3: 19 empty closes in a row).",
+   "example_episodes": "lift_pot e8: the right handle was held from t6 while the left made 24 empty closes; the t9 top camera shows the left loop about 4-5 cm in -y of the L marker (I checked this). laptop e3: closes at a corner with approach -x (opening 0.32 'thick clamp', slipped). can e7: demo roll, top-edge grasp at 0.78, can flung off the table."
+  },
+  {
+   "cause": "3. Placement or final-orientation error after a successful grasp",
+   "eval_count": 5,
+   "dev_count": 1,
+   "tasks": "handover_block 3 (e3,e6,e8), place_fan 2 (e1,e3); dev place_fan 25",
+   "mechanism": "The object reached the target, but one of two things went wrong. (a) The last 3-4 cm was missed: the pad or mat estimate drifted 2-9 cm while occluded, the held-object offset was not compensated, or there was an arithmetic slip (handover e8 moved +1 instead of +5.4). (b) The wrong facing was produced: the demo's 'rotate yaw -90' was copied regardless of how the grasped fan faced. Then a corrective regrasp of the placed object knocked it over.",
+   "example_episodes": "fan e3: released 0.7/0.9 cm from the mat centre, upright, facing +97 deg instead of -90. Gemini had said 'facing -x' at t3 and planned '+90' in its t4 memory, then sent '-90' at t5 (I checked this). handover e6: upright on the pad but 4.3/4.3 cm off, then a 9.5 cm forward sweep knocked it over."
+  },
+  {
+   "cause": "4. Hidden or misread success condition, or wrong target identity (goal_misunderstanding; includes the laptop wrong-arm cases that analysts filed as localization)",
+   "eval_count": 3,
+   "dev_count": 3,
+   "tasks": "open_laptop e4 and e9, place_empty_cup e5; dev open_laptop 24 and 27, place_fan 27",
+   "mechanism": "open_laptop seems to require the arm on the side the opening edge faces (yaw<90 left, >90 right), still in contact with the lid. The demo note 'choose arm by x' contradicts this. My recount over all 30 open_laptop traces: 9/9 successes used the yaw-rule arm and 14/14 opposite-arm runs failed. In e9 and dev24 the lid was open past vertical with the arms home and no success (images checked). place_fan requires facing -y even when the instruction omits it (3 of 15 instructions do). In cup e5 Gemini swapped the occluded round coaster for a square board that also looks 'wooden', with the cup 0.9 cm from success (I checked this).",
+   "example_episodes": "laptop e9 t13 and dev24 t24: lid open, no success. cup e5 t14: cup at (-1,-15) vs coaster (-2,-16), then carried 35 cm to the board. dev laptop 27: correct diagnosis at t10, reversed at t11, 21 turns lost."
+  },
+  {
+   "cause": "5. Harness or simulator artifact decides the episode",
+   "eval_count": 3,
+   "dev_count": 0,
+   "tasks": "place_a2b_right e0 and e5 (object ejected off the table by the first close), place_empty_cup e6 (rim pinch reported as empty)",
+   "mechanism": "(a) A close that misses on a dome or thin bar launches the object 27-48 cm, and object_fell ends the episode in 3-4 turns, whereas the successful runs recovered from ordinary empty closes. (b) env.py:786 reports 'nothing between them' for any opening ≤0.08. Cup-rim and pot-wire grasps read 0.04-0.08, so Gemini opened a gripper whose cup was lifted 7.7 cm and upright (cup e6 t11, checked).",
+   "example_episodes": "cup e6 t10: closed at 0.069, reported 'nothing'; at t11 the TRUE cup z was 81 vs 73.3 at the start and the gripper was opened. a2b e5: the stapler went from (-2,-16,72) to (11,-63,51) after one close."
+  },
+  {
+   "cause": "6. Grasp slip, or the object swinging in the grip during carry or rotation",
+   "eval_count": 1,
+   "dev_count": 1,
+   "tasks": "place_fan e2; dev place_fan 26",
+   "mechanism": "A rim grasp 23 deg off the face normal, or a combined lift+move+rotate, let the fan swing out of line (opening 0.27→0.10 and 0.48→0.29). Gemini then released by gripper position while the fan hung 7-13 cm away.",
+   "example_episodes": "fan e2 t5: fan hanging sideways 13 cm from the gripper, then opened. dev26 t5: released 5.7 cm off the mat."
+  },
+  {
+   "cause": "7. Reachability: the planner rejects the chosen approach pose",
+   "eval_count": 0,
+   "dev_count": 1,
+   "tasks": "dev open_laptop 28",
+   "mechanism": "Right edge and right direction, but a horizontal 'point forward' approach that the planner never brought below table+8 (24 planner failures).",
+   "example_episodes": "dev laptop 28 t2: 'move z -14' failed with no motion. The same scene succeeded in 3 turns in two relay variants."
+  },
+  {
+   "cause": "[cross-cutting, overlaps rows 1-7] Object irreversibly lost (tilt >45 deg from its start pose, or off the table)",
+   "eval_count": 35,
+   "dev_count": 3,
+   "tasks": "29 eval toppled (all 9 handover; 7/8 fan; 5/10 lift_pot; 3/4 cup; 3/4 can; stand e7; a2b e5) plus 6 fell without a prior topple (lift_pot e1/e2, a2b e0, cup e5, fan e5, can e7); dev fan 25/26/27",
+   "mechanism": "Whatever the upstream cause, most failures end in a toppled or ejected object that the robot cannot recover. Only 1 tipped cup was ever uprighted (cup e3, a success), and 0 blocks, fans or pots. Computed from logged quaternions and object z.",
+   "example_episodes": "handover e9: tilt 123 deg at t6, Gemini called it 'standing upright' until t14. fan e1: lying from t16, then 30 turns of rim-height grasps."
+  },
+  {
+   "cause": "[cross-cutting] Object never lost; budget burned in a repeat loop",
+   "eval_count": 8,
+   "dev_count": 4,
+   "tasks": "lift_pot e4/e8/e9, open_laptop e3/e4/e5/e8/e9; dev open_laptop 24/25/27/28",
+   "mechanism": "The object stays intact, but Gemini repeats the same grasp, edge or arm with 1-3 cm nudges: 117 empty-close turns and 45 planner-failure turns across the 8 eval episodes. It never switches strategy (other edge, other arm, systematic search).",
+   "example_episodes": "lift_pot e8: 24 empty left closes. laptop e4: 15/15 empty closes on the wrong (right-side) edge with the wrong arm."
+  },
+  {
+   "cause": "[cross-cutting] Demo numbers or demo arm note copied without adapting to the scene",
+   "eval_count": 18,
+   "dev_count": 3,
+   "tasks": "lift_pot e0,e1,e3,e4,e5,e8; place_fan e1,e2,e3,e4; open_laptop e3,e4,e8,e9; move_can_pot e0,e2,e7,e8; dev laptop 24,27, fan 26 (approximate, from analyst stories)",
+   "mechanism": "Fan 'rotate yaw -90' was used in 9 of 9 held-fan turns and is correct only if the fan faces +x. Can 'roll -70..-75': across all 30 move_can_pot runs, 11 of the 15 runs where the roll executed failed, and 0 of the 15 without it failed (my recount). Laptop right-arm pitch +60. The 'arm by x' note. Pot handle x copied from the demo.",
+   "example_episodes": "fan e3 t5; can e8 t2; laptop e4 t1"
+  },
+  {
+   "cause": "[cross-cutting] Correct information overridden: Gemini drops its own earlier correct judgment or contradicts correct harness text",
+   "eval_count": 6,
+   "dev_count": 1,
+   "tasks": "handover e1,e3,e4,e6 (6 releases of a held block at z 98-107 while the prompt said 'still holding it' at opening 0.65); fan e3 (own facing); cup e5 (own coaster identity); dev laptop 27 (own edge/arm diagnosis)",
+   "mechanism": "Gemini's judgments are not carried between turns as binding facts, and the oblique overview creates illusions: the lifted 20 cm block looks as if it stands on the table behind (handover e6 t9 image, checked).",
+   "example_episodes": "handover e6 t9: 'block standing on the table … not grasped' while TRUE z was 97 and opening 0.65; Gemini opened."
+  },
+  {
+   "cause": "[cross-cutting] Misleading harness feedback",
+   "eval_count": 3,
+   "dev_count": 2,
+   "tasks": "lift_pot e4 (false 'LOST' at opening 0.04), lift_pot e8 (wire hold at 0.08 reported 'nothing'), cup e6; dev laptop 25 and 28",
+   "mechanism": "Close thresholds are tuned for thick objects (>0.08 held, ≤0.05 LOST). Any gripper command <0.5 is treated as a close, so the partial open 'gripper 0.40' reports 'something is between them' (env.py:786; seen in lift_pot e8 t7 and dev laptop 25/28). Parse errors cost turns: 48 eval failed-episode turns.",
+   "example_episodes": "lift_pot e4 t23: pot raised 10 cm, tilt 1.8 deg, harness said LOST, Gemini lowered it (checked). Success had not fired either, so the label did not cost the success by itself."
+  }
+ ],
+ "turn_sinks": "Scale: eval baseline 57/100. The 43 failed eval episodes use 1353 turns, which is 69% of all 1967 eval turns (31.5 turns per failure vs 10.8 per success). The 7 dev failures use 290 turns. Analysts' own wasted-turn estimates: eval 982/1353 (73%), dev 233/290 (80%).\n\nWhere those turns go, eval failures (computed from traces; categories overlap):\n(1) After an irreversible topple: 659 turns (49%) in 29 toppled episodes (handover 253, fan 191, cup 109, lift_pot 71, can 33). 20 of 29 topples happened by turn 10, so most failures are decided early and then run another 30-40 turns. Dev: 74 turns (3 fan episodes).\n(2) Empty closes: 324 of 397 closes were empty (82%), in 310 turns (23%). Successes also had 44% empty closes (64/145), so an empty-close count alone is not a death signal. The memory note says a blind cap at 5 cost 3 dev successes.\n(3) Planner failures: 243 failed commands in 207 turns (15%). The worst were handover e5 (26 turns) and e9 (17), lift_pot e3 (12), and dev laptop 28 (18) and 27 (13), mostly aiming at objects that had been pushed out of reach.\n(4) Never-lost repeat loops: 8 eval episodes, 360 turns (lift_pot e4/e8/e9 and laptop e3/e4/e5/e8/e9), including 117 empty-close turns. Dev: the 4 laptop failures, 180 turns.\n(5) Parse errors: 48 turns (3.5%). Laptop e5 lost 8 and handover e9 lost 5. Dev: 7.\n(6) Smaller sinks: handover false 'empty' releases plus regrasps (6 releases, about 10-15 turns); goal drift after the harness tip 'z≥95 or |x|≥20' (handover e4/e8, about 9 turns); placed-then-regrasped objects (fan e1/e3, dev25).\n\nImplication for cost and time: a reliable dead-state signal (a toppled block, fan, pot or can) that stops the episode 2 turns after the topple would remove about 500 eval turns (550 post-topple turns in 26 non-cup episodes minus detection latency). That is roughly a quarter of all eval Gemini calls, with no loss of success, provided false positives are near zero.",
+ "insertion_points": [
+  {
+   "name": "1. Object-pose monitor: 'is the object still standing as it was?' after contact turns, with hand-back and a stop for dead states",
+   "judgment": "Yes/no with P(yes): 'Is the <object from the instruction> knocked over, i.e. lying on its side or tilted, instead of standing as it did at the start?' Optional second question: 'Is the <object> still on the table?' Code asks it only after a turn in which a gripper came within about 10 cm of the stored object estimate, a close was empty, or a planner move ended partway. On a positive, code writes 'OBJECT TOPPLED at turn N' into Gemini's state block. For cups it adds the recovery that worked once (body grasp, pitch 90, place). For block, fan, pot and can, where 0 recoveries appear in any trace, it stops after 2 consecutive positives, or 1 positive plus Gemini agreement. Only for tasks whose start pose is the required pose; not adjust_bottle.",
+   "inputs": "top_camera first: a lying 6×6×20 block shows a long rectangle instead of a square (handover e9 t6, checked). Also agent_camera, the object name, and optionally a crop around Gemini's last estimate projected by code.",
+   "who_else": "Code cannot see object pose. Its proxies work only after a grasp (a lying cup is grasped at table+3.6 vs +8-9 upright) or for a single colour (red-blob aspect ratio). Gemini sees the images but missed lying objects for 4-8 turns (handover e1, e4, e9), placed lying cups as if upright 7 times (cup e1, e2) and flip-flopped in can e2. Re-asking Gemini costs a full call (about $0.036, 20-30 s) vs Clef at $0.0007 and 2.5 s. This is a coarse, recurring, image-only event check, which is the kind of judgment the fast model is suited to.",
+   "episodes_addressed": "Eval toppled: all 9 handover; fan e0-e4, e7, e8; lift_pot e0, e3, e5, e6, e7; cup e1, e2, e6; can e0, e2, e8; stand e7; a2b e5. Dev: fan 25, 26, 27. Possible rescues: cup e1 and e2 (uprighting hint), maybe lift_pot e5 (retreat at 49 deg tilt before the jammed closes).",
+   "potential": "Successes: +0 to +2 eval, only cups, and uncertain. Turns: about 500 of the 1353 failed-eval turns (about 25% of all eval Gemini calls) and about 70 of 290 dev turns. Main risk: a false stop kills a success. With about 10 checks per successful episode, the per-check FPR must be ≤0.5% or require confirmation.",
+   "feasibility": "medium",
+   "feasibility_reason": "This is a large, salient, discrete change, unlike the 2 cm checks where Clef scored AUC 0.50/0.63. But it is unmeasured on Clef, confidence is uncalibrated, and right after contact the object is often under the forearm (fan e0/e5). The top-view footprint should work for block, fan, cup and can; it is weaker for the pot.",
+   "how_to_test": "Offline, with no new sim runs. Label every logged turn of the 120 baseline and 80 dev relay episodes by quaternion tilt relative to the start: upright <15 deg, toppled >60 deg, gone if z<55, skip in between. Ask Clef, and Flash-Lite as a reference, with agent+top images. Report AUC and TPR at FPR ≤0.5% per task, plus how often Gemini's scene text called a toppled object upright. Only if TPR ≥70% at that FPR: run a dev A/B (seeds 24-49) of baseline+monitor vs baseline, measuring success, Gemini calls/ep, $/ep and false stops."
+  },
+  {
+   "name": "2. Commitment arbiter for static facts (target identity, opening side, fan facing), triggered by code-detected contradictions",
+   "judgment": "A multiple-choice question over code-drawn numbered markers on the last unoccluded image, for example: 'Which numbered marker is on the <instruction noun> (small drink-protecting wooden coaster)?', 'Which numbered side of the laptop shows the gap where the lid separates from the base?', 'On which numbered side of the fan is the round front grille?' It is asked only when Gemini's structured estimate of a not-yet-touched object jumps more than 8 cm, or its stated side or facing changes. The answer is stored and shown to Gemini as a fixed fact. Code then derives the commands: the arm from the edge side, and the rotation sign from the facing and the finger axis.",
+   "inputs": "top_camera and agent_camera from turn 1, or the last turn the object was unoccluded; markers at Gemini's old and new positions, or at 4 edge midpoints or sides; Gemini's object table emitted as a structured field.",
+   "who_else": "Code alone detects the contradiction and can simply keep the first or most frequent estimate. Test that first, because it already covers cup e5 (correct coaster 11 times before the swap) and fan e3 (Gemini said 'facing -x' at t3 and planned +90 at t4, then sent the demo's -90 at t5). The fast model is a cheap independent tiebreaker only when Gemini's own history is split: laptop dev27 reversed a correct diagnosis, and laptop e8 flip-flopped 5 times. Gemini could arbitrate, but at full cost.",
+   "episodes_addressed": "Eval: cup e5, fan e3 (and e1), laptop e8. Dev: laptop 27, fan 27 (the t11 'distractor' hallucination; avoids removing the fan, but no success without the hidden facing rule).",
+   "potential": "+1 to +2 eval (cup e5 was 0.9 cm from success while held; fan e3 had a perfect position with only the facing wrong) and +0 to 1 dev; about 30-40 turns. Most of the gain comes from structured memory plus code arithmetic. The fast model's own share is the tiebreak, maybe 0-1 success.",
+   "feasibility": "medium",
+   "feasibility_reason": "Identity among numbered markers is the format measured at about Gemini's accuracy, and identity is semantic, not metric. Laptop side and fan facing are orientation readings: unmeasured, and close to the direction judgments where Clef was near chance. The fan grille is clearly visible at turn 1 in eval 3 but tiny once the fan is placed (t7 agent view).",
+   "how_to_test": "Offline. (a) Identity: turn 1 of all 120 baseline episodes, markers on the target plus 1-3 other objects, accuracy vs truth. (b) Laptop: 30 open_laptop turn-1 images, 4 numbered edge midpoints, label from yaw. (c) Fan: 15 place_fan turn-1 images, 4 numbered sides, label from the fan quaternion. Separately replay Gemini's scene texts to measure how often 'keep first estimate' alone would have been right; adopt Clef only where it beats that rule."
+  },
+  {
+   "name": "3. Height-aware numbered candidates for metric targets (pot handles, block centre, mat/pad centre, laptop edge midpoint)",
+   "judgment": "'Which numbered point lies on the outer crossbar of the LEFT pot handle / the centre of the red block / the centre of the pink mat?' Choose among 9-15 points that code projects at the object's known height (handle at table+10, block top at table+17, mat at table plane) around Gemini's estimate.",
+   "inputs": "top_camera with code-projected candidates at 2 cm spacing; agent_camera as context.",
+   "who_else": "Clef's numbered-candidate accuracy was measured close to Gemini's, so any gain comes from the overlay removing parallax. Gemini reads tall objects against a table-height grid: pot y about +4 cm, block 5 cm. The same overlay can be shown to Gemini. For flat single-colour targets (mats, pad), code colour segmentation plus table-plane back-projection should beat both models. The fast model is worth it only as a cheap per-turn re-check after the gripper has moved.",
+   "episodes_addressed": "lift_pot e0, e6, e8, e9 (e8's left loop is visibly 4-5 cm in -y in the top view, checked); handover e4, e9 (block x 5-7 cm off); fan e4, e8; stand e7; pad/mat in handover e6, e8 and dev fan 25.",
+   "potential": "0-3 eval successes, highly uncertain. lift_pot (0/10 here, 0/10 on RoboDawn) also needs approach, yaw and synchronous two-arm lift fixes even with perfect handle points.",
+   "feasibility": "low",
+   "feasibility_reason": "Measured accuracy is only Gemini-level. 2 cm spacing is at the edge of usefulness for 3 cm tolerances. Pre-close checks of the result ('would closing grasp?' AUC 0.50, 'within 2 cm?' 0.63) cannot back it up.",
+   "how_to_test": "Offline A/B on turn-1 images: the same overlay given to Clef vs Gemini, and Gemini free-form, reporting cm error vs truth. Use Clef only if it is within about 0.5 cm of Gemini at about 1/50 the cost."
+  },
+  {
+   "name": "4. Post-lift 'is it held?' confirmation (code first; the fast model only for the residue)",
+   "judgment": "'Is the <object> lifted off the table and hanging from the <arm> gripper?' (yes/no), asked only when the code signal is ambiguous after a 3 cm test lift.",
+   "inputs": "agent_camera before and after the test lift, wrist camera.",
+   "who_else": "Code covers nearly all of it. (1) Treat 0.03-0.12 after a close on a thin wall or wire as 'possibly holding', not 'nothing' (cup rims read 0.06-0.08, pot wires 0.04-0.10; truly empty closes read about 0.00). (2) Add an automatic 3 cm test lift. (3) Refuse 'open' more than 8 cm above the grasp height while the tracker says holding and the other arm is not closed on the object; this catches all 6 handover false releases at z 98-107. (4) Stop reporting partial opens (<0.5) as grasps. A VLM check is untrustworthy here because the image itself fooled Gemini: the held block looks as if it stands on the table.",
+   "episodes_addressed": "cup e6 (likely +1 by code); handover e1, e3, e4, e6 (turns only); lift_pot e4 t23 (false LOST; success had not fired anyway); lift_pot e8 (0.08 hold reported empty); dev laptop 25 and 28 (false 'something between').",
+   "potential": "Fast-model share about 0. Code share: about +1 eval success and about 15-20 turns.",
+   "feasibility": "low",
+   "feasibility_reason": "Low as a decision-model task, because deterministic signals already exist and the image cue misleads VLMs.",
+   "how_to_test": "Replay every close in all traces. Classify by post-close opening and the logged object z after the next lift, and measure the code rule's accuracy. Only test Clef on the residual ambiguous cases, if any remain."
+  }
+ ],
+ "not_addressable": "Most of the failure mass is outside what a fast decision model can supply, by the measurements given (direction choice near chance, 'would closing grasp' AUC 0.50, 'within 2 cm' AUC 0.63, candidates only Gemini-level, no coordinate output).\n\n(1) Pre-grasp knockovers: 17 eval primaries, and the main path to the 35/43 lost objects. A fast model can only report them afterwards. What would prevent them is code motion rules and macros:\n- orient at home or at a standoff of 10 cm or more;\n- forbid rotations within about 10 cm of the target estimate;\n- no vertical descent onto a handle or rim; reach handle height outside the pot and slide in along the axis;\n- lift before any lateral move near an object, and after an empty close open and lift straight up;\n- after any rotate failure, compare the reached approach vector with the intended one and use absolute presets instead of chained relative rolls;\n- rotate held objects in small steps.\n\n(2) Metric grasp-point and pose errors: 14 eval + 1 dev. What would fix them:\n- per-task priors (pot crossbar at 12.5 cm along the handle axis, z = table+10);\n- per-task orientation presets (down45 for cans: 15/15 no-roll runs succeeded);\n- an edge-pinch macro with a plan_only check for laptops;\n- guarded approach primitives that use the gripper opening as the sensor;\n- a capped systematic search after 2-3 empty closes instead of jitter;\n- colour segmentation for mats and pads;\n- possibly a better perception source, such as depth or segmentation images if the harness can expose them.\n'Mirror the grasped right handle through the pot centre' needs a good pot-centre estimate, which code does not have.\n\n(3) Hidden success conditions: 3 eval + 3 dev primaries, plus can |dy|<3.5 and the handover pad. Fix these with information, not perception: state the checker rules in the prompt or a task prior (laptop: opening-side arm and stay in contact; fan: face -y; can: same y as the pot, upright), and compute the arm from the edge side in code.\n\n(4) Harness and sim fixes:\n- thin-object close thresholds;\n- partial-open misreport;\n- 'LOST' at 0.05;\n- retry parse errors without spending a turn (48 eval turns);\n- a gentle, stepwise close to avoid ejection (a2b e0/e5);\n- remove the 'z≥95 or |x|≥20' tip that caused goal drift.\n\n(5) Carrying Gemini's own judgments: cup e5, fan e3, the dev27 laptop reversal, and the six handover false releases. This is the direct answer to the research question. Gemini emits structured facts (object table, facing, chosen edge and arm, holding state). Code freezes them, derives commands by arithmetic (fan rotation sign from facing and finger axis), and blocks contradictions unless new evidence arrives.\n\n(6) Dexterity and physics: fan swing and slip (fan e2, dev26), block pivoting in the grip (handover e3), uprighting lying objects, and lift_pot's two-arm synchronous lift. These need better grasp primitives and macros; neither model fixes them.\n\nRough size: these code and information fixes plausibly convert 8-14 of the 43 eval failures. That estimate is unverified; each item needs a dev run. The decision-model insertion points add only about 1-4 successes but could cut about 25% of eval Gemini calls.",
+ "doubts": "What I verified myself (view.py, image Reads, scripts under work/syn/):\n- lift_pot e4 t23: pot z 85.1, tilt 1.8 deg, LOST prompt, success False.\n- cup e6 t10/t11: rim pinch at 0.069 reported 'nothing'; the cup was lifted to z 81 and then dropped.\n- env.py:786 thresholds, including the partial-open bug.\n- The laptop arm rule over 30 traces (9/9, 14/14), and the lid open in the e9 t13 and dev24 t24 images.\n- fan e3: placed 1 cm from the mat centre facing +97 deg.\n- handover e1 t4: the yaw-rotation knockover.\n- handover e6 t9: the perspective illusion behind a false release.\n- lift_pot e8: the top-view handle offset.\n- cup e5 t14: the target swap, with the board visible at turn 1.\n- handover e9 t6: the lying block is salient in the top view.\n- can roll vs success over 30 runs.\n\nRejected or downgraded:\n1. lift_pot e8, 'mirroring the grasped right handle through the pot centre alone would have solved it': rejected. Code has no pot centre without an image estimate. left = 2c - r doubles any centre error, and Gemini's centre was 4.2 cm off in y.\n2. lift_pot e7, 'a 12.5 cm radius prior makes this miss impossible': downgraded to 'reduces it'. It still needs the pot centre and yaw.\n3. lift_pot e4, the implication that the false LOST label cost a success: rejected. The checker had not fired at t23 with the pot raised 10 cm and level, so grip placement was also wrong.\n4. move_can_pot, 'every time the demo roll executed, the episode failed': true only in the 10 eval runs (4/4). Across all 30 runs it was 11/15 failures with the roll vs 0/15 without. Still strong.\n5. place_fan, the decision model supplying the facing bit: downgraded for eval 3. Gemini already stated the correct facing at t3 and +90 at t4; the error was dropping its own judgment, which structured memory and code fix. Facing for eval 1 is an unmeasured orientation judgment; the turn-1 grille cue is visible but small.\n6. handover, any Clef 'is the block held?' check: rejected. The image itself misleads (checked), and code already has opening 0.65 plus 'still holding it'.\n7. cup e6, Clef 'cup lifted?' check: downgraded to code (opening signature plus an automatic test lift).\n8. Numbered-candidate localization (several analysts, 'partly'): downgraded to low. Measured accuracy is only Gemini-level, so any gain is from the overlay, which Gemini can also receive. Flat targets are better served by colour segmentation.\n9. Laptop 'which side faces' as a Clef 2/4-way question: downgraded. It is direction-like and unmeasured. The binding fix is stating the checker rule, and Gemini found the right edge itself (dev27 t10, dev28).\n10. The open_laptop checker definition (arm_tag plus 3 cm contact) is a strong hypothesis, not verified: the RoboTwin source is not checked out, and arm choice is confounded with approach geometry.\n11. cup e2, 'closing at turn 4 would likely have grasped': unverified (the analyst also said plausible).\n12. 'Push detection by red-blob tracking' and 'colour segmentation beats both models' (handover): plausible but untested; occlusion by the arm is common.\n13. Analyst primary labels: I moved laptop e4 and dev27 from localization_error to the hidden-condition / wrong-arm class, and kept the 'collision' vs 'localization' split as filed, although many knockovers trace back to a 3-7 cm localization bias.\n14. Unverified analyst numbers I relied on without checking: the per-episode pot and block estimate biases, the claim that 4 of 4 upright handovers succeeded, and the fan 'rim grasp aligns within 3 deg (8/8)' result.\n15. Pre-release 'is it upright on the pad?' gate (handover e3, fan): not ranked. The pad is occluded at release, and the 25 deg lean was foreshortened in the agent view."
+}

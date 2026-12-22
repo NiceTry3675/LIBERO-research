@@ -1,0 +1,42 @@
+{
+  "task": "place_shoe",
+  "errors": [],
+  "reasoning_tokens": [
+    2527,
+    4451,
+    1873,
+    869,
+    1784,
+    3215,
+    1869,
+    204,
+    3899,
+    3134,
+    7681,
+    2087,
+    5656,
+    6628,
+    5245,
+    247,
+    4536,
+    4648,
+    1282,
+    3040,
+    4381,
+    3158,
+    2188,
+    5948,
+    92,
+    7677,
+    5027,
+    7680,
+    3621
+  ],
+  "traffic_types": [
+    "ON_DEMAND"
+  ],
+  "site_success": 1,
+  "run_success": 1,
+  "reproduction_validated": false,
+  "note": "A smoke run checks conditions. Success-rate reproduction needs the chosen tasks' full ten episodes."
+}

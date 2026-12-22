@@ -1,0 +1,40 @@
+cost/ep standard {'B10': np.float64(0.496), 'B8': np.float64(0.787), 'other': 0.518} per turn 0.0257
+standard wall s/turn (B8 standard episodes) 53.7
+
+Per arm: Vertex USD (standard; x0.9 with --prompt-cache), episode-hours, hours on 2 L4 VMs (6 workers)
+  N=80: $63 (cache $57); 36 episode-h; 6.8 h on 2 VMs; Colab 21 units
+  N=100: $50 (cache $45); 29 episode-h; 5.6 h on 2 VMs; Colab 17 units
+  N=180: $113 (cache $101); 65 episode-h; 12.4 h on 2 VMs; Colab 38 units
+  N=260: $154 (cache $139); 90 episode-h; 17.0 h on 2 VMs; Colab 52 units
+  N=400: $227 (cache $204); 132 episode-h; 25.0 h on 2 VMs; Colab 77 units
+
+Designs (all arms run fresh; subtract one arm where an existing baseline is reused: N<=180)
+  2-arm N=80: episodes 160, Vertex $126 (cache $113), 14 h on 2 L4 VMs / 7 h on 4 VMs (quota risk), Colab ~42 units
+  2-arm N=100: episodes 200, Vertex $99 (cache $89), 11 h on 2 L4 VMs / 6 h on 4 VMs (quota risk), Colab ~34 units
+  2-arm N=180: episodes 360, Vertex $225 (cache $203), 25 h on 2 L4 VMs / 12 h on 4 VMs (quota risk), Colab ~76 units
+  2-arm N=260: episodes 520, Vertex $308 (cache $277), 34 h on 2 L4 VMs / 17 h on 4 VMs (quota risk), Colab ~105 units
+  2-arm N=400: episodes 800, Vertex $453 (cache $408), 50 h on 2 L4 VMs / 25 h on 4 VMs (quota risk), Colab ~154 units
+  3-arm N=80: episodes 240, Vertex $189 (cache $170), 21 h on 2 L4 VMs / 10 h on 4 VMs (quota risk), Colab ~63 units
+  3-arm N=100: episodes 300, Vertex $149 (cache $134), 17 h on 2 L4 VMs / 8 h on 4 VMs (quota risk), Colab ~51 units
+  3-arm N=180: episodes 540, Vertex $338 (cache $304), 37 h on 2 L4 VMs / 19 h on 4 VMs (quota risk), Colab ~115 units
+  3-arm N=260: episodes 780, Vertex $462 (cache $416), 51 h on 2 L4 VMs / 25 h on 4 VMs (quota risk), Colab ~157 units
+  3-arm N=400: episodes 1200, Vertex $680 (cache $612), 75 h on 2 L4 VMs / 37 h on 4 VMs (quota risk), Colab ~231 units
+
+Non-inferiority (true diff 0, psi 0.40, one-sided 0.025): N per arm for 80% power / power at N
+  margin 5pp: N=1256; 80: 0.11, 100: 0.12, 180: 0.18, 260: 0.25, 400: 0.35
+  margin 10pp: N=314; 80: 0.29, 100: 0.35, 180: 0.56, 260: 0.72, 400: 0.89
+  margin 15pp: N=140; 80: 0.56, 100: 0.66, 180: 0.89, 260: 0.97, 400: 1.00
+  95% CI half-width of the paired success difference at psi 0.40: N=80: +-13.9pp, N=100: +-12.4pp, N=180: +-9.2pp, N=260: +-7.7pp, N=400: +-6.2pp
+
+Efficiency on successes: minimum detectable reduction in Gemini calls per successful episode (80%, two-sided 0.05)
+  N=80: both-success pairs ~17 -> 39% reduction; task-stratified over all successes (~33/arm) -> 32%
+  N=100: both-success pairs ~41 -> 27% reduction; task-stratified over all successes (~57/arm) -> 25%
+  N=180: both-success pairs ~58 -> 24% reduction; task-stratified over all successes (~90/arm) -> 21%
+  N=260: both-success pairs ~94 -> 19% reduction; task-stratified over all successes (~145/arm) -> 17%
+  N=400: both-success pairs ~157 -> 15% reduction; task-stratified over all successes (~242/arm) -> 13%
+  power for a true 10% / 15% / 25% reduction (paired both-success):
+    N=80: 10%: 0.09, 15%: 0.15, 25%: 0.37
+    N=100: 10%: 0.15, 15%: 0.30, 25%: 0.71
+    N=180: 10%: 0.19, 15%: 0.40, 25%: 0.85
+    N=260: 10%: 0.29, 15%: 0.58, 25%: 0.97
+    N=400: 10%: 0.44, 15%: 0.80, 25%: 1.00

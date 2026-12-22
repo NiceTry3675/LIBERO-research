@@ -1,0 +1,12 @@
+task                        run   site  agree  turns run/site  ended
+adjust_bottle              1/1    1/1    1/1             5/10  {'success': 1}
+place_empty_cup            1/1    1/1    1/1              9/5  {'success': 1}
+
+2 episodes: run 100.0%, site 100.0%, difference +0.0% (95% interval +0.0% to +0.0%) -> consistent with the site
+episode agreement 100.0%
+
+calls 14 (answered 14, failed attempts 0), traffic {'ON_DEMAND': 14}
+tokens: input 0.3M (cached 62%), output 0.06M (reasoning 0.06M, reply 0.00M)
+cut off by the token budget: 0 replies
+call time: median 38.8s, 90th percentile 63.5s
+rough cost (standard): $0.33; check the GCP bill for the real amount

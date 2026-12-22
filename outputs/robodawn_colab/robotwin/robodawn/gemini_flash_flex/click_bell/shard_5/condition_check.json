@@ -1,0 +1,41 @@
+{
+  "task": "click_bell",
+  "errors": [],
+  "reasoning_tokens": [
+    2927,
+    6074,
+    7677,
+    2531,
+    5033,
+    1353,
+    1251,
+    2087,
+    2878,
+    1626,
+    1954,
+    4382,
+    2011,
+    3011,
+    991,
+    7383,
+    1095,
+    2153,
+    4784,
+    4088,
+    3146,
+    895,
+    1453,
+    1340,
+    3312,
+    2447,
+    1969,
+    2827
+  ],
+  "traffic_types": [
+    "ON_DEMAND_FLEX"
+  ],
+  "site_success": 5,
+  "run_success": 5,
+  "reproduction_validated": false,
+  "note": "A smoke run checks conditions. Success-rate reproduction needs the chosen tasks' full ten episodes."
+}

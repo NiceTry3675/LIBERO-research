@@ -1,0 +1,1 @@
+{"key": "a995ead5957f07186319439c3a4e5442b08c1a38", "result": {"answers": {"which": {"type": "choice", "choice": "none", "probabilities": {"T1": 0.0406, "T2": 0.0996, "T3": 0.0502, "none": 0.8096}, "confidence": 0.5593}}, "usage": {"input_tokens": 478, "output_tokens": 0}, "latency": 0.626694917678833}}

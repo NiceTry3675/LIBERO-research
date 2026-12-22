@@ -1,0 +1,39 @@
+{
+  "task": "place_dual_shoes",
+  "errors": [],
+  "reasoning_tokens": [
+    3507,
+    3412,
+    2458,
+    3648,
+    2783,
+    2167,
+    1646,
+    1996,
+    1722,
+    1619,
+    1645,
+    2521,
+    1335,
+    7680,
+    961,
+    3283,
+    7677,
+    7664,
+    4198,
+    7680,
+    7678,
+    7677,
+    5262,
+    7679,
+    7676,
+    5788
+  ],
+  "traffic_types": [
+    "ON_DEMAND"
+  ],
+  "site_success": 0,
+  "run_success": 1,
+  "reproduction_validated": false,
+  "note": "A smoke run checks conditions. Success-rate reproduction needs the chosen tasks' full ten episodes."
+}

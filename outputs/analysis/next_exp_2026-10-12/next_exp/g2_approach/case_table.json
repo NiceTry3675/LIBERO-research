@@ -1,0 +1,287 @@
+{
+ "cases27": [
+  {
+   "case": "place_bread_basket#3",
+   "coded": "collision_risk possible@7",
+   "category": "D",
+   "evidence": "t7 right descent onto bread 2: real depth occluded (unknown 0.25) -> flagged only with memory (new pen 3.7); the run's decisive basket launch came from the left lift with open fingers pressed on the basket wall (unknown 0.70, upward motion, not flagged); solver-dependent",
+   "code_correction": "close the left fingers before lifting out of the basket; re-centre the right on the bread blob",
+   "gemini_recovery": "coder: two separate warnings needed; contact outcome solver-dependent"
+  },
+  {
+   "case": "place_bread_basket#5",
+   "coded": "alignment likely@9",
+   "category": "A",
+   "evidence": "t9 'move z -2.5' new pen 2.2 cm (finger lands on the flat bread edge); pre-close: bread footprint centroid 3.8 cm along -f, 2.6 cm along n; occupancy partial (319)",
+   "code_correction": "shift ~3-4 cm toward the blob centroid before descending",
+   "gemini_recovery": "likely (coder: similar breads grasped first-close in e08/e09)"
+  },
+  {
+   "case": "place_bread_basket#9",
+   "coded": "collision+alignment possible@2",
+   "category": "A",
+   "evidence": "t2 'move z -10.5' new pen 2.5 cm (+x finger on the bun)",
+   "code_correction": "re-centre ~6 cm +x on the bun blob, then descend",
+   "gemini_recovery": "possible (Gemini later grasped/placed the loaf first try)"
+  },
+  {
+   "case": "place_dual_shoes#3",
+   "coded": "collision+alignment possible@3",
+   "category": "A",
+   "evidence": "t3 'move z -10' new pen 1.1 cm (thin margin), 4.4 cm across the shoe",
+   "code_correction": "re-centre 4.4 cm across before descending",
+   "gemini_recovery": "possible (later facing flip-flops)"
+  },
+  {
+   "case": "place_dual_shoes#4",
+   "coded": "alignment possible@5",
+   "category": "A",
+   "evidence": "t3 descent new pen 7.3 (pushed shoe 6 cm); t5 left close: zero depth points in the closing volume, nearest object 5 cm away -> empty predicted",
+   "code_correction": "give the depth centroid (shoe 8.7 cm to +x) instead of Gemini's biased estimate",
+   "gemini_recovery": "possible; a numeric location directly counters the 3-10 cm bias that empty-close feedback did not fix"
+  },
+  {
+   "case": "place_dual_shoes#5",
+   "coded": "collision possible@6 / alignment possible@9",
+   "category": "A_proxy",
+   "evidence": "t6 'rotate yaw -90' of the closed gripper beside the shoe: new pen 2.3 (start already touching 1.5); the following open puts the fingers 5.0 cm into the shoe",
+   "code_correction": "lift 5+ cm before rotating/opening; later closes 6-11 cm off -> empty predicted",
+   "gemini_recovery": "possible (estimates anchored ~4 cm off for 15 turns; depth numbers would fix that)"
+  },
+  {
+   "case": "place_dual_shoes#6",
+   "coded": "alignment possible@9",
+   "category": "D",
+   "evidence": "proxy: t9 left grasp 5.0 cm along the shoe's long axis (right shoe at 3.0 held); grasp held at close, slipped on lift",
+   "code_correction": "grasp nearer the long-axis centre",
+   "gemini_recovery": "possible; whether 5 cm off slips is physics, rule untested"
+  },
+  {
+   "case": "place_dual_shoes#7",
+   "coded": "collision+alignment possible@4",
+   "category": "A_mem",
+   "evidence": "t4 right 'move z -10': shoe toe hidden under the hovering arm (no-memory new pen undefined); memory fill 3.4 cm",
+   "code_correction": "re-centre ~7.6 cm +y (use down45 for y>0)",
+   "gemini_recovery": "possible (refusal note already in prompt)"
+  },
+  {
+   "case": "place_dual_shoes#9",
+   "coded": "collision+alignment possible@3",
+   "category": "A",
+   "evidence": "t3 'move z -10' new pen 6.5 cm, 5.9 cm across the shoe",
+   "code_correction": "re-centre 5.9 cm",
+   "gemini_recovery": "possible"
+  },
+  {
+   "case": "place_object_scale#0",
+   "coded": "alignment possible@24 (decisive placement@10)",
+   "category": "D",
+   "evidence": "proxy closes t24-t42: bell centroid 2.3-3.6 cm off along the pad-width axis with the bell partly inside the closing volume; offset rule has poor precision (36-57% false flags on successful grasps)",
+   "code_correction": "re-centre on the bell blob; decisive placement offset (9 cm) is a depth placement check",
+   "gemini_recovery": "possible; placement still needed"
+  },
+  {
+   "case": "place_object_scale#5",
+   "coded": "alignment possible@4 (decisive placement@7)",
+   "category": "code_place",
+   "evidence": "proxy: t4 grasp with the stapler near one finger (footprint centroid 2.8 cm along f, 2.1 along n), held off-centre -> 4.4 cm release error",
+   "code_correction": "measure held-object offset from depth and correct the release point (or re-grasp centred)",
+   "gemini_recovery": "possible"
+  },
+  {
+   "case": "place_object_scale#6",
+   "coded": "collision possible@24 (decisive placement@24)",
+   "category": "code_place",
+   "evidence": "proxy: holding descent of 5 cm pressed the bell 2.7 cm below the platform top (79.6 vs Gemini's 76)",
+   "code_correction": "stop the descent at the depth-measured platform top + held-object bottom offset",
+   "gemini_recovery": "possible (still ~3.4 cm off horizontally)"
+  },
+  {
+   "case": "place_object_scale#8",
+   "coded": "alignment possible@22 (decisive placement@16)",
+   "category": "D",
+   "evidence": "proxy: bell on the scale merges into one height blob (ext 16x15 cm) -> centring not measurable without height-layer segmentation; t19 knock came from 'point down' at z 94 (arm swing, not in a gripper sweep)",
+   "code_correction": "height-layer blob for the bell; full-arm trajectory check for reorientations",
+   "gemini_recovery": "possible; placement 3.7 cm off already"
+  },
+  {
+   "case": "place_object_scale#9",
+   "coded": "alignment possible@3",
+   "category": "C",
+   "evidence": "real depth: bell centred (centroid 0.3 cm along f, 1.3 along n; 837 points in the closing volume); close still empty and pushed it 2.9 cm; replay grasped at the same pose later",
+   "code_correction": "none from geometry",
+   "gemini_recovery": "coder: a 1.0 cm-off close also failed (physics)"
+  },
+  {
+   "case": "place_shoe#3",
+   "coded": "collision possible@3",
+   "category": "A_proxy",
+   "evidence": "proxy: at t3 start fingers already touching (0.2); commanded 'move z -5.8' new pen 5.8; the run's refused descent also drifted sideways (planner)",
+   "code_correction": "go to the reachable heel at y~-1 before descending (Gemini's own t04 plan)",
+   "gemini_recovery": "possible (contact physics uncertain)"
+  },
+  {
+   "case": "place_shoe#5",
+   "coded": "collision+alignment possible@2",
+   "category": "A",
+   "evidence": "t2 'move z -12' new pen 2.1 cm (2.9 cm off the long axis)",
+   "code_correction": "re-centre ~3 cm before descending",
+   "gemini_recovery": "possible"
+  },
+  {
+   "case": "put_bottles_dustbin#2",
+   "coded": "collision possible@4",
+   "category": "A",
+   "evidence": "t3 moves new pen 8.3/4.6 (vertical) and t4 'move y +1.7' 4.4; lateral intrusion ~1 cm into the upright bottle",
+   "code_correction": "re-aim the side approach on the bottle centroid",
+   "gemini_recovery": "possible"
+  },
+  {
+   "case": "put_bottles_dustbin#5",
+   "coded": "alignment possible@12",
+   "category": "D",
+   "evidence": "handover: coke held 12.6 cm above its base; heightmap cannot represent a held object (columns filled to the table) -> needs a 3D point-occupancy check (J3 style); not run",
+   "code_correction": "raise the left fingertips ~4 cm (or lower the right)",
+   "gemini_recovery": "possible (4/4 mid-height handovers succeeded elsewhere)"
+  },
+  {
+   "case": "put_bottles_dustbin#8",
+   "coded": "collision possible@11",
+   "category": "A",
+   "evidence": "t11 'move y +4.2' new pen 9.0 into the upright plastic bottle",
+   "code_correction": "re-aim on the bottle centroid",
+   "gemini_recovery": "possible"
+  },
+  {
+   "case": "rotate_qrcode#1",
+   "coded": "alignment possible@13",
+   "category": "A_proxy",
+   "evidence": "proxy: t13/t15/t17 descents put a finger on the plate (new pen 7.8/7.9/4.9); plate centroid 3.8-5.1 cm along f",
+   "code_correction": "shift ~4 cm along the finger axis toward the plate",
+   "gemini_recovery": "possible (fragile 180 deg plan)"
+  },
+  {
+   "case": "rotate_qrcode#7",
+   "coded": "alignment possible@4",
+   "category": "A",
+   "evidence": "real depth: t3 close occupancy 129 at the plate edge, centroid 5.1 cm along n; t5 occupancy 82 -> empty predicted",
+   "code_correction": "+5 cm in x toward the plate",
+   "gemini_recovery": "possible (then 180 deg turn needed)"
+  },
+  {
+   "case": "rotate_qrcode#8",
+   "coded": "collision possible@15",
+   "category": "A_proxy",
+   "evidence": "proxy: t15 'move z -5' after yaw +90 new pen 2.5; closing volume empty",
+   "code_correction": "re-centre before the descent",
+   "gemini_recovery": "possible"
+  },
+  {
+   "case": "rotate_qrcode#9",
+   "coded": "alignment possible@4",
+   "category": "A_proxy",
+   "evidence": "proxy: t4 descent new pen 4.9 (finger on the plate); closing volume empty (nearest 2.8 cm)",
+   "code_correction": "shift toward +x onto the plate",
+   "gemini_recovery": "possible"
+  },
+  {
+   "case": "scan_object#0",
+   "coded": "collision+alignment possible@6",
+   "category": "A",
+   "evidence": "t6 right 'move z -7.5' new pen 0.7 (just over the 0.5 margin), 2.9 cm off a 6 cm cube; planner drift added",
+   "code_correction": "re-centre 2.9 cm",
+   "gemini_recovery": "possible"
+  },
+  {
+   "case": "scan_object#4",
+   "coded": "collision possible@1",
+   "category": "C",
+   "evidence": "'left point down' with fingertips 20 cm above the cube; the wrist swing is a planner joint path, not a fingertip path: gripper-sweep proxy shows no contact (-10)",
+   "code_correction": "point down first, then move over the object (motion rule) or check the planned arm trajectory against depth",
+   "gemini_recovery": "possible (coder ~30-45%)"
+  },
+  {
+   "case": "scan_object#6",
+   "coded": "collision possible@4",
+   "category": "A_proxy",
+   "evidence": "proxy: t4 right 'move z -8' new pen 4.8 (3.7 cm off the box)",
+   "code_correction": "re-centre 3.7 cm",
+   "gemini_recovery": "possible"
+  },
+  {
+   "case": "scan_object#9",
+   "coded": "collision possible@6",
+   "category": "A_mem",
+   "evidence": "t6 right 'move z -9.5': box partly hidden under the arm (unknown 0.46) -> new pen 0.2 without memory, 1.6 with memory (proxy 4.7); planner drift +2.7 cm",
+   "code_correction": "re-centre 4 cm",
+   "gemini_recovery": "possible"
+  }
+ ],
+ "plus13_ceiling_unlikely": [
+  {
+   "case": "pick_diverse_bottles#0",
+   "category": "A",
+   "evidence": "t2.1 new pen 7.4 at first knock"
+  },
+  {
+   "case": "pick_diverse_bottles#1",
+   "category": "A",
+   "evidence": "t2.1 3.8"
+  },
+  {
+   "case": "pick_diverse_bottles#2",
+   "category": "A",
+   "evidence": "t2.1 8.0"
+  },
+  {
+   "case": "pick_diverse_bottles#3",
+   "category": "A",
+   "evidence": "t2.2 7.2"
+  },
+  {
+   "case": "pick_diverse_bottles#5",
+   "category": "A",
+   "evidence": "t2.1/t3.0 3.1-3.3"
+  },
+  {
+   "case": "pick_diverse_bottles#6",
+   "category": "A",
+   "evidence": "t2.3 6.7"
+  },
+  {
+   "case": "pick_diverse_bottles#7",
+   "category": "A_proxy",
+   "evidence": "t4 14.3"
+  },
+  {
+   "case": "pick_diverse_bottles#8",
+   "category": "A",
+   "evidence": "t2.2 5.0"
+  },
+  {
+   "case": "pick_diverse_bottles#9",
+   "category": "A",
+   "evidence": "t3.1 12.3"
+  },
+  {
+   "case": "put_bottles_dustbin#0",
+   "category": "D",
+   "evidence": "no bottle GT and replay invalid at t11"
+  },
+  {
+   "case": "put_bottles_dustbin#1",
+   "category": "D",
+   "evidence": "t13 knock by the arm carrying a bottle (transport; holding-arm sweep 0.9)"
+  },
+  {
+   "case": "put_bottles_dustbin#3",
+   "category": "D",
+   "evidence": "no bottle GT, replay invalid at t20"
+  },
+  {
+   "case": "scan_object#1",
+   "category": "A_proxy",
+   "evidence": "t4 right descent 5.4"
+  }
+ ]
+}

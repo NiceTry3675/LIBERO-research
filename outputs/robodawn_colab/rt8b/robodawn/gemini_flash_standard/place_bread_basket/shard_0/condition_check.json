@@ -1,0 +1,24 @@
+{
+  "task": "place_bread_basket",
+  "errors": [],
+  "reasoning_tokens": [
+    1216,
+    953,
+    745,
+    2252,
+    1473,
+    1599,
+    527,
+    808,
+    608,
+    430,
+    2301
+  ],
+  "traffic_types": [
+    "ON_DEMAND"
+  ],
+  "site_success": 0,
+  "run_success": 1,
+  "reproduction_validated": false,
+  "note": "A smoke run checks conditions. Success-rate reproduction needs the chosen tasks' full ten episodes."
+}

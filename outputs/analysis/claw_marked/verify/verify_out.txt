@@ -1,0 +1,36 @@
+== integrity
+  marked clef.jsonl rows 484; questions {'dir': 242, 'in': 242}; duplicate (id, question) 0; ids not tracked items 0; tracked items missing dir 0, missing in 0
+  marked answers with missing/invalid probabilities: 0
+  marked dir rows whose 'choice' is not the argmax of p (5 options): 0
+  cache entries 484 (unique keys 484; shared with the retest cache 0); dir/in in cache 242/242; clef.jsonl rows matched to cache answers: dir True, in True
+  cache latency median 0.46 s; input tokens 316-411
+  unmarked img_table rows 381; duplicates 0; tracked items with an unmarked answer 242; invalid p 0
+  Gemini marked rows 73 (unique ids 73), unmarked rows 73 (unique 73); same id set True; ids not tracked 0; errors 0; choice None marked 0, unmarked 0; choice differs from re-parsed text 0; latency median 4.61 s
+  Gemini call log 73 rows, models {'google/gemini-3.8-flash': 73}, errors 0, attempts>1 0; transport tiers {'standard': 73}, status {200: 73}, finish {'stop': 73}; log tags == ids True
+  Gemini question text starts: {'Which single step (about 2 cm) brings the red cross closer t': 73}
+  items 242 (both conditions 242), approaches 51; by bin {'<1.5': 115, '1.5-3': 48, '3-8': 53, '8-15': 26}; dist == 1.5 exactly: 0; dist >= 15.01: 0; split {'dev': 95, 'test': 147}
+  max |item dist - |grasp - tip|_xy| = 0.009 cm
+
+== reading (mine)
+  AUC P(stay) <=1.5 vs 3-8: marked 1.0000 [1.00, 1.00] (115/53), unmarked 0.6125 [0.48, 0.75]
+  3-8 forced: marked good 0.9833 [0.950, 1.000] bad 0.0083 [0.000, 0.025]; unmarked good 0.7313 bad 0.1778; diff +0.2521 (24 ap, 53 it)
+  A True B True C False D False -> reads the mark
+  3-8   forced marked   good 0.983 bad 0.008 neutral 0.008 stall 0.000 (24 ap, 53 it)
+  3-8   forced unmarked good 0.731 bad 0.178 neutral 0.091 stall 0.000 (24 ap, 53 it)
+  3-8   p0.5   marked   good 0.983 bad 0.008 neutral 0.008 stall 0.000 (24 ap, 53 it)
+  3-8   p0.5   unmarked good 0.679 bad 0.149 neutral 0.091 stall 0.081 (24 ap, 53 it)
+  8-15  forced marked   good 1.000 bad 0.000 neutral 0.000 stall 0.000 (17 ap, 26 it)
+  8-15  forced unmarked good 0.902 bad 0.078 neutral 0.020 stall 0.000 (17 ap, 26 it)
+  8-15  p0.5   marked   good 1.000 bad 0.000 neutral 0.000 stall 0.000 (17 ap, 26 it)
+  8-15  p0.5   unmarked good 0.882 bad 0.059 neutral 0.020 stall 0.039 (17 ap, 26 it)
+
+== runner-summary claims
+  P(stay) marked: min within 1.5 = 0.2994, max 3-8 = 0.2820; P(yes): min within 1.5 = 0.0842, max 3-8 = 0.1628; exact AUC P(yes) 0.9990, P(stay) 1.0000
+  'choice'==stay within 1.5: 113/115 (argmax of 5: 113); at 3-8: 0/53
+  Clef marked forced 3-8 good on the Gemini items: 0.962 (13 ap, 18 it)
+  P(stay) marked AUC within one target name (same text, so only the image differs): the shoe 53/16 1.00; the paymentsign 23/13 1.00; the bottle 20/7 1.00; the stapler 7/6 1.00; the scanner 4/9 1.00; the bell 6/2 1.00
+
+== report cells compared: 88 (+ headers, occlusion AUC lines, reading block)
+point mismatches: 0
+bootstrap brackets beyond 0.04 of mine: 0
+integrity issues: 0

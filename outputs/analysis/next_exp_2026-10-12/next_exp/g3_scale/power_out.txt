@@ -1,0 +1,36 @@
+Paired McNemar MDE (percentage points; in episodes = MDE x N), Connor formula / exact-binomial simulation
+  psi 0.31: N=80: 17.2pp (14 ep) / exact 17.9pp; N=100: 15.4pp (15 ep) / exact 16.2pp; N=180: 11.6pp (21 ep) / exact 11.9pp; N=260: 9.6pp (25 ep) / exact 9.9pp; N=400: 7.8pp (31 ep) / exact 8.1pp
+  psi 0.37: N=80: 18.8pp (15 ep) / exact 19.7pp; N=100: 16.8pp (17 ep) / exact 17.5pp; N=180: 12.6pp (23 ep) / exact 13.0pp; N=260: 10.5pp (27 ep) / exact 10.9pp; N=400: 8.5pp (34 ep) / exact 8.7pp
+  psi 0.40: N=80: 19.5pp (16 ep) / exact 20.5pp; N=100: 17.5pp (18 ep) / exact 18.2pp; N=180: 13.1pp (24 ep) / exact 13.5pp; N=260: 10.9pp (28 ep) / exact 11.3pp; N=400: 8.8pp (35 ep) / exact 9.1pp
+  psi 0.44: N=80: 20.5pp (16 ep) / exact 21.5pp; N=100: 18.4pp (18 ep) / exact 19.0pp; N=180: 13.8pp (25 ep) / exact 14.2pp; N=260: 11.5pp (30 ep) / exact 11.7pp; N=400: 9.3pp (37 ep) / exact 9.5pp
+  psi 0.48: N=80: 21.4pp (17 ep) / exact 22.3pp; N=100: 19.2pp (19 ep) / exact 19.8pp; N=180: 14.4pp (26 ep) / exact 14.9pp; N=260: 12.0pp (31 ep) / exact 12.3pp; N=400: 9.7pp (39 ep) / exact 9.9pp
+
+Same, alpha 0.025 (two comparisons in a 3-arm design, Bonferroni)
+  psi 0.37: N=80: 20.6pp; N=100: 18.5pp; N=180: 13.9pp; N=260: 11.6pp; N=400: 9.3pp
+  psi 0.44: N=80: 22.5pp; N=100: 20.2pp; N=180: 15.1pp; N=260: 12.6pp; N=400: 10.2pp
+
+Unpaired two-proportion MDE (pp), per-arm N
+  p0 0.41: N=80: 22.0pp; N=100: 19.7pp; N=180: 14.7pp; N=260: 12.2pp; N=400: 9.9pp
+  p0 0.50: N=80: 21.5pp; N=100: 19.3pp; N=180: 14.6pp; N=260: 12.2pp; N=400: 9.8pp
+  p0 0.57: N=80: 20.6pp; N=100: 18.6pp; N=180: 14.1pp; N=260: 11.8pp; N=400: 9.6pp
+
+Episodes per arm needed (paired, psi 0.40) for a given true gain
+  +5.0pp -> N = 1254
+  +7.5pp -> N = 556
+  +10.0pp -> N = 312
+  +15.0pp -> N = 138
+  +19.0pp -> N = 85
+
+Coded ceilings as true gains (perfect judgment; real Clef accuracy delivers a fraction):
+  union of nine: +18.8pp on the 8-task pool -> N for 80% power 117; power at N 80: 0.64, 100: 0.73, 180: 0.94, 260: 0.99, 400: 1.00
+      at half the ceiling (+9.4pp): N for 80% power 433
+  approach geometry (alignment+collision, overlap removed ~): +12.5pp on the 8-task pool -> N for 80% power 251; power at N 80: 0.35, 100: 0.42, 180: 0.66, 260: 0.82, 400: 0.94
+      at half the ceiling (+6.2pp): N for 80% power 945
+  alignment: +8.8pp on the 8-task pool -> N for 80% power 494; power at N 80: 0.20, 100: 0.24, 180: 0.39, 260: 0.53, 400: 0.71
+      at half the ceiling (+4.4pp): N for 80% power 1892
+  collision: +7.5pp on the 8-task pool -> N for 80% power 664; power at N 80: 0.16, 100: 0.19, 180: 0.31, 260: 0.42, 400: 0.58
+      at half the ceiling (+3.8pp): N for 80% power 2559
+  placement: +5.0pp on the 8-task pool -> N for 80% power 1458; power at N 80: 0.10, 100: 0.11, 180: 0.16, 260: 0.22, 400: 0.31
+      at half the ceiling (+2.5pp): N for 80% power 5681
+  facing: +3.8pp on the 8-task pool -> N for 80% power 2559; power at N 80: 0.07, 100: 0.08, 180: 0.11, 260: 0.14, 400: 0.20
+      at half the ceiling (+1.9pp): N for 80% power 10031

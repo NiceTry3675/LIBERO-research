@@ -2,10 +2,36 @@
 __pycache__/
 *.egg-info/
 .DS_Store
-third_party/
-outputs/
+/third_party/
 # Credentials; never commit
 .env
 /gemini*.json
 /vertex_key*.json
 /*service_account*.json
+
+# outputs/: only small text results are tracked (see docs/데이터_목록.md).
+# Images, videos, traces, captures, pickles and logs stay on the machine that made them.
+/outputs/*
+!/outputs/analysis/
+/outputs/analysis/**
+!/outputs/analysis/**/
+!/outputs/analysis/**/*.md
+!/outputs/analysis/**/*.json
+!/outputs/analysis/**/*.jsonl
+!/outputs/analysis/**/*.py
+!/outputs/analysis/**/*.txt
+!/outputs/analysis/**/*.js
+/outputs/analysis/**/img/
+/outputs/analysis/**/topple_img/
+/outputs/analysis/**/sheets/
+/outputs/analysis/**/samples/
+!/outputs/robodawn_colab/
+/outputs/robodawn_colab/**
+!/outputs/robodawn_colab/**/
+!/outputs/robodawn_colab/*/compare_*.txt
+!/outputs/robodawn_colab/compare_*.txt
+!/outputs/robodawn_colab/**/results.json
+!/outputs/robodawn_colab/**/transport.jsonl
+!/outputs/robodawn_colab/**/agent_config.json
+!/outputs/robodawn_colab/**/reproduction_config.json
+!/outputs/robodawn_colab/**/condition_check.json

@@ -1,0 +1,41 @@
+{
+  "robodawn_commit": "9247f366cd31f278e10f2fbe5fe8469b5f1b5b94",
+  "robotwin_commit": "96c1feab536306b50c26af200044fcdf126e8904",
+  "task": "pick_diverse_bottles",
+  "episodes": [
+    {
+      "episode": 7,
+      "seed": 100026,
+      "demo_entry": 1,
+      "demo_path": "demos/robotwin2/expert/pick_diverse_bottles",
+      "demo_seed": 100050,
+      "demo_side_key": "LR",
+      "request_images": 23,
+      "site_turns": 26,
+      "site_outcome": "failure"
+    }
+  ],
+  "output": "/content/branchlab/outputs/robodawn/gemini_flash_standard/pick_diverse_bottles/shard_7",
+  "model": "google/gemini-3.8-flash",
+  "endpoint": "vertex-ai/generateContent/global",
+  "tier": "standard",
+  "timeout_s": 300,
+  "stall_timeout_s": 900,
+  "reasoning": "model default (no reasoning fields sent)",
+  "max_turns": 45,
+  "max_commands_per_turn": 4,
+  "max_tokens": 8000,
+  "task_config": "demo_randomized",
+  "instruction_type": "unseen",
+  "seed_base": 0,
+  "cameras": [
+    "agent_camera",
+    "top_camera",
+    "wrist"
+  ],
+  "temperature": "not sent (upstream 0; Gemini 3.8 Flash ignores temperature)",
+  "robotwin_root": "/content/RoboTwin",
+  "limitations": [
+    "The original gateway is unknown. Like upstream, no reasoning fields are sent, so the model's default thinking on Vertex is used; the original thinking level is not published."
+  ]
+}

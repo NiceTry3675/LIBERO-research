@@ -1,0 +1,324 @@
+{"id": "toe|robodawn/place_dual_shoes/episode_000|1|left_shoe", "arm": "top", "model": "clef", "probs": {"left": 0.7012, "right": 0.2245, "up": 0.0306, "down": 0.0437}}
+{"id": "toe|robodawn/place_dual_shoes/episode_000|1|left_shoe", "arm": "both", "model": "clef", "probs": {"left": 0.3902, "right": 0.5123, "up": 0.0433, "down": 0.0542}}
+{"id": "toe|robodawn/place_dual_shoes/episode_000|1|right_shoe", "arm": "top", "model": "clef", "probs": {"left": 0.0961, "right": 0.0271, "up": 0.7413, "down": 0.1355}}
+{"id": "toe|robodawn/place_dual_shoes/episode_000|1|right_shoe", "arm": "both", "model": "clef", "probs": {"left": 0.1189, "right": 0.0308, "up": 0.7019, "down": 0.1484}}
+{"id": "toe|robodawn/place_dual_shoes/episode_000|2|left_shoe", "arm": "top", "model": "clef", "probs": {"left": 0.4808, "right": 0.4243, "up": 0.0408, "down": 0.0541}}
+{"id": "toe|robodawn/place_dual_shoes/episode_000|2|left_shoe", "arm": "both", "model": "clef", "probs": {"left": 0.1161, "right": 0.8123, "up": 0.0294, "down": 0.0422}}
+{"id": "toe|robodawn/place_dual_shoes/episode_000|2|right_shoe", "arm": "top", "model": "clef", "probs": {"left": 0.0768, "right": 0.0261, "up": 0.7803, "down": 0.1168}}
+{"id": "toe|robodawn/place_dual_shoes/episode_000|2|right_shoe", "arm": "both", "model": "clef", "probs": {"left": 0.073, "right": 0.0293, "up": 0.7707, "down": 0.127}}
+{"id": "toe|robodawn/place_dual_shoes/episode_000|3|left_shoe", "arm": "top", "model": "clef", "probs": {"left": 0.0097, "right": 0.9653, "up": 0.0135, "down": 0.0115}}
+{"id": "toe|robodawn/place_dual_shoes/episode_000|3|left_shoe", "arm": "both", "model": "clef", "probs": {"left": 0.0102, "right": 0.9632, "up": 0.0133, "down": 0.0133}}
+{"id": "toe|robodawn/place_dual_shoes/episode_000|3|right_shoe", "arm": "top", "model": "clef", "probs": {"left": 0.0987, "right": 0.0231, "up": 0.7888, "down": 0.0894}}
+{"id": "toe|robodawn/place_dual_shoes/episode_000|3|right_shoe", "arm": "both", "model": "clef", "probs": {"left": 0.0853, "right": 0.0283, "up": 0.7632, "down": 0.1232}}
+{"id": "toe|robodawn/place_dual_shoes/episode_000|4|left_shoe", "arm": "top", "model": "clef", "probs": {"left": 0.0138, "right": 0.9539, "up": 0.0191, "down": 0.0132}}
+{"id": "toe|robodawn/place_dual_shoes/episode_000|4|left_shoe", "arm": "both", "model": "clef", "probs": {"left": 0.0129, "right": 0.9566, "up": 0.0164, "down": 0.0141}}
+{"id": "toe|robodawn/place_dual_shoes/episode_000|4|right_shoe", "arm": "top", "model": "clef", "probs": {"left": 0.1022, "right": 0.0246, "up": 0.7787, "down": 0.0945}}
+{"id": "toe|robodawn/place_dual_shoes/episode_000|4|right_shoe", "arm": "both", "model": "clef", "probs": {"left": 0.0963, "right": 0.0377, "up": 0.6937, "down": 0.1723}}
+{"id": "toe|robodawn/place_dual_shoes/episode_000|5|left_shoe", "arm": "top", "model": "clef", "probs": {"left": 0.0132, "right": 0.9538, "up": 0.0205, "down": 0.0125}}
+{"id": "toe|robodawn/place_dual_shoes/episode_000|5|left_shoe", "arm": "both", "model": "clef", "probs": {"left": 0.012, "right": 0.9582, "up": 0.0163, "down": 0.0135}}
+{"id": "toe|robodawn/place_dual_shoes/episode_000|5|right_shoe", "arm": "top", "model": "clef", "probs": {"left": 0.1887, "right": 0.0619, "up": 0.1974, "down": 0.552}}
+{"id": "toe|robodawn/place_dual_shoes/episode_000|5|right_shoe", "arm": "both", "model": "clef", "probs": {"left": 0.1668, "right": 0.0781, "up": 0.1925, "down": 0.5626}}
+{"id": "toe|robodawn/place_dual_shoes/episode_000|6|left_shoe", "arm": "top", "model": "clef", "probs": {"left": 0.0077, "right": 0.974, "up": 0.01, "down": 0.0083}}
+{"id": "toe|robodawn/place_dual_shoes/episode_000|6|left_shoe", "arm": "both", "model": "clef", "probs": {"left": 0.0071, "right": 0.9763, "up": 0.0087, "down": 0.0079}}
+{"id": "toe|robodawn/place_dual_shoes/episode_000|6|right_shoe", "arm": "top", "model": "clef", "probs": {"left": 0.6963, "right": 0.0483, "up": 0.1428, "down": 0.1126}}
+{"id": "toe|robodawn/place_dual_shoes/episode_000|6|right_shoe", "arm": "both", "model": "clef", "probs": {"left": 0.6609, "right": 0.068, "up": 0.1486, "down": 0.1225}}
+{"id": "toe|robodawn/place_dual_shoes/episode_000|7|left_shoe", "arm": "top", "model": "clef", "probs": {"left": 0.1267, "right": 0.1472, "up": 0.5196, "down": 0.2065}}
+{"id": "toe|robodawn/place_dual_shoes/episode_000|7|left_shoe", "arm": "both", "model": "clef", "probs": {"left": 0.0463, "right": 0.0358, "up": 0.2134, "down": 0.7045}}
+{"id": "toe|robodawn/place_dual_shoes/episode_000|7|right_shoe", "arm": "top", "model": "clef", "probs": {"left": 0.5716, "right": 0.0669, "up": 0.216, "down": 0.1455}}
+{"id": "toe|robodawn/place_dual_shoes/episode_000|7|right_shoe", "arm": "both", "model": "clef", "probs": {"left": 0.5481, "right": 0.1028, "up": 0.2153, "down": 0.1338}}
+{"id": "toe|robodawn/place_dual_shoes/episode_000|8|left_shoe", "arm": "top", "model": "clef", "probs": {"left": 0.9205, "right": 0.0206, "up": 0.0289, "down": 0.03}}
+{"id": "toe|robodawn/place_dual_shoes/episode_000|8|left_shoe", "arm": "both", "model": "clef", "probs": {"left": 0.8999, "right": 0.0259, "up": 0.0367, "down": 0.0375}}
+{"id": "toe|robodawn/place_dual_shoes/episode_000|8|right_shoe", "arm": "top", "model": "clef", "probs": {"left": 0.4785, "right": 0.0549, "up": 0.2427, "down": 0.2239}}
+{"id": "toe|robodawn/place_dual_shoes/episode_000|8|right_shoe", "arm": "both", "model": "clef", "probs": {"left": 0.1949, "right": 0.1016, "up": 0.3819, "down": 0.3216}}
+{"id": "toe|robodawn/place_dual_shoes/episode_000|9|left_shoe", "arm": "top", "model": "clef", "probs": {"left": 0.9397, "right": 0.018, "up": 0.0155, "down": 0.0268}}
+{"id": "toe|robodawn/place_dual_shoes/episode_000|9|left_shoe", "arm": "both", "model": "clef", "probs": {"left": 0.91, "right": 0.0265, "up": 0.0222, "down": 0.0413}}
+{"id": "toe|robodawn/place_dual_shoes/episode_000|9|right_shoe", "arm": "top", "model": "clef", "probs": {"left": 0.9198, "right": 0.019, "up": 0.0198, "down": 0.0414}}
+{"id": "toe|robodawn/place_dual_shoes/episode_000|9|right_shoe", "arm": "both", "model": "clef", "probs": {"left": 0.8625, "right": 0.0252, "up": 0.0245, "down": 0.0878}}
+{"id": "toe|robodawn/place_dual_shoes/episode_000|10|left_shoe", "arm": "top", "model": "clef", "probs": {"left": 0.9397, "right": 0.018, "up": 0.0155, "down": 0.0268}}
+{"id": "toe|robodawn/place_dual_shoes/episode_000|10|left_shoe", "arm": "both", "model": "clef", "probs": {"left": 0.91, "right": 0.0265, "up": 0.0222, "down": 0.0413}}
+{"id": "toe|robodawn/place_dual_shoes/episode_000|10|right_shoe", "arm": "top", "model": "clef", "probs": {"left": 0.9198, "right": 0.019, "up": 0.0198, "down": 0.0414}}
+{"id": "toe|robodawn/place_dual_shoes/episode_000|10|right_shoe", "arm": "both", "model": "clef", "probs": {"left": 0.8625, "right": 0.0252, "up": 0.0245, "down": 0.0878}}
+{"id": "toe|robodawn/place_dual_shoes/episode_000|11|left_shoe", "arm": "top", "model": "clef", "probs": {"left": 0.873, "right": 0.0422, "up": 0.028, "down": 0.0568}}
+{"id": "toe|robodawn/place_dual_shoes/episode_000|11|left_shoe", "arm": "both", "model": "clef", "probs": {"left": 0.7121, "right": 0.121, "up": 0.0571, "down": 0.1098}}
+{"id": "toe|robodawn/place_dual_shoes/episode_000|11|right_shoe", "arm": "top", "model": "clef", "probs": {"left": 0.8353, "right": 0.0593, "up": 0.0248, "down": 0.0806}}
+{"id": "toe|robodawn/place_dual_shoes/episode_000|11|right_shoe", "arm": "both", "model": "clef", "probs": {"left": 0.7631, "right": 0.0789, "up": 0.0345, "down": 0.1235}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|1|left_shoe", "arm": "top", "model": "clef", "probs": {"left": 0.8574, "right": 0.0168, "up": 0.0791, "down": 0.0467}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|1|left_shoe", "arm": "both", "model": "clef", "probs": {"left": 0.8336, "right": 0.0228, "up": 0.0865, "down": 0.0571}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|1|right_shoe", "arm": "top", "model": "clef", "probs": {"left": 0.0109, "right": 0.9542, "up": 0.0214, "down": 0.0135}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|1|right_shoe", "arm": "both", "model": "clef", "probs": {"left": 0.0143, "right": 0.9391, "up": 0.0266, "down": 0.02}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|2|left_shoe", "arm": "top", "model": "clef", "probs": {"left": 0.4199, "right": 0.0395, "up": 0.4655, "down": 0.0751}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|2|left_shoe", "arm": "both", "model": "clef", "probs": {"left": 0.4382, "right": 0.0557, "up": 0.3692, "down": 0.1369}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|2|right_shoe", "arm": "top", "model": "clef", "probs": {"left": 0.0117, "right": 0.9499, "up": 0.0241, "down": 0.0143}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|2|right_shoe", "arm": "both", "model": "clef", "probs": {"left": 0.0136, "right": 0.9445, "up": 0.024, "down": 0.0179}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|3|left_shoe", "arm": "top", "model": "clef", "probs": {"left": 0.0557, "right": 0.7603, "up": 0.0745, "down": 0.1095}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|3|left_shoe", "arm": "both", "model": "clef", "probs": {"left": 0.0873, "right": 0.6797, "up": 0.0833, "down": 0.1497}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|3|right_shoe", "arm": "top", "model": "clef", "probs": {"left": 0.3855, "right": 0.0899, "up": 0.1264, "down": 0.3982}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|3|right_shoe", "arm": "both", "model": "clef", "probs": {"left": 0.0784, "right": 0.5696, "up": 0.1729, "down": 0.1791}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|4|left_shoe", "arm": "top", "model": "clef", "probs": {"left": 0.0486, "right": 0.0862, "up": 0.1263, "down": 0.7389}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|4|left_shoe", "arm": "both", "model": "clef", "probs": {"left": 0.0724, "right": 0.1165, "up": 0.1906, "down": 0.6205}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|4|right_shoe", "arm": "top", "model": "clef", "probs": {"left": 0.4793, "right": 0.0234, "up": 0.0562, "down": 0.4411}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|4|right_shoe", "arm": "both", "model": "clef", "probs": {"left": 0.3669, "right": 0.0398, "up": 0.0809, "down": 0.5124}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|5|left_shoe", "arm": "top", "model": "clef", "probs": {"left": 0.0888, "right": 0.082, "up": 0.2051, "down": 0.6241}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|5|left_shoe", "arm": "both", "model": "clef", "probs": {"left": 0.0736, "right": 0.0994, "up": 0.1729, "down": 0.6541}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|5|right_shoe", "arm": "top", "model": "clef", "probs": {"left": 0.4761, "right": 0.0845, "up": 0.1499, "down": 0.2895}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|5|right_shoe", "arm": "both", "model": "clef", "probs": {"left": 0.4022, "right": 0.2454, "up": 0.0899, "down": 0.2625}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|6|left_shoe", "arm": "top", "model": "clef", "probs": {"left": 0.0447, "right": 0.1129, "up": 0.1334, "down": 0.709}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|6|left_shoe", "arm": "both", "model": "clef", "probs": {"left": 0.0547, "right": 0.1411, "up": 0.1218, "down": 0.6824}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|6|right_shoe", "arm": "top", "model": "clef", "probs": {"left": 0.2675, "right": 0.0698, "up": 0.5272, "down": 0.1355}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|6|right_shoe", "arm": "both", "model": "clef", "probs": {"left": 0.2299, "right": 0.0795, "up": 0.4847, "down": 0.2059}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|7|left_shoe", "arm": "top", "model": "clef", "probs": {"left": 0.1112, "right": 0.1186, "up": 0.2925, "down": 0.4777}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|7|left_shoe", "arm": "both", "model": "clef", "probs": {"left": 0.0996, "right": 0.0838, "up": 0.2293, "down": 0.5873}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|7|right_shoe", "arm": "top", "model": "clef", "probs": {"left": 0.3525, "right": 0.0716, "up": 0.4528, "down": 0.1231}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|7|right_shoe", "arm": "both", "model": "clef", "probs": {"left": 0.3015, "right": 0.0907, "up": 0.4005, "down": 0.2073}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|8|left_shoe", "arm": "top", "model": "clef", "probs": {"left": 0.0452, "right": 0.8873, "up": 0.0342, "down": 0.0333}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|8|left_shoe", "arm": "both", "model": "clef", "probs": {"left": 0.0286, "right": 0.9171, "up": 0.027, "down": 0.0273}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|8|right_shoe", "arm": "top", "model": "clef", "probs": {"left": 0.3017, "right": 0.0686, "up": 0.5246, "down": 0.1051}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|8|right_shoe", "arm": "both", "model": "clef", "probs": {"left": 0.2753, "right": 0.0917, "up": 0.4425, "down": 0.1905}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|9|right_shoe", "arm": "top", "model": "clef", "probs": {"left": 0.3888, "right": 0.2961, "up": 0.1179, "down": 0.1972}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|9|right_shoe", "arm": "both", "model": "clef", "probs": {"left": 0.3285, "right": 0.1421, "up": 0.191, "down": 0.3384}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|10|left_shoe", "arm": "top", "model": "clef", "probs": {"left": 0.9601, "right": 0.0122, "up": 0.0111, "down": 0.0166}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|10|left_shoe", "arm": "both", "model": "clef", "probs": {"left": 0.9543, "right": 0.0164, "up": 0.0124, "down": 0.0169}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|10|right_shoe", "arm": "top", "model": "clef", "probs": {"left": 0.4902, "right": 0.0996, "up": 0.1934, "down": 0.2168}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|10|right_shoe", "arm": "both", "model": "clef", "probs": {"left": 0.3962, "right": 0.0749, "up": 0.2093, "down": 0.3196}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|11|left_shoe", "arm": "top", "model": "clef", "probs": {"left": 0.9601, "right": 0.0122, "up": 0.0111, "down": 0.0166}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|11|left_shoe", "arm": "both", "model": "clef", "probs": {"left": 0.9543, "right": 0.0164, "up": 0.0124, "down": 0.0169}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|11|right_shoe", "arm": "top", "model": "clef", "probs": {"left": 0.4902, "right": 0.0996, "up": 0.1934, "down": 0.2168}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|11|right_shoe", "arm": "both", "model": "clef", "probs": {"left": 0.3962, "right": 0.0749, "up": 0.2093, "down": 0.3196}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|12|left_shoe", "arm": "top", "model": "clef", "probs": {"left": 0.5217, "right": 0.301, "up": 0.0859, "down": 0.0914}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|12|left_shoe", "arm": "both", "model": "clef", "probs": {"left": 0.6974, "right": 0.1212, "up": 0.0803, "down": 0.1011}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|12|right_shoe", "arm": "top", "model": "clef", "probs": {"left": 0.019, "right": 0.9389, "up": 0.0261, "down": 0.016}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|12|right_shoe", "arm": "both", "model": "clef", "probs": {"left": 0.0278, "right": 0.9134, "up": 0.0313, "down": 0.0275}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|13|left_shoe", "arm": "top", "model": "clef", "probs": {"left": 0.0656, "right": 0.8505, "up": 0.0534, "down": 0.0305}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|13|left_shoe", "arm": "both", "model": "clef", "probs": {"left": 0.2013, "right": 0.6311, "up": 0.0892, "down": 0.0784}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|13|right_shoe", "arm": "top", "model": "clef", "probs": {"left": 0.0108, "right": 0.9651, "up": 0.0138, "down": 0.0103}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|13|right_shoe", "arm": "both", "model": "clef", "probs": {"left": 0.0131, "right": 0.9541, "up": 0.0171, "down": 0.0157}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|14|left_shoe", "arm": "top", "model": "clef", "probs": {"left": 0.0656, "right": 0.8505, "up": 0.0534, "down": 0.0305}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|14|left_shoe", "arm": "both", "model": "clef", "probs": {"left": 0.2013, "right": 0.6311, "up": 0.0892, "down": 0.0784}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|14|right_shoe", "arm": "top", "model": "clef", "probs": {"left": 0.0108, "right": 0.9651, "up": 0.0138, "down": 0.0103}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|14|right_shoe", "arm": "both", "model": "clef", "probs": {"left": 0.0131, "right": 0.9541, "up": 0.0171, "down": 0.0157}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|15|left_shoe", "arm": "top", "model": "clef", "probs": {"left": 0.1563, "right": 0.3119, "up": 0.3908, "down": 0.141}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|15|left_shoe", "arm": "both", "model": "clef", "probs": {"left": 0.2055, "right": 0.4134, "up": 0.2536, "down": 0.1275}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|15|right_shoe", "arm": "top", "model": "clef", "probs": {"left": 0.0117, "right": 0.9589, "up": 0.017, "down": 0.0124}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|15|right_shoe", "arm": "both", "model": "clef", "probs": {"left": 0.0161, "right": 0.9427, "up": 0.0229, "down": 0.0183}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|16|left_shoe", "arm": "top", "model": "clef", "probs": {"left": 0.0073, "right": 0.9743, "up": 0.0108, "down": 0.0076}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|16|left_shoe", "arm": "both", "model": "clef", "probs": {"left": 0.0102, "right": 0.9644, "up": 0.0148, "down": 0.0106}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|16|right_shoe", "arm": "top", "model": "clef", "probs": {"left": 0.0087, "right": 0.9641, "up": 0.0169, "down": 0.0103}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|16|right_shoe", "arm": "both", "model": "clef", "probs": {"left": 0.01, "right": 0.9594, "up": 0.0179, "down": 0.0127}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|17|left_shoe", "arm": "top", "model": "clef", "probs": {"left": 0.4004, "right": 0.4643, "up": 0.0458, "down": 0.0895}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|17|left_shoe", "arm": "both", "model": "clef", "probs": {"left": 0.512, "right": 0.382, "up": 0.0318, "down": 0.0742}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|17|right_shoe", "arm": "top", "model": "clef", "probs": {"left": 0.0141, "right": 0.9569, "up": 0.0138, "down": 0.0152}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|17|right_shoe", "arm": "both", "model": "clef", "probs": {"left": 0.015, "right": 0.9527, "up": 0.0156, "down": 0.0167}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|18|left_shoe", "arm": "top", "model": "clef", "probs": {"left": 0.8842, "right": 0.0262, "up": 0.0279, "down": 0.0617}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|18|left_shoe", "arm": "both", "model": "clef", "probs": {"left": 0.8953, "right": 0.0227, "up": 0.0275, "down": 0.0545}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|18|right_shoe", "arm": "top", "model": "clef", "probs": {"left": 0.9125, "right": 0.0157, "up": 0.0255, "down": 0.0463}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|18|right_shoe", "arm": "both", "model": "clef", "probs": {"left": 0.8921, "right": 0.0242, "up": 0.0245, "down": 0.0592}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|19|left_shoe", "arm": "top", "model": "clef", "probs": {"left": 0.8847, "right": 0.0263, "up": 0.0439, "down": 0.0451}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|19|left_shoe", "arm": "both", "model": "clef", "probs": {"left": 0.8109, "right": 0.0425, "up": 0.0589, "down": 0.0877}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|19|right_shoe", "arm": "top", "model": "clef", "probs": {"left": 0.7577, "right": 0.0595, "up": 0.0694, "down": 0.1134}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|19|right_shoe", "arm": "both", "model": "clef", "probs": {"left": 0.7526, "right": 0.06, "up": 0.0633, "down": 0.1241}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|20|left_shoe", "arm": "top", "model": "clef", "probs": {"left": 0.7951, "right": 0.0567, "up": 0.0613, "down": 0.0869}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|20|left_shoe", "arm": "both", "model": "clef", "probs": {"left": 0.8297, "right": 0.0405, "up": 0.0374, "down": 0.0924}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|20|right_shoe", "arm": "top", "model": "clef", "probs": {"left": 0.7063, "right": 0.0492, "up": 0.0693, "down": 0.1752}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|20|right_shoe", "arm": "both", "model": "clef", "probs": {"left": 0.7307, "right": 0.0641, "up": 0.065, "down": 0.1402}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|21|left_shoe", "arm": "top", "model": "clef", "probs": {"left": 0.3642, "right": 0.3521, "up": 0.1676, "down": 0.1161}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|21|left_shoe", "arm": "both", "model": "clef", "probs": {"left": 0.2577, "right": 0.2488, "up": 0.2343, "down": 0.2592}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|21|right_shoe", "arm": "top", "model": "clef", "probs": {"left": 0.539, "right": 0.1877, "up": 0.1283, "down": 0.145}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|21|right_shoe", "arm": "both", "model": "clef", "probs": {"left": 0.3493, "right": 0.2996, "up": 0.1821, "down": 0.169}}
+{"id": "toe|robodawn/place_shoe/episode_005|1|shoe", "arm": "top", "model": "clef", "probs": {"left": 0.1631, "right": 0.0198, "up": 0.0447, "down": 0.7724}}
+{"id": "toe|robodawn/place_shoe/episode_005|1|shoe", "arm": "both", "model": "clef", "probs": {"left": 0.2207, "right": 0.0335, "up": 0.0797, "down": 0.6661}}
+{"id": "toe|robodawn/place_shoe/episode_005|2|shoe", "arm": "top", "model": "clef", "probs": {"left": 0.8416, "right": 0.0128, "up": 0.0203, "down": 0.1253}}
+{"id": "toe|robodawn/place_shoe/episode_005|2|shoe", "arm": "both", "model": "clef", "probs": {"left": 0.7478, "right": 0.022, "up": 0.0309, "down": 0.1993}}
+{"id": "toe|robodawn/place_shoe/episode_005|3|shoe", "arm": "top", "model": "clef", "probs": {"left": 0.9308, "right": 0.0147, "up": 0.0178, "down": 0.0367}}
+{"id": "toe|robodawn/place_shoe/episode_005|3|shoe", "arm": "both", "model": "clef", "probs": {"left": 0.9025, "right": 0.0202, "up": 0.0244, "down": 0.0529}}
+{"id": "toe|robodawn/place_shoe/episode_005|4|shoe", "arm": "top", "model": "clef", "probs": {"left": 0.1739, "right": 0.1593, "up": 0.3809, "down": 0.2859}}
+{"id": "toe|robodawn/place_shoe/episode_005|4|shoe", "arm": "both", "model": "clef", "probs": {"left": 0.1289, "right": 0.2246, "up": 0.4214, "down": 0.2251}}
+{"id": "toe|robodawn/place_shoe/episode_005|5|shoe", "arm": "top", "model": "clef", "probs": {"left": 0.0219, "right": 0.0509, "up": 0.0501, "down": 0.8771}}
+{"id": "toe|robodawn/place_shoe/episode_005|5|shoe", "arm": "both", "model": "clef", "probs": {"left": 0.0285, "right": 0.0453, "up": 0.0515, "down": 0.8747}}
+{"id": "toe|robodawn/place_shoe/episode_005|6|shoe", "arm": "top", "model": "clef", "probs": {"left": 0.645, "right": 0.0496, "up": 0.1114, "down": 0.194}}
+{"id": "toe|robodawn/place_shoe/episode_005|6|shoe", "arm": "both", "model": "clef", "probs": {"left": 0.4646, "right": 0.0789, "up": 0.1936, "down": 0.2629}}
+{"id": "toe|robodawn/place_shoe/episode_005|7|shoe", "arm": "top", "model": "clef", "probs": {"left": 0.2107, "right": 0.1732, "up": 0.2542, "down": 0.3619}}
+{"id": "toe|robodawn/place_shoe/episode_005|7|shoe", "arm": "both", "model": "clef", "probs": {"left": 0.1574, "right": 0.134, "up": 0.2171, "down": 0.4915}}
+{"id": "toe|robodawn/place_shoe/episode_005|8|shoe", "arm": "top", "model": "clef", "probs": {"left": 0.0226, "right": 0.0521, "up": 0.0666, "down": 0.8587}}
+{"id": "toe|robodawn/place_shoe/episode_005|8|shoe", "arm": "both", "model": "clef", "probs": {"left": 0.0294, "right": 0.0356, "up": 0.073, "down": 0.862}}
+{"id": "toe|robodawn/place_shoe/episode_005|9|shoe", "arm": "top", "model": "clef", "probs": {"left": 0.0771, "right": 0.1247, "up": 0.5479, "down": 0.2503}}
+{"id": "toe|robodawn/place_shoe/episode_005|9|shoe", "arm": "both", "model": "clef", "probs": {"left": 0.1094, "right": 0.1135, "up": 0.4907, "down": 0.2864}}
+{"id": "toe|robodawn/place_shoe/episode_005|10|shoe", "arm": "top", "model": "clef", "probs": {"left": 0.2062, "right": 0.1574, "up": 0.271, "down": 0.3654}}
+{"id": "toe|robodawn/place_shoe/episode_005|10|shoe", "arm": "both", "model": "clef", "probs": {"left": 0.1759, "right": 0.1091, "up": 0.2103, "down": 0.5047}}
+{"id": "toe|robodawn/place_shoe/episode_005|11|shoe", "arm": "top", "model": "clef", "probs": {"left": 0.0952, "right": 0.1366, "up": 0.4859, "down": 0.2823}}
+{"id": "toe|robodawn/place_shoe/episode_005|11|shoe", "arm": "both", "model": "clef", "probs": {"left": 0.1798, "right": 0.079, "up": 0.4355, "down": 0.3057}}
+{"id": "toe|robodawn/place_shoe/episode_005|12|shoe", "arm": "top", "model": "clef", "probs": {"left": 0.0615, "right": 0.0893, "up": 0.0831, "down": 0.7661}}
+{"id": "toe|robodawn/place_shoe/episode_005|12|shoe", "arm": "both", "model": "clef", "probs": {"left": 0.033, "right": 0.0602, "up": 0.0767, "down": 0.8301}}
+{"id": "toe|robodawn/place_shoe/episode_005|13|shoe", "arm": "top", "model": "clef", "probs": {"left": 0.1034, "right": 0.1175, "up": 0.3859, "down": 0.3932}}
+{"id": "toe|robodawn/place_shoe/episode_005|13|shoe", "arm": "both", "model": "clef", "probs": {"left": 0.1318, "right": 0.1221, "up": 0.3262, "down": 0.4199}}
+{"id": "toe|robodawn/place_shoe/episode_005|14|shoe", "arm": "top", "model": "clef", "probs": {"left": 0.1718, "right": 0.1579, "up": 0.3399, "down": 0.3304}}
+{"id": "toe|robodawn/place_shoe/episode_005|14|shoe", "arm": "both", "model": "clef", "probs": {"left": 0.1907, "right": 0.1363, "up": 0.2599, "down": 0.4131}}
+{"id": "toe|robodawn/place_shoe/episode_005|15|shoe", "arm": "top", "model": "clef", "probs": {"left": 0.2168, "right": 0.1345, "up": 0.408, "down": 0.2407}}
+{"id": "toe|robodawn/place_shoe/episode_005|15|shoe", "arm": "both", "model": "clef", "probs": {"left": 0.1779, "right": 0.0762, "up": 0.2729, "down": 0.473}}
+{"id": "toe|robodawn/place_shoe/episode_005|16|shoe", "arm": "top", "model": "clef", "probs": {"left": 0.2367, "right": 0.1337, "up": 0.4174, "down": 0.2122}}
+{"id": "toe|robodawn/place_shoe/episode_005|16|shoe", "arm": "both", "model": "clef", "probs": {"left": 0.3444, "right": 0.1063, "up": 0.2466, "down": 0.3027}}
+{"id": "toe|robodawn/place_shoe/episode_005|17|shoe", "arm": "top", "model": "clef", "probs": {"left": 0.2309, "right": 0.0962, "up": 0.4275, "down": 0.2454}}
+{"id": "toe|robodawn/place_shoe/episode_005|17|shoe", "arm": "both", "model": "clef", "probs": {"left": 0.1527, "right": 0.089, "up": 0.2801, "down": 0.4782}}
+{"id": "toe|robodawn/place_shoe/episode_005|18|shoe", "arm": "top", "model": "clef", "probs": {"left": 0.3013, "right": 0.379, "up": 0.1826, "down": 0.1371}}
+{"id": "toe|robodawn/place_shoe/episode_005|18|shoe", "arm": "both", "model": "clef", "probs": {"left": 0.2292, "right": 0.4841, "up": 0.1628, "down": 0.1239}}
+{"id": "toe|robodawn/place_shoe/episode_005|19|shoe", "arm": "top", "model": "clef", "probs": {"left": 0.153, "right": 0.6957, "up": 0.0942, "down": 0.0571}}
+{"id": "toe|robodawn/place_shoe/episode_005|19|shoe", "arm": "both", "model": "clef", "probs": {"left": 0.1663, "right": 0.6845, "up": 0.0826, "down": 0.0666}}
+{"id": "toe|robodawn/place_shoe/episode_005|20|shoe", "arm": "top", "model": "clef", "probs": {"left": 0.1572, "right": 0.5493, "up": 0.1683, "down": 0.1252}}
+{"id": "toe|robodawn/place_shoe/episode_005|20|shoe", "arm": "both", "model": "clef", "probs": {"left": 0.1282, "right": 0.5848, "up": 0.1567, "down": 0.1303}}
+{"id": "toe|robodawn/place_shoe/episode_005|21|shoe", "arm": "top", "model": "clef", "probs": {"left": 0.0174, "right": 0.9455, "up": 0.0223, "down": 0.0148}}
+{"id": "toe|robodawn/place_shoe/episode_005|21|shoe", "arm": "both", "model": "clef", "probs": {"left": 0.0157, "right": 0.946, "up": 0.0219, "down": 0.0164}}
+{"id": "toe|robodawn/place_shoe/episode_005|22|shoe", "arm": "top", "model": "clef", "probs": {"left": 0.0186, "right": 0.9416, "up": 0.0243, "down": 0.0155}}
+{"id": "toe|robodawn/place_shoe/episode_005|22|shoe", "arm": "both", "model": "clef", "probs": {"left": 0.0161, "right": 0.9424, "up": 0.024, "down": 0.0175}}
+{"id": "toe|robodawn/place_shoe/episode_005|23|shoe", "arm": "top", "model": "clef", "probs": {"left": 0.7154, "right": 0.1107, "up": 0.0734, "down": 0.1005}}
+{"id": "toe|robodawn/place_shoe/episode_005|23|shoe", "arm": "both", "model": "clef", "probs": {"left": 0.2358, "right": 0.4974, "up": 0.101, "down": 0.1658}}
+{"id": "toe|robodawn/place_shoe/episode_005|24|shoe", "arm": "top", "model": "clef", "probs": {"left": 0.8223, "right": 0.0707, "up": 0.0478, "down": 0.0592}}
+{"id": "toe|robodawn/place_shoe/episode_005|24|shoe", "arm": "both", "model": "clef", "probs": {"left": 0.6644, "right": 0.1292, "up": 0.066, "down": 0.1404}}
+{"id": "toe|robodawn/place_shoe/episode_005|25|shoe", "arm": "top", "model": "clef", "probs": {"left": 0.8223, "right": 0.0707, "up": 0.0478, "down": 0.0592}}
+{"id": "toe|robodawn/place_shoe/episode_005|25|shoe", "arm": "both", "model": "clef", "probs": {"left": 0.6644, "right": 0.1292, "up": 0.066, "down": 0.1404}}
+{"id": "toe|robodawn/place_shoe/episode_005|26|shoe", "arm": "top", "model": "clef", "probs": {"left": 0.0555, "right": 0.8318, "up": 0.0519, "down": 0.0608}}
+{"id": "toe|robodawn/place_shoe/episode_005|26|shoe", "arm": "both", "model": "clef", "probs": {"left": 0.0501, "right": 0.8304, "up": 0.0519, "down": 0.0676}}
+{"id": "toe|robodawn/place_shoe/episode_005|27|shoe", "arm": "top", "model": "clef", "probs": {"left": 0.0388, "right": 0.8611, "up": 0.0618, "down": 0.0383}}
+{"id": "toe|robodawn/place_shoe/episode_005|27|shoe", "arm": "both", "model": "clef", "probs": {"left": 0.0455, "right": 0.8336, "up": 0.0735, "down": 0.0474}}
+{"id": "toe|robodawn/place_shoe/episode_005|28|shoe", "arm": "top", "model": "clef", "probs": {"left": 0.2329, "right": 0.1488, "up": 0.2919, "down": 0.3264}}
+{"id": "toe|robodawn/place_shoe/episode_005|28|shoe", "arm": "both", "model": "clef", "probs": {"left": 0.2912, "right": 0.1707, "up": 0.2096, "down": 0.3285}}
+{"id": "toe|robodawn/place_shoe/episode_005|29|shoe", "arm": "top", "model": "clef", "probs": {"left": 0.0403, "right": 0.8603, "up": 0.0676, "down": 0.0318}}
+{"id": "toe|robodawn/place_shoe/episode_005|29|shoe", "arm": "both", "model": "clef", "probs": {"left": 0.0683, "right": 0.7772, "up": 0.0879, "down": 0.0666}}
+{"id": "toe|robodawn/place_shoe/episode_005|30|shoe", "arm": "top", "model": "clef", "probs": {"left": 0.2066, "right": 0.2455, "up": 0.3212, "down": 0.2267}}
+{"id": "toe|robodawn/place_shoe/episode_005|30|shoe", "arm": "both", "model": "clef", "probs": {"left": 0.1677, "right": 0.3401, "up": 0.1898, "down": 0.3024}}
+{"id": "toe|robodawn/place_shoe/episode_005|31|shoe", "arm": "top", "model": "clef", "probs": {"left": 0.6029, "right": 0.1463, "up": 0.1798, "down": 0.071}}
+{"id": "toe|robodawn/place_shoe/episode_005|31|shoe", "arm": "both", "model": "clef", "probs": {"left": 0.4783, "right": 0.2412, "up": 0.1501, "down": 0.1304}}
+{"id": "toe|robodawn/place_shoe/episode_005|32|shoe", "arm": "top", "model": "clef", "probs": {"left": 0.1435, "right": 0.41, "up": 0.2448, "down": 0.2017}}
+{"id": "toe|robodawn/place_shoe/episode_005|32|shoe", "arm": "both", "model": "clef", "probs": {"left": 0.1872, "right": 0.46, "up": 0.1501, "down": 0.2027}}
+{"id": "toe|robodawn/place_shoe/episode_005|33|shoe", "arm": "top", "model": "clef", "probs": {"left": 0.0178, "right": 0.9538, "up": 0.014, "down": 0.0144}}
+{"id": "toe|robodawn/place_shoe/episode_005|33|shoe", "arm": "both", "model": "clef", "probs": {"left": 0.0182, "right": 0.9453, "up": 0.018, "down": 0.0185}}
+{"id": "toe|robodawn/place_shoe/episode_005|34|shoe", "arm": "top", "model": "clef", "probs": {"left": 0.0077, "right": 0.9732, "up": 0.0107, "down": 0.0084}}
+{"id": "toe|robodawn/place_shoe/episode_005|34|shoe", "arm": "both", "model": "clef", "probs": {"left": 0.0096, "right": 0.9668, "up": 0.0123, "down": 0.0113}}
+{"id": "toe|robodawn/place_shoe/episode_005|35|shoe", "arm": "top", "model": "clef", "probs": {"left": 0.0106, "right": 0.961, "up": 0.017, "down": 0.0114}}
+{"id": "toe|robodawn/place_shoe/episode_005|35|shoe", "arm": "both", "model": "clef", "probs": {"left": 0.0134, "right": 0.9514, "up": 0.02, "down": 0.0152}}
+{"id": "toe|robodawn/place_shoe/episode_005|36|shoe", "arm": "top", "model": "clef", "probs": {"left": 0.0113, "right": 0.955, "up": 0.0212, "down": 0.0125}}
+{"id": "toe|robodawn/place_shoe/episode_005|36|shoe", "arm": "both", "model": "clef", "probs": {"left": 0.0134, "right": 0.943, "up": 0.0262, "down": 0.0174}}
+{"id": "toe|robodawn/place_shoe/episode_005|37|shoe", "arm": "top", "model": "clef", "probs": {"left": 0.0173, "right": 0.9472, "up": 0.0201, "down": 0.0154}}
+{"id": "toe|robodawn/place_shoe/episode_005|37|shoe", "arm": "both", "model": "clef", "probs": {"left": 0.0184, "right": 0.9339, "up": 0.023, "down": 0.0247}}
+{"id": "toe|robodawn/place_shoe/episode_005|38|shoe", "arm": "top", "model": "clef", "probs": {"left": 0.009, "right": 0.9657, "up": 0.0149, "down": 0.0104}}
+{"id": "toe|robodawn/place_shoe/episode_005|38|shoe", "arm": "both", "model": "clef", "probs": {"left": 0.0102, "right": 0.963, "up": 0.0151, "down": 0.0117}}
+{"id": "toe|robodawn/place_shoe/episode_005|39|shoe", "arm": "top", "model": "clef", "probs": {"left": 0.0202, "right": 0.9464, "up": 0.0151, "down": 0.0183}}
+{"id": "toe|robodawn/place_shoe/episode_005|39|shoe", "arm": "both", "model": "clef", "probs": {"left": 0.0207, "right": 0.9399, "up": 0.0174, "down": 0.022}}
+{"id": "toe|robodawn/place_shoe/episode_005|40|shoe", "arm": "top", "model": "clef", "probs": {"left": 0.716, "right": 0.1849, "up": 0.0385, "down": 0.0606}}
+{"id": "toe|robodawn/place_shoe/episode_005|40|shoe", "arm": "both", "model": "clef", "probs": {"left": 0.1064, "right": 0.778, "up": 0.0539, "down": 0.0617}}
+{"id": "toe|robodawn/place_shoe/episode_005|41|shoe", "arm": "top", "model": "clef", "probs": {"left": 0.0105, "right": 0.9648, "up": 0.0135, "down": 0.0112}}
+{"id": "toe|robodawn/place_shoe/episode_005|41|shoe", "arm": "both", "model": "clef", "probs": {"left": 0.0094, "right": 0.9657, "up": 0.0133, "down": 0.0116}}
+{"id": "toe|robodawn/place_shoe/episode_005|42|shoe", "arm": "top", "model": "clef", "probs": {"left": 0.01, "right": 0.9617, "up": 0.0166, "down": 0.0117}}
+{"id": "toe|robodawn/place_shoe/episode_005|42|shoe", "arm": "both", "model": "clef", "probs": {"left": 0.0112, "right": 0.9562, "up": 0.0188, "down": 0.0138}}
+{"id": "toe|robodawn/place_shoe/episode_005|43|shoe", "arm": "top", "model": "clef", "probs": {"left": 0.009, "right": 0.9629, "up": 0.0179, "down": 0.0102}}
+{"id": "toe|robodawn/place_shoe/episode_005|43|shoe", "arm": "both", "model": "clef", "probs": {"left": 0.012, "right": 0.9513, "up": 0.0202, "down": 0.0165}}
+{"id": "toe|robodawn/place_shoe/episode_005|44|shoe", "arm": "top", "model": "clef", "probs": {"left": 0.0086, "right": 0.965, "up": 0.0163, "down": 0.0101}}
+{"id": "toe|robodawn/place_shoe/episode_005|44|shoe", "arm": "both", "model": "clef", "probs": {"left": 0.0082, "right": 0.9676, "up": 0.0146, "down": 0.0096}}
+{"id": "toe|robodawn/place_shoe/episode_005|45|shoe", "arm": "top", "model": "clef", "probs": {"left": 0.01, "right": 0.9582, "up": 0.0193, "down": 0.0125}}
+{"id": "toe|robodawn/place_shoe/episode_005|45|shoe", "arm": "both", "model": "clef", "probs": {"left": 0.0133, "right": 0.9437, "up": 0.0239, "down": 0.0191}}
+{"id": "toe|robodawn/place_dual_shoes/episode_000|1|left_shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.966, "B": 0.034}}
+{"id": "toe|robodawn/place_dual_shoes/episode_000|1|right_shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.157, "B": 0.843}}
+{"id": "toe|robodawn/place_dual_shoes/episode_000|2|left_shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.1964, "B": 0.8036}}
+{"id": "toe|robodawn/place_dual_shoes/episode_000|2|right_shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.4324, "B": 0.5676}}
+{"id": "toe|robodawn/place_dual_shoes/episode_000|3|left_shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.1002, "B": 0.8998}}
+{"id": "toe|robodawn/place_dual_shoes/episode_000|3|right_shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.531, "B": 0.469}}
+{"id": "toe|robodawn/place_dual_shoes/episode_000|4|left_shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.95, "B": 0.05}}
+{"id": "toe|robodawn/place_dual_shoes/episode_000|4|right_shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.9538, "B": 0.0462}}
+{"id": "toe|robodawn/place_dual_shoes/episode_000|5|left_shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.1359, "B": 0.8641}}
+{"id": "toe|robodawn/place_dual_shoes/episode_000|5|right_shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.8811, "B": 0.1189}}
+{"id": "toe|robodawn/place_dual_shoes/episode_000|6|left_shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.0833, "B": 0.9167}}
+{"id": "toe|robodawn/place_dual_shoes/episode_000|6|right_shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.525, "B": 0.475}}
+{"id": "toe|robodawn/place_dual_shoes/episode_000|7|left_shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.9565, "B": 0.0435}}
+{"id": "toe|robodawn/place_dual_shoes/episode_000|7|right_shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.622, "B": 0.378}}
+{"id": "toe|robodawn/place_dual_shoes/episode_000|8|left_shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.556, "B": 0.444}}
+{"id": "toe|robodawn/place_dual_shoes/episode_000|8|right_shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.5307, "B": 0.4693}}
+{"id": "toe|robodawn/place_dual_shoes/episode_000|9|left_shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.6543, "B": 0.3457}}
+{"id": "toe|robodawn/place_dual_shoes/episode_000|9|right_shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.9303, "B": 0.0697}}
+{"id": "toe|robodawn/place_dual_shoes/episode_000|10|left_shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.6543, "B": 0.3457}}
+{"id": "toe|robodawn/place_dual_shoes/episode_000|10|right_shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.246, "B": 0.754}}
+{"id": "toe|robodawn/place_dual_shoes/episode_000|11|left_shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.8465, "B": 0.1535}}
+{"id": "toe|robodawn/place_dual_shoes/episode_000|11|right_shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.6975, "B": 0.3025}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|1|left_shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.9808, "B": 0.0192}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|1|right_shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.1126, "B": 0.8874}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|2|left_shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.5584, "B": 0.4416}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|2|right_shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.9287, "B": 0.0713}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|3|left_shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.89, "B": 0.11}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|3|right_shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.9351, "B": 0.0649}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|4|left_shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.1876, "B": 0.8124}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|4|right_shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.9063, "B": 0.0937}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|5|left_shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.8387, "B": 0.1613}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|5|right_shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.1753, "B": 0.8247}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|6|left_shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.9312, "B": 0.0688}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|6|right_shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.5318, "B": 0.4682}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|7|left_shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.9279, "B": 0.0721}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|7|right_shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.4747, "B": 0.5253}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|8|left_shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.9306, "B": 0.0694}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|8|right_shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.7556, "B": 0.2444}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|9|right_shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.7771, "B": 0.2229}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|10|left_shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.0358, "B": 0.9642}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|10|right_shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.1846, "B": 0.8154}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|11|left_shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.0358, "B": 0.9642}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|11|right_shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.1846, "B": 0.8154}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|12|left_shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.7964, "B": 0.2036}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|12|right_shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.3647, "B": 0.6353}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|13|left_shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.7657, "B": 0.2343}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|13|right_shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.3193, "B": 0.6807}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|14|left_shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.5249, "B": 0.4751}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|14|right_shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.3193, "B": 0.6807}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|15|left_shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.7239, "B": 0.2761}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|15|right_shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.9454, "B": 0.0546}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|16|left_shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.0227, "B": 0.9773}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|16|right_shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.0979, "B": 0.9021}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|17|left_shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.9678, "B": 0.0322}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|17|right_shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.9756, "B": 0.0244}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|18|left_shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.8683, "B": 0.1317}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|18|right_shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.807, "B": 0.193}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|19|left_shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.7882, "B": 0.2118}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|19|right_shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.8383, "B": 0.1617}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|20|left_shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.9626, "B": 0.0374}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|20|right_shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.2434, "B": 0.7566}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|21|left_shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.6036, "B": 0.3964}}
+{"id": "toe|robodawn/place_dual_shoes/episode_001|21|right_shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.7809, "B": 0.2191}}
+{"id": "toe|robodawn/place_shoe/episode_005|1|shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.1371, "B": 0.8629}}
+{"id": "toe|robodawn/place_shoe/episode_005|2|shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.9512, "B": 0.0488}}
+{"id": "toe|robodawn/place_shoe/episode_005|3|shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.9523, "B": 0.0477}}
+{"id": "toe|robodawn/place_shoe/episode_005|4|shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.9377, "B": 0.0623}}
+{"id": "toe|robodawn/place_shoe/episode_005|5|shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.9791, "B": 0.0209}}
+{"id": "toe|robodawn/place_shoe/episode_005|6|shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.2222, "B": 0.7778}}
+{"id": "toe|robodawn/place_shoe/episode_005|7|shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.112, "B": 0.888}}
+{"id": "toe|robodawn/place_shoe/episode_005|8|shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.0365, "B": 0.9635}}
+{"id": "toe|robodawn/place_shoe/episode_005|9|shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.3859, "B": 0.6141}}
+{"id": "toe|robodawn/place_shoe/episode_005|10|shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.2353, "B": 0.7647}}
+{"id": "toe|robodawn/place_shoe/episode_005|11|shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.8354, "B": 0.1646}}
+{"id": "toe|robodawn/place_shoe/episode_005|12|shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.0321, "B": 0.9679}}
+{"id": "toe|robodawn/place_shoe/episode_005|13|shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.3564, "B": 0.6436}}
+{"id": "toe|robodawn/place_shoe/episode_005|14|shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.4844, "B": 0.5156}}
+{"id": "toe|robodawn/place_shoe/episode_005|15|shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.2806, "B": 0.7194}}
+{"id": "toe|robodawn/place_shoe/episode_005|16|shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.3986, "B": 0.6014}}
+{"id": "toe|robodawn/place_shoe/episode_005|17|shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.8359, "B": 0.1641}}
+{"id": "toe|robodawn/place_shoe/episode_005|18|shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.8291, "B": 0.1709}}
+{"id": "toe|robodawn/place_shoe/episode_005|19|shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.7587, "B": 0.2413}}
+{"id": "toe|robodawn/place_shoe/episode_005|20|shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.7658, "B": 0.2342}}
+{"id": "toe|robodawn/place_shoe/episode_005|21|shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.0432, "B": 0.9568}}
+{"id": "toe|robodawn/place_shoe/episode_005|22|shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.9671, "B": 0.0329}}
+{"id": "toe|robodawn/place_shoe/episode_005|23|shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.0918, "B": 0.9082}}
+{"id": "toe|robodawn/place_shoe/episode_005|24|shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.0922, "B": 0.9078}}
+{"id": "toe|robodawn/place_shoe/episode_005|25|shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.0922, "B": 0.9078}}
+{"id": "toe|robodawn/place_shoe/episode_005|26|shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.9452, "B": 0.0548}}
+{"id": "toe|robodawn/place_shoe/episode_005|27|shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.8668, "B": 0.1332}}
+{"id": "toe|robodawn/place_shoe/episode_005|28|shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.6653, "B": 0.3347}}
+{"id": "toe|robodawn/place_shoe/episode_005|29|shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.3379, "B": 0.6621}}
+{"id": "toe|robodawn/place_shoe/episode_005|30|shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.2969, "B": 0.7031}}
+{"id": "toe|robodawn/place_shoe/episode_005|31|shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.4013, "B": 0.5987}}
+{"id": "toe|robodawn/place_shoe/episode_005|32|shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.76, "B": 0.24}}
+{"id": "toe|robodawn/place_shoe/episode_005|33|shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.9489, "B": 0.0511}}
+{"id": "toe|robodawn/place_shoe/episode_005|34|shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.9777, "B": 0.0223}}
+{"id": "toe|robodawn/place_shoe/episode_005|35|shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.9421, "B": 0.0579}}
+{"id": "toe|robodawn/place_shoe/episode_005|36|shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.1346, "B": 0.8654}}
+{"id": "toe|robodawn/place_shoe/episode_005|37|shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.2652, "B": 0.7348}}
+{"id": "toe|robodawn/place_shoe/episode_005|38|shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.962, "B": 0.038}}
+{"id": "toe|robodawn/place_shoe/episode_005|39|shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.9708, "B": 0.0292}}
+{"id": "toe|robodawn/place_shoe/episode_005|40|shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.9685, "B": 0.0315}}
+{"id": "toe|robodawn/place_shoe/episode_005|41|shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.9815, "B": 0.0185}}
+{"id": "toe|robodawn/place_shoe/episode_005|42|shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.0303, "B": 0.9697}}
+{"id": "toe|robodawn/place_shoe/episode_005|43|shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.0722, "B": 0.9278}}
+{"id": "toe|robodawn/place_shoe/episode_005|44|shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.9692, "B": 0.0308}}
+{"id": "toe|robodawn/place_shoe/episode_005|45|shoe", "arm": "ends", "model": "clef", "probs": {"A": 0.9353, "B": 0.0647}}
